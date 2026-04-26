@@ -17,18 +17,18 @@ var __privateWrapper = (obj, member, setter, getter) => ({
     return __privateGet(obj, member, getter);
   }
 });
-var _provider, _providerCalled, _a, _focused, _cleanup, _setup, _b, _online, _cleanup2, _setup2, _c, _gcTimeout, _d, _initialState, _revertState, _cache, _client, _retryer, _defaultOptions, _abortSignalConsumed, _Query_instances, dispatch_fn, _e, _client2, _observers, _mutationCache, _retryer2, _Mutation_instances, dispatch_fn2, _f, _mutations, _scopes, _mutationId, _g, _queries, _h, _queryCache, _mutationCache2, _defaultOptions2, _queryDefaults, _mutationDefaults, _mountCount, _unsubscribeFocus, _unsubscribeOnline, _i, _rawKey, _derKey, _publicKey, _privateKey, _inner, _delegation, _options;
-function _mergeNamespaces(n, m) {
-  for (var i = 0; i < m.length; i++) {
-    const e = m[i];
+var _provider, _providerCalled, _a2, _focused, _cleanup, _setup, _b2, _online, _cleanup2, _setup2, _c, _gcTimeout, _d, _initialState, _revertState, _cache, _client, _retryer, _defaultOptions, _abortSignalConsumed, _Query_instances, dispatch_fn, _e, _client2, _observers, _mutationCache, _retryer2, _Mutation_instances, dispatch_fn2, _f, _mutations, _scopes, _mutationId, _g, _queries, _h, _queryCache, _mutationCache2, _defaultOptions2, _queryDefaults, _mutationDefaults, _mountCount, _unsubscribeFocus, _unsubscribeOnline, _i, _disableTimeVerification, _agent, _inner, _expirationTime, _rawKey, _derKey, _j, _currentInterval, _randomizationFactor, _multiplier, _maxInterval, _startTime, _maxElapsedTime, _maxIterations, _date, _count, _rootKeyPromise, _shouldFetchRootKey, _timeDiffMsecs, _hasSyncedTime, _syncTimePromise, _shouldSyncTime, _identity, _fetch, _fetchOptions, _callOptions, _credentials, _retryTimes, _backoffStrategy, _maxIngressExpiryInMinutes, _HttpAgent_instances, maxIngressExpiryInMs_get, _queryPipeline, _updatePipeline, _subnetKeys, _verifyQuerySignatures, requestAndRetryQuery_fn, requestAndRetry_fn, _verifyQueryResponse, asyncGuard_fn, rootKeyGuard_fn, syncTimeGuard_fn, _rawKey2, _derKey2, _publicKey, _privateKey, _inner2, _delegation, _options;
+function _mergeNamespaces(n, m2) {
+  for (var i = 0; i < m2.length; i++) {
+    const e = m2[i];
     if (typeof e !== "string" && !Array.isArray(e)) {
-      for (const k in e) {
-        if (k !== "default" && !(k in n)) {
-          const d = Object.getOwnPropertyDescriptor(e, k);
-          if (d) {
-            Object.defineProperty(n, k, d.get ? d : {
+      for (const k2 in e) {
+        if (k2 !== "default" && !(k2 in n)) {
+          const d2 = Object.getOwnPropertyDescriptor(e, k2);
+          if (d2) {
+            Object.defineProperty(n, k2, d2.get ? d2 : {
               enumerable: true,
-              get: () => e[k]
+              get: () => e[k2]
             });
           }
         }
@@ -74,8 +74,8 @@ function _mergeNamespaces(n, m) {
     fetch(link.href, fetchOpts);
   }
 })();
-function getDefaultExportFromCjs(x) {
-  return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
+function getDefaultExportFromCjs(x2) {
+  return x2 && x2.__esModule && Object.prototype.hasOwnProperty.call(x2, "default") ? x2["default"] : x2;
 }
 var jsxRuntime = { exports: {} };
 var reactJsxRuntime_production = {};
@@ -151,7 +151,7 @@ var defaultTimeoutProvider = {
   setInterval: (callback, delay2) => setInterval(callback, delay2),
   clearInterval: (intervalId) => clearInterval(intervalId)
 };
-var TimeoutManager = (_a = class {
+var TimeoutManager = (_a2 = class {
   constructor() {
     // We cannot have TimeoutManager<T> as we must instantiate it with a concrete
     // type at app boot; and if we leave that type, then any new timer provider
@@ -177,7 +177,7 @@ var TimeoutManager = (_a = class {
   clearInterval(intervalId) {
     __privateGet(this, _provider).clearInterval(intervalId);
   }
-}, _provider = new WeakMap(), _providerCalled = new WeakMap(), _a);
+}, _provider = new WeakMap(), _providerCalled = new WeakMap(), _a2);
 var timeoutManager = new TimeoutManager();
 function systemSetTimeoutZero(callback) {
   setTimeout(callback, 0);
@@ -267,64 +267,64 @@ function hashQueryKeyByOptions(queryKey, options) {
 function hashKey(queryKey) {
   return JSON.stringify(
     queryKey,
-    (_, val) => isPlainObject$1(val) ? Object.keys(val).sort().reduce((result, key) => {
+    (_2, val) => isPlainObject$1(val) ? Object.keys(val).sort().reduce((result, key) => {
       result[key] = val[key];
       return result;
     }, {}) : val
   );
 }
-function partialMatchKey(a, b) {
-  if (a === b) {
+function partialMatchKey(a2, b2) {
+  if (a2 === b2) {
     return true;
   }
-  if (typeof a !== typeof b) {
+  if (typeof a2 !== typeof b2) {
     return false;
   }
-  if (a && b && typeof a === "object" && typeof b === "object") {
-    return Object.keys(b).every((key) => partialMatchKey(a[key], b[key]));
+  if (a2 && b2 && typeof a2 === "object" && typeof b2 === "object") {
+    return Object.keys(b2).every((key) => partialMatchKey(a2[key], b2[key]));
   }
   return false;
 }
 var hasOwn$1 = Object.prototype.hasOwnProperty;
-function replaceEqualDeep$1(a, b) {
-  if (a === b) {
-    return a;
+function replaceEqualDeep$1(a2, b2) {
+  if (a2 === b2) {
+    return a2;
   }
-  const array = isPlainArray$1(a) && isPlainArray$1(b);
-  if (!array && !(isPlainObject$1(a) && isPlainObject$1(b))) return b;
-  const aItems = array ? a : Object.keys(a);
+  const array = isPlainArray$1(a2) && isPlainArray$1(b2);
+  if (!array && !(isPlainObject$1(a2) && isPlainObject$1(b2))) return b2;
+  const aItems = array ? a2 : Object.keys(a2);
   const aSize = aItems.length;
-  const bItems = array ? b : Object.keys(b);
+  const bItems = array ? b2 : Object.keys(b2);
   const bSize = bItems.length;
   const copy = array ? new Array(bSize) : {};
   let equalItems = 0;
   for (let i = 0; i < bSize; i++) {
     const key = array ? i : bItems[i];
-    const aItem = a[key];
-    const bItem = b[key];
+    const aItem = a2[key];
+    const bItem = b2[key];
     if (aItem === bItem) {
       copy[key] = aItem;
-      if (array ? i < aSize : hasOwn$1.call(a, key)) equalItems++;
+      if (array ? i < aSize : hasOwn$1.call(a2, key)) equalItems++;
       continue;
     }
     if (aItem === null || bItem === null || typeof aItem !== "object" || typeof bItem !== "object") {
       copy[key] = bItem;
       continue;
     }
-    const v = replaceEqualDeep$1(aItem, bItem);
-    copy[key] = v;
-    if (v === aItem) equalItems++;
+    const v2 = replaceEqualDeep$1(aItem, bItem);
+    copy[key] = v2;
+    if (v2 === aItem) equalItems++;
   }
-  return aSize === bSize && equalItems === aSize ? a : copy;
+  return aSize === bSize && equalItems === aSize ? a2 : copy;
 }
 function isPlainArray$1(value) {
   return Array.isArray(value) && value.length === Object.keys(value).length;
 }
-function isPlainObject$1(o) {
-  if (!hasObjectPrototype$1(o)) {
+function isPlainObject$1(o2) {
+  if (!hasObjectPrototype$1(o2)) {
     return false;
   }
-  const ctor = o.constructor;
+  const ctor = o2.constructor;
   if (ctor === void 0) {
     return true;
   }
@@ -335,17 +335,17 @@ function isPlainObject$1(o) {
   if (!prot.hasOwnProperty("isPrototypeOf")) {
     return false;
   }
-  if (Object.getPrototypeOf(o) !== Object.prototype) {
+  if (Object.getPrototypeOf(o2) !== Object.prototype) {
     return false;
   }
   return true;
 }
-function hasObjectPrototype$1(o) {
-  return Object.prototype.toString.call(o) === "[object Object]";
+function hasObjectPrototype$1(o2) {
+  return Object.prototype.toString.call(o2) === "[object Object]";
 }
-function sleep(timeout) {
+function sleep(timeout2) {
   return new Promise((resolve) => {
-    timeoutManager.setTimeout(resolve, timeout);
+    timeoutManager.setTimeout(resolve, timeout2);
   });
 }
 function replaceData(prevData, data, options) {
@@ -374,7 +374,7 @@ function ensureQueryFn(options, fetchOptions) {
   }
   return options.queryFn;
 }
-var FocusManager = (_b = class extends Subscribable {
+var FocusManager = (_b2 = class extends Subscribable {
   constructor() {
     super();
     __privateAdd(this, _focused);
@@ -397,16 +397,16 @@ var FocusManager = (_b = class extends Subscribable {
     }
   }
   onUnsubscribe() {
-    var _a2;
+    var _a3;
     if (!this.hasListeners()) {
-      (_a2 = __privateGet(this, _cleanup)) == null ? void 0 : _a2.call(this);
+      (_a3 = __privateGet(this, _cleanup)) == null ? void 0 : _a3.call(this);
       __privateSet(this, _cleanup, void 0);
     }
   }
   setEventListener(setup) {
-    var _a2;
+    var _a3;
     __privateSet(this, _setup, setup);
-    (_a2 = __privateGet(this, _cleanup)) == null ? void 0 : _a2.call(this);
+    (_a3 = __privateGet(this, _cleanup)) == null ? void 0 : _a3.call(this);
     __privateSet(this, _cleanup, setup((focused) => {
       if (typeof focused === "boolean") {
         this.setFocused(focused);
@@ -429,13 +429,13 @@ var FocusManager = (_b = class extends Subscribable {
     });
   }
   isFocused() {
-    var _a2;
+    var _a3;
     if (typeof __privateGet(this, _focused) === "boolean") {
       return __privateGet(this, _focused);
     }
-    return ((_a2 = globalThis.document) == null ? void 0 : _a2.visibilityState) !== "hidden";
+    return ((_a3 = globalThis.document) == null ? void 0 : _a3.visibilityState) !== "hidden";
   }
-}, _focused = new WeakMap(), _cleanup = new WeakMap(), _setup = new WeakMap(), _b);
+}, _focused = new WeakMap(), _cleanup = new WeakMap(), _setup = new WeakMap(), _b2);
 var focusManager = new FocusManager();
 function pendingThenable() {
   let resolve;
@@ -572,16 +572,16 @@ var OnlineManager = (_c = class extends Subscribable {
     }
   }
   onUnsubscribe() {
-    var _a2;
+    var _a3;
     if (!this.hasListeners()) {
-      (_a2 = __privateGet(this, _cleanup2)) == null ? void 0 : _a2.call(this);
+      (_a3 = __privateGet(this, _cleanup2)) == null ? void 0 : _a3.call(this);
       __privateSet(this, _cleanup2, void 0);
     }
   }
   setEventListener(setup) {
-    var _a2;
+    var _a3;
     __privateSet(this, _setup2, setup);
-    (_a2 = __privateGet(this, _cleanup2)) == null ? void 0 : _a2.call(this);
+    (_a3 = __privateGet(this, _cleanup2)) == null ? void 0 : _a3.call(this);
     __privateSet(this, _cleanup2, setup(this.setOnline.bind(this)));
   }
   setOnline(online) {
@@ -618,11 +618,11 @@ function createRetryer(config) {
   const thenable = pendingThenable();
   const isResolved = () => thenable.status !== "pending";
   const cancel = (cancelOptions) => {
-    var _a2;
+    var _a3;
     if (!isResolved()) {
       const error = new CancelledError(cancelOptions);
       reject(error);
-      (_a2 = config.onCancel) == null ? void 0 : _a2.call(config, error);
+      (_a3 = config.onCancel) == null ? void 0 : _a3.call(config, error);
     }
   };
   const cancelRetry = () => {
@@ -647,18 +647,18 @@ function createRetryer(config) {
   };
   const pause = () => {
     return new Promise((continueResolve) => {
-      var _a2;
+      var _a3;
       continueFn = (value) => {
         if (isResolved() || canContinue()) {
           continueResolve(value);
         }
       };
-      (_a2 = config.onPause) == null ? void 0 : _a2.call(config);
+      (_a3 = config.onPause) == null ? void 0 : _a3.call(config);
     }).then(() => {
-      var _a2;
+      var _a3;
       continueFn = void 0;
       if (!isResolved()) {
-        (_a2 = config.onContinue) == null ? void 0 : _a2.call(config);
+        (_a3 = config.onContinue) == null ? void 0 : _a3.call(config);
       }
     });
   };
@@ -674,7 +674,7 @@ function createRetryer(config) {
       promiseOrValue = Promise.reject(error);
     }
     Promise.resolve(promiseOrValue).then(resolve).catch((error) => {
-      var _a2;
+      var _a3;
       if (isResolved()) {
         return;
       }
@@ -687,7 +687,7 @@ function createRetryer(config) {
         return;
       }
       failureCount++;
-      (_a2 = config.onFail) == null ? void 0 : _a2.call(config, failureCount, error);
+      (_a3 = config.onFail) == null ? void 0 : _a3.call(config, failureCount, error);
       sleep(delay2).then(() => {
         return canContinue() ? void 0 : pause();
       }).then(() => {
@@ -775,8 +775,8 @@ var Query = (_e = class extends Removable {
     return this.options.meta;
   }
   get promise() {
-    var _a2;
-    return (_a2 = __privateGet(this, _retryer)) == null ? void 0 : _a2.promise;
+    var _a3;
+    return (_a3 = __privateGet(this, _retryer)) == null ? void 0 : _a3.promise;
   }
   setOptions(options) {
     this.options = { ...__privateGet(this, _defaultOptions), ...options };
@@ -811,9 +811,9 @@ var Query = (_e = class extends Removable {
     __privateMethod(this, _Query_instances, dispatch_fn).call(this, { type: "setState", state, setStateOptions });
   }
   cancel(options) {
-    var _a2, _b2;
-    const promise = (_a2 = __privateGet(this, _retryer)) == null ? void 0 : _a2.promise;
-    (_b2 = __privateGet(this, _retryer)) == null ? void 0 : _b2.cancel(options);
+    var _a3, _b3;
+    const promise = (_a3 = __privateGet(this, _retryer)) == null ? void 0 : _a3.promise;
+    (_b3 = __privateGet(this, _retryer)) == null ? void 0 : _b3.cancel(options);
     return promise ? promise.then(noop$7).catch(noop$7) : Promise.resolve();
   }
   destroy() {
@@ -864,16 +864,16 @@ var Query = (_e = class extends Removable {
     return !timeUntilStale(this.state.dataUpdatedAt, staleTime);
   }
   onFocus() {
-    var _a2;
-    const observer2 = this.observers.find((x) => x.shouldFetchOnWindowFocus());
+    var _a3;
+    const observer2 = this.observers.find((x2) => x2.shouldFetchOnWindowFocus());
     observer2 == null ? void 0 : observer2.refetch({ cancelRefetch: false });
-    (_a2 = __privateGet(this, _retryer)) == null ? void 0 : _a2.continue();
+    (_a3 = __privateGet(this, _retryer)) == null ? void 0 : _a3.continue();
   }
   onOnline() {
-    var _a2;
-    const observer2 = this.observers.find((x) => x.shouldFetchOnReconnect());
+    var _a3;
+    const observer2 = this.observers.find((x2) => x2.shouldFetchOnReconnect());
     observer2 == null ? void 0 : observer2.refetch({ cancelRefetch: false });
-    (_a2 = __privateGet(this, _retryer)) == null ? void 0 : _a2.continue();
+    (_a3 = __privateGet(this, _retryer)) == null ? void 0 : _a3.continue();
   }
   addObserver(observer2) {
     if (!this.observers.includes(observer2)) {
@@ -884,7 +884,7 @@ var Query = (_e = class extends Removable {
   }
   removeObserver(observer2) {
     if (this.observers.includes(observer2)) {
-      this.observers = this.observers.filter((x) => x !== observer2);
+      this.observers = this.observers.filter((x2) => x2 !== observer2);
       if (!this.observers.length) {
         if (__privateGet(this, _retryer)) {
           if (__privateGet(this, _abortSignalConsumed)) {
@@ -907,11 +907,11 @@ var Query = (_e = class extends Removable {
     }
   }
   async fetch(options, fetchOptions) {
-    var _a2, _b2, _c2, _d2, _e2, _f2, _g2, _h2, _i2, _j, _k, _l;
+    var _a3, _b3, _c2, _d2, _e2, _f2, _g2, _h2, _i2, _j2, _k2, _l;
     if (this.state.fetchStatus !== "idle" && // If the promise in the retyer is already rejected, we have to definitely
     // re-start the fetch; there is a chance that the query is still in a
     // pending state when that happens
-    ((_a2 = __privateGet(this, _retryer)) == null ? void 0 : _a2.status()) !== "rejected") {
+    ((_a3 = __privateGet(this, _retryer)) == null ? void 0 : _a3.status()) !== "rejected") {
       if (this.state.data !== void 0 && (fetchOptions == null ? void 0 : fetchOptions.cancelRefetch)) {
         this.cancel({ silent: true });
       } else if (__privateGet(this, _retryer)) {
@@ -923,7 +923,7 @@ var Query = (_e = class extends Removable {
       this.setOptions(options);
     }
     if (!this.options.queryFn) {
-      const observer2 = this.observers.find((x) => x.options.queryFn);
+      const observer2 = this.observers.find((x2) => x2.options.queryFn);
       if (observer2) {
         this.setOptions(observer2.options);
       }
@@ -973,7 +973,7 @@ var Query = (_e = class extends Removable {
       return context2;
     };
     const context = createFetchContext();
-    (_b2 = this.options.behavior) == null ? void 0 : _b2.onFetch(context, this);
+    (_b3 = this.options.behavior) == null ? void 0 : _b3.onFetch(context, this);
     __privateSet(this, _revertState, this.state);
     if (this.state.fetchStatus === "idle" || this.state.fetchMeta !== ((_c2 = context.fetchOptions) == null ? void 0 : _c2.meta)) {
       __privateMethod(this, _Query_instances, dispatch_fn).call(this, { type: "fetch", meta: (_d2 = context.fetchOptions) == null ? void 0 : _d2.meta });
@@ -1034,13 +1034,13 @@ var Query = (_e = class extends Removable {
         type: "error",
         error
       });
-      (_j = (_i2 = __privateGet(this, _cache).config).onError) == null ? void 0 : _j.call(
+      (_j2 = (_i2 = __privateGet(this, _cache).config).onError) == null ? void 0 : _j2.call(
         _i2,
         error,
         this
       );
-      (_l = (_k = __privateGet(this, _cache).config).onSettled) == null ? void 0 : _l.call(
-        _k,
+      (_l = (_k2 = __privateGet(this, _cache).config).onSettled) == null ? void 0 : _l.call(
+        _k2,
         this.state.data,
         error,
         this
@@ -1157,9 +1157,9 @@ function getDefaultState$1(options) {
 function infiniteQueryBehavior(pages) {
   return {
     onFetch: (context, query) => {
-      var _a2, _b2, _c2, _d2, _e2;
+      var _a3, _b3, _c2, _d2, _e2;
       const options = context.options;
-      const direction = (_c2 = (_b2 = (_a2 = context.fetchOptions) == null ? void 0 : _a2.meta) == null ? void 0 : _b2.fetchMore) == null ? void 0 : _c2.direction;
+      const direction = (_c2 = (_b3 = (_a3 = context.fetchOptions) == null ? void 0 : _a3.meta) == null ? void 0 : _b3.fetchMore) == null ? void 0 : _c2.direction;
       const oldPages = ((_d2 = context.state.data) == null ? void 0 : _d2.pages) || [];
       const oldPageParams = ((_e2 = context.state.data) == null ? void 0 : _e2.pageParams) || [];
       let result = { pages: [], pageParams: [] };
@@ -1233,9 +1233,9 @@ function infiniteQueryBehavior(pages) {
       };
       if (context.options.persister) {
         context.fetchFn = () => {
-          var _a3, _b3;
-          return (_b3 = (_a3 = context.options).persister) == null ? void 0 : _b3.call(
-            _a3,
+          var _a4, _b4;
+          return (_b4 = (_a4 = context.options).persister) == null ? void 0 : _b4.call(
+            _a4,
             fetchFn,
             {
               client: context.client,
@@ -1262,8 +1262,8 @@ function getNextPageParam(options, { pages, pageParams }) {
   ) : void 0;
 }
 function getPreviousPageParam(options, { pages, pageParams }) {
-  var _a2;
-  return pages.length > 0 ? (_a2 = options.getPreviousPageParam) == null ? void 0 : _a2.call(options, pages[0], pages, pageParams[0], pageParams) : void 0;
+  var _a3;
+  return pages.length > 0 ? (_a3 = options.getPreviousPageParam) == null ? void 0 : _a3.call(options, pages[0], pages, pageParams[0], pageParams) : void 0;
 }
 var Mutation = (_f = class extends Removable {
   constructor(config) {
@@ -1300,7 +1300,7 @@ var Mutation = (_f = class extends Removable {
     }
   }
   removeObserver(observer2) {
-    __privateSet(this, _observers, __privateGet(this, _observers).filter((x) => x !== observer2));
+    __privateSet(this, _observers, __privateGet(this, _observers).filter((x2) => x2 !== observer2));
     this.scheduleGc();
     __privateGet(this, _mutationCache).notify({
       type: "observerRemoved",
@@ -1318,12 +1318,12 @@ var Mutation = (_f = class extends Removable {
     }
   }
   continue() {
-    var _a2;
-    return ((_a2 = __privateGet(this, _retryer2)) == null ? void 0 : _a2.continue()) ?? // continuing a mutation assumes that variables are set, mutation must have been dehydrated before
+    var _a3;
+    return ((_a3 = __privateGet(this, _retryer2)) == null ? void 0 : _a3.continue()) ?? // continuing a mutation assumes that variables are set, mutation must have been dehydrated before
     this.execute(this.state.variables);
   }
   async execute(variables) {
-    var _a2, _b2, _c2, _d2, _e2, _f2, _g2, _h2, _i2, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t;
+    var _a3, _b3, _c2, _d2, _e2, _f2, _g2, _h2, _i2, _j2, _k2, _l, _m, _n, _o, _p, _q, _r, _s, _t;
     const onContinue = () => {
       __privateMethod(this, _Mutation_instances, dispatch_fn2).call(this, { type: "continue" });
     };
@@ -1358,8 +1358,8 @@ var Mutation = (_f = class extends Removable {
         onContinue();
       } else {
         __privateMethod(this, _Mutation_instances, dispatch_fn2).call(this, { type: "pending", variables, isPaused });
-        await ((_b2 = (_a2 = __privateGet(this, _mutationCache).config).onMutate) == null ? void 0 : _b2.call(
-          _a2,
+        await ((_b3 = (_a3 = __privateGet(this, _mutationCache).config).onMutate) == null ? void 0 : _b3.call(
+          _a3,
           variables,
           this,
           mutationFnContext
@@ -1394,7 +1394,7 @@ var Mutation = (_f = class extends Removable {
         this.state.context,
         mutationFnContext
       ));
-      await ((_j = (_i2 = __privateGet(this, _mutationCache).config).onSettled) == null ? void 0 : _j.call(
+      await ((_j2 = (_i2 = __privateGet(this, _mutationCache).config).onSettled) == null ? void 0 : _j2.call(
         _i2,
         data,
         null,
@@ -1403,8 +1403,8 @@ var Mutation = (_f = class extends Removable {
         this,
         mutationFnContext
       ));
-      await ((_l = (_k = this.options).onSettled) == null ? void 0 : _l.call(
-        _k,
+      await ((_l = (_k2 = this.options).onSettled) == null ? void 0 : _l.call(
+        _k2,
         data,
         null,
         variables,
@@ -1593,7 +1593,7 @@ var MutationCache = (_g = class extends Subscribable {
     if (typeof scope === "string") {
       const mutationsWithSameScope = __privateGet(this, _scopes).get(scope);
       const firstPendingMutation = mutationsWithSameScope == null ? void 0 : mutationsWithSameScope.find(
-        (m) => m.state.status === "pending"
+        (m2) => m2.state.status === "pending"
       );
       return !firstPendingMutation || firstPendingMutation === mutation;
     } else {
@@ -1601,10 +1601,10 @@ var MutationCache = (_g = class extends Subscribable {
     }
   }
   runNext(mutation) {
-    var _a2;
+    var _a3;
     const scope = scopeFor(mutation);
     if (typeof scope === "string") {
-      const foundMutation = (_a2 = __privateGet(this, _scopes).get(scope)) == null ? void 0 : _a2.find((m) => m !== mutation && m.state.isPaused);
+      const foundMutation = (_a3 = __privateGet(this, _scopes).get(scope)) == null ? void 0 : _a3.find((m2) => m2 !== mutation && m2.state.isPaused);
       return (foundMutation == null ? void 0 : foundMutation.continue()) ?? Promise.resolve();
     } else {
       return Promise.resolve();
@@ -1639,7 +1639,7 @@ var MutationCache = (_g = class extends Subscribable {
     });
   }
   resumePausedMutations() {
-    const pausedMutations = this.getAll().filter((x) => x.state.isPaused);
+    const pausedMutations = this.getAll().filter((x2) => x2.state.isPaused);
     return notifyManager.batch(
       () => Promise.all(
         pausedMutations.map((mutation) => mutation.continue().catch(noop$7))
@@ -1648,8 +1648,8 @@ var MutationCache = (_g = class extends Subscribable {
   }
 }, _mutations = new WeakMap(), _scopes = new WeakMap(), _mutationId = new WeakMap(), _g);
 function scopeFor(mutation) {
-  var _a2;
-  return (_a2 = mutation.options.scope) == null ? void 0 : _a2.id;
+  var _a3;
+  return (_a3 = mutation.options.scope) == null ? void 0 : _a3.id;
 }
 var QueryCache = (_h = class extends Subscribable {
   constructor(config = {}) {
@@ -1773,12 +1773,12 @@ var QueryClient = (_i = class {
     }));
   }
   unmount() {
-    var _a2, _b2;
+    var _a3, _b3;
     __privateWrapper(this, _mountCount)._--;
     if (__privateGet(this, _mountCount) !== 0) return;
-    (_a2 = __privateGet(this, _unsubscribeFocus)) == null ? void 0 : _a2.call(this);
+    (_a3 = __privateGet(this, _unsubscribeFocus)) == null ? void 0 : _a3.call(this);
     __privateSet(this, _unsubscribeFocus, void 0);
-    (_b2 = __privateGet(this, _unsubscribeOnline)) == null ? void 0 : _b2.call(this);
+    (_b3 = __privateGet(this, _unsubscribeOnline)) == null ? void 0 : _b3.call(this);
     __privateSet(this, _unsubscribeOnline, void 0);
   }
   isFetching(filters) {
@@ -1795,9 +1795,9 @@ var QueryClient = (_i = class {
    * Use `useQuery` to create a `QueryObserver` that subscribes to changes.
    */
   getQueryData(queryKey) {
-    var _a2;
+    var _a3;
     const options = this.defaultQueryOptions({ queryKey });
-    return (_a2 = __privateGet(this, _queryCache).get(options.queryHash)) == null ? void 0 : _a2.state.data;
+    return (_a3 = __privateGet(this, _queryCache).get(options.queryHash)) == null ? void 0 : _a3.state.data;
   }
   ensureQueryData(options) {
     const defaultedOptions = this.defaultQueryOptions(options);
@@ -1838,11 +1838,11 @@ var QueryClient = (_i = class {
     );
   }
   getQueryState(queryKey) {
-    var _a2;
+    var _a3;
     const options = this.defaultQueryOptions({ queryKey });
-    return (_a2 = __privateGet(this, _queryCache).get(
+    return (_a3 = __privateGet(this, _queryCache).get(
       options.queryHash
-    )) == null ? void 0 : _a2.state;
+    )) == null ? void 0 : _a3.state;
   }
   removeQueries(filters) {
     const queryCache = __privateGet(this, _queryCache);
@@ -2173,8 +2173,8 @@ function mapIntoArray(children, array, escapedPrefix, nameSoFar, callback) {
         }
     }
   if (invokeCallback)
-    return callback = callback(children), invokeCallback = "" === nameSoFar ? "." + getElementKey(children, 0) : nameSoFar, isArrayImpl$1(callback) ? (escapedPrefix = "", null != invokeCallback && (escapedPrefix = invokeCallback.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c) {
-      return c;
+    return callback = callback(children), invokeCallback = "" === nameSoFar ? "." + getElementKey(children, 0) : nameSoFar, isArrayImpl$1(callback) ? (escapedPrefix = "", null != invokeCallback && (escapedPrefix = invokeCallback.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c2) {
+      return c2;
     })) : null != callback && (isValidElement(callback) && (callback = cloneAndReplaceKey(
       callback,
       escapedPrefix + (null == callback.key || children && children.key === callback.key ? "" : ("" + callback.key).replace(
@@ -2529,9 +2529,9 @@ var scheduler_production = {};
     }
     return first;
   }
-  function compare2(a, b) {
-    var diff = a.sortIndex - b.sortIndex;
-    return 0 !== diff ? diff : a.id - b.id;
+  function compare2(a2, b2) {
+    var diff = a2.sortIndex - b2.sortIndex;
+    return 0 !== diff ? diff : a2.id - b2.id;
   }
   exports.unstable_now = void 0;
   if ("object" === typeof performance && "function" === typeof performance.now) {
@@ -2708,30 +2708,30 @@ var scheduler_production = {};
     "object" === typeof options && null !== options ? (options = options.delay, options = "number" === typeof options && 0 < options ? currentTime + options : currentTime) : options = currentTime;
     switch (priorityLevel) {
       case 1:
-        var timeout = -1;
+        var timeout2 = -1;
         break;
       case 2:
-        timeout = 250;
+        timeout2 = 250;
         break;
       case 5:
-        timeout = 1073741823;
+        timeout2 = 1073741823;
         break;
       case 4:
-        timeout = 1e4;
+        timeout2 = 1e4;
         break;
       default:
-        timeout = 5e3;
+        timeout2 = 5e3;
     }
-    timeout = options + timeout;
+    timeout2 = options + timeout2;
     priorityLevel = {
       id: taskIdCounter++,
       callback,
       priorityLevel,
       startTime: options,
-      expirationTime: timeout,
+      expirationTime: timeout2,
       sortIndex: -1
     };
-    options > currentTime ? (priorityLevel.sortIndex = options, push2(timerQueue, priorityLevel), null === peek(taskQueue) && priorityLevel === peek(timerQueue) && (isHostTimeoutScheduled ? (localClearTimeout(taskTimeoutID), taskTimeoutID = -1) : isHostTimeoutScheduled = true, requestHostTimeout(handleTimeout, options - currentTime))) : (priorityLevel.sortIndex = timeout, push2(taskQueue, priorityLevel), isHostCallbackScheduled || isPerformingWork || (isHostCallbackScheduled = true, isMessageLoopRunning || (isMessageLoopRunning = true, schedulePerformWorkUntilDeadline())));
+    options > currentTime ? (priorityLevel.sortIndex = options, push2(timerQueue, priorityLevel), null === peek(taskQueue) && priorityLevel === peek(timerQueue) && (isHostTimeoutScheduled ? (localClearTimeout(taskTimeoutID), taskTimeoutID = -1) : isHostTimeoutScheduled = true, requestHostTimeout(handleTimeout, options - currentTime))) : (priorityLevel.sortIndex = timeout2, push2(taskQueue, priorityLevel), isHostCallbackScheduled || isPerformingWork || (isHostCallbackScheduled = true, isMessageLoopRunning || (isMessageLoopRunning = true, schedulePerformWorkUntilDeadline())));
     return priorityLevel;
   };
   exports.unstable_shouldYield = shouldYieldToHost;
@@ -2894,8 +2894,8 @@ reactDom_production.preloadModule = function(href, options) {
 reactDom_production.requestFormReset = function(form) {
   Internals.d.r(form);
 };
-reactDom_production.unstable_batchedUpdates = function(fn, a) {
-  return fn(a);
+reactDom_production.unstable_batchedUpdates = function(fn, a2) {
+  return fn(a2);
 };
 reactDom_production.useFormState = function(action, initialState, permalink) {
   return ReactSharedInternals$1.H.useFormState(action, initialState, permalink);
@@ -2972,55 +2972,55 @@ function findCurrentFiberUsingSlowPath(fiber) {
     if (null === alternate) throw Error(formatProdErrorMessage(188));
     return alternate !== fiber ? null : fiber;
   }
-  for (var a = fiber, b = alternate; ; ) {
-    var parentA = a.return;
+  for (var a2 = fiber, b2 = alternate; ; ) {
+    var parentA = a2.return;
     if (null === parentA) break;
     var parentB = parentA.alternate;
     if (null === parentB) {
-      b = parentA.return;
-      if (null !== b) {
-        a = b;
+      b2 = parentA.return;
+      if (null !== b2) {
+        a2 = b2;
         continue;
       }
       break;
     }
     if (parentA.child === parentB.child) {
       for (parentB = parentA.child; parentB; ) {
-        if (parentB === a) return assertIsMounted(parentA), fiber;
-        if (parentB === b) return assertIsMounted(parentA), alternate;
+        if (parentB === a2) return assertIsMounted(parentA), fiber;
+        if (parentB === b2) return assertIsMounted(parentA), alternate;
         parentB = parentB.sibling;
       }
       throw Error(formatProdErrorMessage(188));
     }
-    if (a.return !== b.return) a = parentA, b = parentB;
+    if (a2.return !== b2.return) a2 = parentA, b2 = parentB;
     else {
       for (var didFindChild = false, child$0 = parentA.child; child$0; ) {
-        if (child$0 === a) {
+        if (child$0 === a2) {
           didFindChild = true;
-          a = parentA;
-          b = parentB;
+          a2 = parentA;
+          b2 = parentB;
           break;
         }
-        if (child$0 === b) {
+        if (child$0 === b2) {
           didFindChild = true;
-          b = parentA;
-          a = parentB;
+          b2 = parentA;
+          a2 = parentB;
           break;
         }
         child$0 = child$0.sibling;
       }
       if (!didFindChild) {
         for (child$0 = parentB.child; child$0; ) {
-          if (child$0 === a) {
+          if (child$0 === a2) {
             didFindChild = true;
-            a = parentB;
-            b = parentA;
+            a2 = parentB;
+            b2 = parentA;
             break;
           }
-          if (child$0 === b) {
+          if (child$0 === b2) {
             didFindChild = true;
-            b = parentB;
-            a = parentA;
+            b2 = parentB;
+            a2 = parentA;
             break;
           }
           child$0 = child$0.sibling;
@@ -3028,10 +3028,10 @@ function findCurrentFiberUsingSlowPath(fiber) {
         if (!didFindChild) throw Error(formatProdErrorMessage(189));
       }
     }
-    if (a.alternate !== b) throw Error(formatProdErrorMessage(190));
+    if (a2.alternate !== b2) throw Error(formatProdErrorMessage(190));
   }
-  if (3 !== a.tag) throw Error(formatProdErrorMessage(188));
-  return a.stateNode.current === a ? fiber : alternate;
+  if (3 !== a2.tag) throw Error(formatProdErrorMessage(188));
+  return a2.stateNode.current === a2 ? fiber : alternate;
 }
 function findCurrentHostFiberImpl(node) {
   var tag = node.tag;
@@ -3092,7 +3092,7 @@ function getComponentNameFromType(type) {
         type = type._init;
         try {
           return getComponentNameFromType(type(innerType));
-        } catch (x) {
+        } catch (x2) {
         }
     }
   return null;
@@ -3167,9 +3167,9 @@ function setIsStrictModeForDevtools(newIsStrictMode) {
     }
 }
 var clz32 = Math.clz32 ? Math.clz32 : clz32Fallback, log = Math.log, LN2 = Math.LN2;
-function clz32Fallback(x) {
-  x >>>= 0;
-  return 0 === x ? 32 : 31 - (log(x) / LN2 | 0) | 0;
+function clz32Fallback(x2) {
+  x2 >>>= 0;
+  return 0 === x2 ? 32 : 31 - (log(x2) / LN2 | 0) | 0;
 }
 var nextTransitionLane = 256, nextRetryLane = 4194304;
 function getHighestPriorityLanes(lanes) {
@@ -3519,10 +3519,10 @@ function describeBuiltInComponentFrame(name) {
   if (void 0 === prefix$1)
     try {
       throw Error();
-    } catch (x) {
-      var match = x.stack.trim().match(/\n( *(at )?)/);
+    } catch (x2) {
+      var match = x2.stack.trim().match(/\n( *(at )?)/);
       prefix$1 = match && match[1] || "";
-      suffix = -1 < x.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x.stack.indexOf("@") ? "@unknown:0:0" : "";
+      suffix = -1 < x2.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x2.stack.indexOf("@") ? "@unknown:0:0" : "";
     }
   return "\n" + prefix$1 + name + suffix;
 }
@@ -3548,8 +3548,8 @@ function describeNativeComponentFrame(fn, construct) {
             if ("object" === typeof Reflect && Reflect.construct) {
               try {
                 Reflect.construct(Fake, []);
-              } catch (x) {
-                var control = x;
+              } catch (x2) {
+                var control = x2;
               }
               Reflect.construct(fn, [], Fake);
             } else {
@@ -3649,8 +3649,8 @@ function getStackByFiberInDevAndProd(workInProgress2) {
       info += describeFiber(workInProgress2), workInProgress2 = workInProgress2.return;
     while (workInProgress2);
     return info;
-  } catch (x) {
-    return "\nError generating stack: " + x.message + "\n" + x.stack;
+  } catch (x2) {
+    return "\nError generating stack: " + x2.message + "\n" + x2.stack;
   }
 }
 function getToStringValue(value) {
@@ -4010,16 +4010,16 @@ function restoreStateOfTarget(target) {
   }
 }
 var isInsideEventHandler = false;
-function batchedUpdates$1(fn, a, b) {
-  if (isInsideEventHandler) return fn(a, b);
+function batchedUpdates$1(fn, a2, b2) {
+  if (isInsideEventHandler) return fn(a2, b2);
   isInsideEventHandler = true;
   try {
-    var JSCompiler_inline_result = fn(a);
+    var JSCompiler_inline_result = fn(a2);
     return JSCompiler_inline_result;
   } finally {
     if (isInsideEventHandler = false, null !== restoreTarget || null !== restoreQueue) {
-      if (flushSyncWork$1(), restoreTarget && (a = restoreTarget, fn = restoreQueue, restoreQueue = restoreTarget = null, restoreStateOfTarget(a), fn))
-        for (a = 0; a < fn.length; a++) restoreStateOfTarget(fn[a]);
+      if (flushSyncWork$1(), restoreTarget && (a2 = restoreTarget, fn = restoreQueue, restoreQueue = restoreTarget = null, restoreStateOfTarget(a2), fn))
+        for (a2 = 0; a2 < fn.length; a2++) restoreStateOfTarget(fn[a2]);
     }
   }
 }
@@ -4427,8 +4427,8 @@ function getTargetInstForInputOrChangeEvent(domEventName, targetInst) {
   if ("input" === domEventName || "change" === domEventName)
     return getInstIfValueChanged(targetInst);
 }
-function is$2(x, y) {
-  return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+function is$2(x2, y2) {
+  return x2 === y2 && (0 !== x2 || 1 / x2 === 1 / y2) || x2 !== x2 && y2 !== y2;
 }
 var objectIs$2 = "function" === typeof Object.is ? Object.is : is$2;
 function shallowEqual(objA, objB) {
@@ -5950,9 +5950,9 @@ function updateActionStateImpl(stateHook, currentStateHook, action) {
   if ("object" === typeof currentStateHook && null !== currentStateHook && "function" === typeof currentStateHook.then)
     try {
       var state = useThenable(currentStateHook);
-    } catch (x) {
-      if (x === SuspenseException) throw SuspenseActionException;
-      throw x;
+    } catch (x2) {
+      if (x2 === SuspenseException) throw SuspenseActionException;
+      throw x2;
     }
   else state = currentStateHook;
   currentStateHook = updateWorkInProgressHook();
@@ -7040,9 +7040,9 @@ function createChildReconciler(shouldTrackSideEffects) {
       );
       thenableState = null;
       return firstChildFiber;
-    } catch (x) {
-      if (x === SuspenseException || x === SuspenseActionException) throw x;
-      var fiber = createFiberImplClass(29, x, null, returnFiber.mode);
+    } catch (x2) {
+      if (x2 === SuspenseException || x2 === SuspenseActionException) throw x2;
+      var fiber = createFiberImplClass(29, x2, null, returnFiber.mode);
       fiber.lanes = lanes;
       fiber.return = returnFiber;
       return fiber;
@@ -13406,8 +13406,8 @@ function updateContainerImpl(rootFiber, lane, element, container, parentComponen
 function markRetryLaneImpl(fiber, retryLane) {
   fiber = fiber.memoizedState;
   if (null !== fiber && null !== fiber.dehydrated) {
-    var a = fiber.retryLane;
-    fiber.retryLane = 0 !== a && a < retryLane ? a : retryLane;
+    var a2 = fiber.retryLane;
+    fiber.retryLane = 0 !== a2 && a2 < retryLane ? a2 : retryLane;
   }
 }
 function markRetryLaneIfNotHydrated(fiber, retryLane) {
@@ -14015,9 +14015,9 @@ let __batchDepth = 0;
 const __pendingUpdates = /* @__PURE__ */ new Set();
 const __initialBatchValues = /* @__PURE__ */ new Map();
 function __flush_internals(relatedVals) {
-  const sorted = Array.from(relatedVals).sort((a, b) => {
-    if (a instanceof Derived && a.options.deps.includes(b)) return 1;
-    if (b instanceof Derived && b.options.deps.includes(a)) return -1;
+  const sorted = Array.from(relatedVals).sort((a2, b2) => {
+    if (a2 instanceof Derived && a2.options.deps.includes(b2)) return 1;
+    if (b2 instanceof Derived && b2.options.deps.includes(a2)) return -1;
     return 0;
   });
   for (const derived of sorted) {
@@ -14112,9 +14112,9 @@ class Store {
   constructor(initialState, options) {
     this.listeners = /* @__PURE__ */ new Set();
     this.subscribe = (listener) => {
-      var _a2, _b2;
+      var _a3, _b3;
       this.listeners.add(listener);
-      const unsub = (_b2 = (_a2 = this.options) == null ? void 0 : _a2.onSubscribe) == null ? void 0 : _b2.call(_a2, listener, this);
+      const unsub = (_b3 = (_a3 = this.options) == null ? void 0 : _a3.onSubscribe) == null ? void 0 : _b3.call(_a3, listener, this);
       return () => {
         this.listeners.delete(listener);
         unsub == null ? void 0 : unsub();
@@ -14125,9 +14125,9 @@ class Store {
     this.options = options;
   }
   setState(updater) {
-    var _a2, _b2, _c2;
+    var _a3, _b3, _c2;
     this.prevState = this.state;
-    if ((_a2 = this.options) == null ? void 0 : _a2.updateFn) {
+    if ((_a3 = this.options) == null ? void 0 : _a3.updateFn) {
       this.state = this.options.updateFn(this.prevState)(updater);
     } else {
       if (isUpdaterFunction(updater)) {
@@ -14136,7 +14136,7 @@ class Store {
         this.state = updater;
       }
     }
-    (_c2 = (_b2 = this.options) == null ? void 0 : _b2.onUpdate) == null ? void 0 : _c2.call(_b2);
+    (_c2 = (_b3 = this.options) == null ? void 0 : _b3.onUpdate) == null ? void 0 : _c2.call(_b3);
     __flush(this);
   }
 }
@@ -14162,11 +14162,11 @@ class Derived {
       };
     };
     this.recompute = () => {
-      var _a2, _b2;
+      var _a3, _b3;
       this.prevState = this.state;
       const depVals = this.getDepVals();
       this.state = this.options.fn(depVals);
-      (_b2 = (_a2 = this.options).onUpdate) == null ? void 0 : _b2.call(_a2);
+      (_b3 = (_a3 = this.options).onUpdate) == null ? void 0 : _b3.call(_a3);
     };
     this.checkIfRecalculationNeededDeeply = () => {
       for (const dep of this.options.deps) {
@@ -14198,9 +14198,9 @@ class Derived {
       };
     };
     this.subscribe = (listener) => {
-      var _a2, _b2;
+      var _a3, _b3;
       this.listeners.add(listener);
-      const unsub = (_b2 = (_a2 = this.options).onSubscribe) == null ? void 0 : _b2.call(_a2, listener, this);
+      const unsub = (_b3 = (_a3 = this.options).onSubscribe) == null ? void 0 : _b3.call(_a3, listener, this);
       return () => {
         this.listeners.delete(listener);
         unsub == null ? void 0 : unsub();
@@ -14270,13 +14270,13 @@ function createHistory(opts) {
     navigateOpts,
     ...actionInfo
   }) => {
-    var _a2, _b2;
+    var _a3, _b3;
     const ignoreBlocker = (navigateOpts == null ? void 0 : navigateOpts.ignoreBlocker) ?? false;
     if (ignoreBlocker) {
       task();
       return;
     }
-    const blockers = ((_a2 = opts.getBlockers) == null ? void 0 : _a2.call(opts)) ?? [];
+    const blockers = ((_a3 = opts.getBlockers) == null ? void 0 : _a3.call(opts)) ?? [];
     const isPushOrReplace = actionInfo.type === "PUSH" || actionInfo.type === "REPLACE";
     if (typeof document !== "undefined" && blockers.length && isPushOrReplace) {
       for (const blocker of blockers) {
@@ -14287,7 +14287,7 @@ function createHistory(opts) {
           action: actionInfo.type
         });
         if (isBlocked) {
-          (_b2 = opts.onBlocked) == null ? void 0 : _b2.call(opts);
+          (_b3 = opts.onBlocked) == null ? void 0 : _b3.call(opts);
           return;
         }
       }
@@ -14369,24 +14369,24 @@ function createHistory(opts) {
     canGoBack: () => location2.state[stateIndexKey] !== 0,
     createHref: (str) => opts.createHref(str),
     block: (blocker) => {
-      var _a2;
+      var _a3;
       if (!opts.setBlockers) return () => {
       };
-      const blockers = ((_a2 = opts.getBlockers) == null ? void 0 : _a2.call(opts)) ?? [];
+      const blockers = ((_a3 = opts.getBlockers) == null ? void 0 : _a3.call(opts)) ?? [];
       opts.setBlockers([...blockers, blocker]);
       return () => {
-        var _a22, _b2;
+        var _a22, _b3;
         const blockers2 = ((_a22 = opts.getBlockers) == null ? void 0 : _a22.call(opts)) ?? [];
-        (_b2 = opts.setBlockers) == null ? void 0 : _b2.call(opts, blockers2.filter((b) => b !== blocker));
+        (_b3 = opts.setBlockers) == null ? void 0 : _b3.call(opts, blockers2.filter((b2) => b2 !== blocker));
       };
     },
     flush: () => {
-      var _a2;
-      return (_a2 = opts.flush) == null ? void 0 : _a2.call(opts);
+      var _a3;
+      return (_a3 = opts.flush) == null ? void 0 : _a3.call(opts);
     },
     destroy: () => {
-      var _a2;
-      return (_a2 = opts.destroy) == null ? void 0 : _a2.call(opts);
+      var _a3;
+      return (_a3 = opts.destroy) == null ? void 0 : _a3.call(opts);
     },
     notify
   };
@@ -14405,7 +14405,7 @@ function assignKeyAndIndex(index2, state) {
   };
 }
 function createBrowserHistory(opts) {
-  var _a2, _b2;
+  var _a3, _b3;
   const win = typeof document !== "undefined" ? window : void 0;
   const originalPushState = win.history.pushState;
   const originalReplaceState = win.history.replaceState;
@@ -14417,7 +14417,7 @@ function createBrowserHistory(opts) {
     `${win.location.pathname}${win.location.search}${win.location.hash}`,
     win.history.state
   );
-  if (!((_a2 = win.history.state) == null ? void 0 : _a2.__TSR_key) && !((_b2 = win.history.state) == null ? void 0 : _b2.key)) {
+  if (!((_a3 = win.history.state) == null ? void 0 : _a3.__TSR_key) && !((_b3 = win.history.state) == null ? void 0 : _b3.key)) {
     const addedKey = createRandomKey();
     win.history.replaceState(
       {
@@ -14649,8 +14649,8 @@ function createRandomKey() {
 function last(arr) {
   return arr[arr.length - 1];
 }
-function isFunction$1(d) {
-  return typeof d === "function";
+function isFunction$1(d2) {
+  return typeof d2 === "function";
 }
 function functionalUpdate(updater, previous) {
   if (isFunction$1(updater)) {
@@ -14676,42 +14676,42 @@ function replaceEqualDeep(prev, _next) {
   let equalItems = 0;
   for (let i = 0; i < nextSize; i++) {
     const key = array ? i : nextItems[i];
-    const p = prev[key];
+    const p2 = prev[key];
     const n = next[key];
-    if (p === n) {
-      copy[key] = p;
+    if (p2 === n) {
+      copy[key] = p2;
       if (array ? i < prevSize : hasOwn.call(prev, key)) equalItems++;
       continue;
     }
-    if (p === null || n === null || typeof p !== "object" || typeof n !== "object") {
+    if (p2 === null || n === null || typeof p2 !== "object" || typeof n !== "object") {
       copy[key] = n;
       continue;
     }
-    const v = replaceEqualDeep(p, n);
-    copy[key] = v;
-    if (v === p) equalItems++;
+    const v2 = replaceEqualDeep(p2, n);
+    copy[key] = v2;
+    if (v2 === p2) equalItems++;
   }
   return prevSize === nextSize && equalItems === prevSize ? prev : copy;
 }
-function getEnumerableOwnKeys(o) {
+function getEnumerableOwnKeys(o2) {
   const keys = [];
-  const names = Object.getOwnPropertyNames(o);
+  const names = Object.getOwnPropertyNames(o2);
   for (const name of names) {
-    if (!Object.prototype.propertyIsEnumerable.call(o, name)) return false;
+    if (!Object.prototype.propertyIsEnumerable.call(o2, name)) return false;
     keys.push(name);
   }
-  const symbols = Object.getOwnPropertySymbols(o);
+  const symbols = Object.getOwnPropertySymbols(o2);
   for (const symbol of symbols) {
-    if (!Object.prototype.propertyIsEnumerable.call(o, symbol)) return false;
+    if (!Object.prototype.propertyIsEnumerable.call(o2, symbol)) return false;
     keys.push(symbol);
   }
   return keys;
 }
-function isPlainObject(o) {
-  if (!hasObjectPrototype(o)) {
+function isPlainObject(o2) {
+  if (!hasObjectPrototype(o2)) {
     return false;
   }
-  const ctor = o.constructor;
+  const ctor = o2.constructor;
   if (typeof ctor === "undefined") {
     return true;
   }
@@ -14724,49 +14724,49 @@ function isPlainObject(o) {
   }
   return true;
 }
-function hasObjectPrototype(o) {
-  return Object.prototype.toString.call(o) === "[object Object]";
+function hasObjectPrototype(o2) {
+  return Object.prototype.toString.call(o2) === "[object Object]";
 }
 function isPlainArray(value) {
   return Array.isArray(value) && value.length === Object.keys(value).length;
 }
-function deepEqual(a, b, opts) {
-  if (a === b) {
+function deepEqual(a2, b2, opts) {
+  if (a2 === b2) {
     return true;
   }
-  if (typeof a !== typeof b) {
+  if (typeof a2 !== typeof b2) {
     return false;
   }
-  if (Array.isArray(a) && Array.isArray(b)) {
-    if (a.length !== b.length) return false;
-    for (let i = 0, l = a.length; i < l; i++) {
-      if (!deepEqual(a[i], b[i], opts)) return false;
+  if (Array.isArray(a2) && Array.isArray(b2)) {
+    if (a2.length !== b2.length) return false;
+    for (let i = 0, l = a2.length; i < l; i++) {
+      if (!deepEqual(a2[i], b2[i], opts)) return false;
     }
     return true;
   }
-  if (isPlainObject(a) && isPlainObject(b)) {
+  if (isPlainObject(a2) && isPlainObject(b2)) {
     const ignoreUndefined = (opts == null ? void 0 : opts.ignoreUndefined) ?? true;
     if (opts == null ? void 0 : opts.partial) {
-      for (const k in b) {
-        if (!ignoreUndefined || b[k] !== void 0) {
-          if (!deepEqual(a[k], b[k], opts)) return false;
+      for (const k2 in b2) {
+        if (!ignoreUndefined || b2[k2] !== void 0) {
+          if (!deepEqual(a2[k2], b2[k2], opts)) return false;
         }
       }
       return true;
     }
     let aCount = 0;
     if (!ignoreUndefined) {
-      aCount = Object.keys(a).length;
+      aCount = Object.keys(a2).length;
     } else {
-      for (const k in a) {
-        if (a[k] !== void 0) aCount++;
+      for (const k2 in a2) {
+        if (a2[k2] !== void 0) aCount++;
       }
     }
     let bCount = 0;
-    for (const k in b) {
-      if (!ignoreUndefined || b[k] !== void 0) {
+    for (const k2 in b2) {
+      if (!ignoreUndefined || b2[k2] !== void 0) {
         bCount++;
-        if (bCount > aCount || !deepEqual(a[k], b[k], opts)) return false;
+        if (bCount > aCount || !deepEqual(a2[k2], b2[k2], opts)) return false;
       }
     }
     return aCount === bCount;
@@ -14876,12 +14876,12 @@ function resolvePath({
   caseSensitive,
   parseCache
 }) {
-  var _a2;
+  var _a3;
   base = removeBasepath(basepath, base, caseSensitive);
   to = removeBasepath(basepath, to, caseSensitive);
   let baseSegments = parseBasePathSegments(base, parseCache).slice();
   const toSegments = parseRoutePathSegments(to, parseCache);
-  if (baseSegments.length > 1 && ((_a2 = last(baseSegments)) == null ? void 0 : _a2.value) === "/") {
+  if (baseSegments.length > 1 && ((_a3 = last(baseSegments)) == null ? void 0 : _a3.value) === "/") {
     baseSegments.pop();
   }
   for (let index2 = 0, length = toSegments.length; index2 < length; index2++) {
@@ -15171,7 +15171,7 @@ function matchByPath(basepath, from, {
   return result ? params : void 0;
 }
 function isMatch(baseSegments, routeSegments, params, fuzzy, caseSensitive) {
-  var _a2, _b2, _c2;
+  var _a3, _b3, _c2;
   let baseIndex = 0;
   let routeIndex = 0;
   while (baseIndex < baseSegments.length || routeIndex < routeSegments.length) {
@@ -15192,12 +15192,12 @@ function isMatch(baseSegments, routeSegments, params, fuzzy, caseSensitive) {
             }
           }
           if ("suffixSegment" in routeSegment) {
-            if (!((_a2 = baseSegments[baseSegments.length - 1]) == null ? void 0 : _a2.value.endsWith(suffix2))) {
+            if (!((_a3 = baseSegments[baseSegments.length - 1]) == null ? void 0 : _a3.value.endsWith(suffix2))) {
               return false;
             }
           }
           let rejoinedSplat = decodeURI(
-            joinPaths(remainingBaseSegments.map((d) => d.value))
+            joinPaths(remainingBaseSegments.map((d2) => d2.value))
           );
           if (prefix2 && rejoinedSplat.startsWith(prefix2)) {
             rejoinedSplat = rejoinedSplat.slice(prefix2.length);
@@ -15211,7 +15211,7 @@ function isMatch(baseSegments, routeSegments, params, fuzzy, caseSensitive) {
           _splat = rejoinedSplat;
         } else {
           _splat = decodeURI(
-            joinPaths(remainingBaseSegments.map((d) => d.value))
+            joinPaths(remainingBaseSegments.map((d2) => d2.value))
           );
         }
         params["*"] = _splat;
@@ -15336,9 +15336,9 @@ function isMatch(baseSegments, routeSegments, params, fuzzy, caseSensitive) {
     }
     if (baseIndex < baseSegments.length && routeIndex >= routeSegments.length) {
       params["**"] = joinPaths(
-        baseSegments.slice(baseIndex).map((d) => d.value)
+        baseSegments.slice(baseIndex).map((d2) => d2.value)
       );
-      return !!fuzzy && ((_b2 = routeSegments[routeSegments.length - 1]) == null ? void 0 : _b2.value) !== "/";
+      return !!fuzzy && ((_b3 = routeSegments[routeSegments.length - 1]) == null ? void 0 : _b3.value) !== "/";
     }
     if (routeIndex < routeSegments.length && baseIndex >= baseSegments.length) {
       for (let i = routeIndex; i < routeSegments.length; i++) {
@@ -15377,15 +15377,15 @@ function handleParam(segment, baseScore) {
 }
 function sortRoutes(routes) {
   const scoredRoutes = [];
-  routes.forEach((d, i) => {
-    var _a2;
-    if (d.isRoot || !d.path) {
+  routes.forEach((d2, i) => {
+    var _a3;
+    if (d2.isRoot || !d2.path) {
       return;
     }
-    const trimmed = trimPathLeft(d.fullPath);
+    const trimmed = trimPathLeft(d2.fullPath);
     let parsed = parseRoutePathSegments(trimmed);
     let skip = 0;
-    while (parsed.length > skip + 1 && ((_a2 = parsed[skip]) == null ? void 0 : _a2.value) === "/") {
+    while (parsed.length > skip + 1 && ((_a3 = parsed[skip]) == null ? void 0 : _a3.value) === "/") {
       skip++;
     }
     if (skip > 0) parsed = parsed.slice(skip);
@@ -15420,7 +15420,7 @@ function sortRoutes(routes) {
       return handleParam(segment, baseScore);
     });
     scoredRoutes.push({
-      child: d,
+      child: d2,
       trimmed,
       parsed,
       index: i,
@@ -15429,34 +15429,34 @@ function sortRoutes(routes) {
       hasStaticAfter
     });
   });
-  const flatRoutes = scoredRoutes.sort((a, b) => {
-    const minLength = Math.min(a.scores.length, b.scores.length);
+  const flatRoutes = scoredRoutes.sort((a2, b2) => {
+    const minLength = Math.min(a2.scores.length, b2.scores.length);
     for (let i = 0; i < minLength; i++) {
-      if (a.scores[i] !== b.scores[i]) {
-        return b.scores[i] - a.scores[i];
+      if (a2.scores[i] !== b2.scores[i]) {
+        return b2.scores[i] - a2.scores[i];
       }
     }
-    if (a.scores.length !== b.scores.length) {
-      if (a.optionalParamCount !== b.optionalParamCount) {
-        if (a.hasStaticAfter === b.hasStaticAfter) {
-          return a.optionalParamCount - b.optionalParamCount;
-        } else if (a.hasStaticAfter && !b.hasStaticAfter) {
+    if (a2.scores.length !== b2.scores.length) {
+      if (a2.optionalParamCount !== b2.optionalParamCount) {
+        if (a2.hasStaticAfter === b2.hasStaticAfter) {
+          return a2.optionalParamCount - b2.optionalParamCount;
+        } else if (a2.hasStaticAfter && !b2.hasStaticAfter) {
           return -1;
-        } else if (!a.hasStaticAfter && b.hasStaticAfter) {
+        } else if (!a2.hasStaticAfter && b2.hasStaticAfter) {
           return 1;
         }
       }
-      return b.scores.length - a.scores.length;
+      return b2.scores.length - a2.scores.length;
     }
     for (let i = 0; i < minLength; i++) {
-      if (a.parsed[i].value !== b.parsed[i].value) {
-        return a.parsed[i].value > b.parsed[i].value ? 1 : -1;
+      if (a2.parsed[i].value !== b2.parsed[i].value) {
+        return a2.parsed[i].value > b2.parsed[i].value ? 1 : -1;
       }
     }
-    return a.index - b.index;
-  }).map((d, i) => {
-    d.child.rank = i;
-    return d.child;
+    return a2.index - b2.index;
+  }).map((d2, i) => {
+    d2.child.rank = i;
+    return d2.child;
   });
   return flatRoutes;
 }
@@ -15505,12 +15505,12 @@ function getSafeSessionStorage() {
 }
 const storageKey = "tsr-scroll-restoration-v1_3";
 const throttle = (fn, wait) => {
-  let timeout;
+  let timeout2;
   return (...args) => {
-    if (!timeout) {
-      timeout = setTimeout(() => {
+    if (!timeout2) {
+      timeout2 = setTimeout(() => {
         fn(...args);
-        timeout = null;
+        timeout2 = null;
       }, wait);
     }
   };
@@ -15554,7 +15554,7 @@ function restoreScroll({
   scrollToTopSelectors,
   location: location2
 }) {
-  var _a2, _b2;
+  var _a3, _b3;
   let byKey;
   try {
     byKey = JSON.parse(sessionStorage.getItem(storageKey2) || "{}");
@@ -15562,7 +15562,7 @@ function restoreScroll({
     console.error(error);
     return;
   }
-  const resolvedKey = key || ((_a2 = window.history.state) == null ? void 0 : _a2.key);
+  const resolvedKey = key || ((_a3 = window.history.state) == null ? void 0 : _a3.key);
   const elementEntries = byKey[resolvedKey];
   ignoreScroll = true;
   scroll: {
@@ -15587,7 +15587,7 @@ function restoreScroll({
     }
     const hash = (location2 ?? window.location).hash.split("#", 2)[1];
     if (hash) {
-      const hashScrollIntoViewOptions = ((_b2 = window.history.state) == null ? void 0 : _b2.__hashScrollIntoViewOptions) ?? true;
+      const hashScrollIntoViewOptions = ((_b3 = window.history.state) == null ? void 0 : _b3.__hashScrollIntoViewOptions) ?? true;
       if (hashScrollIntoViewOptions) {
         const el = document.getElementById(hash);
         if (el) {
@@ -15693,7 +15693,7 @@ function handleHashScroll(router2) {
     }
   }
 }
-function encode(obj, stringify = String) {
+function encode$2(obj, stringify = String) {
   const result = new URLSearchParams();
   for (const key in obj) {
     const val = obj[key];
@@ -15709,7 +15709,7 @@ function toValue$1(str) {
   if (str === "true") return true;
   return +str * 0 === 0 && +str + "" === str ? +str : str;
 }
-function decode(str) {
+function decode$2(str) {
   const searchParams = new URLSearchParams(str);
   const result = {};
   for (const [key, value] of searchParams.entries()) {
@@ -15734,7 +15734,7 @@ function parseSearchWith(parser) {
     if (searchStr[0] === "?") {
       searchStr = searchStr.substring(1);
     }
-    const query = decode(searchStr);
+    const query = decode$2(searchStr);
     for (const key in query) {
       const value = query[key];
       if (typeof value === "string") {
@@ -15765,7 +15765,7 @@ function stringifySearchWith(stringify, parser) {
     return val;
   }
   return (search) => {
-    const searchStr = encode(search, stringifyValue);
+    const searchStr = encode$2(search, stringifyValue);
     return searchStr ? `?${searchStr}` : "";
   };
 }
@@ -15855,25 +15855,25 @@ function createLRUCache(max) {
   };
 }
 const triggerOnReady = (inner) => {
-  var _a2;
+  var _a3;
   if (!inner.rendered) {
     inner.rendered = true;
-    return (_a2 = inner.onReady) == null ? void 0 : _a2.call(inner);
+    return (_a3 = inner.onReady) == null ? void 0 : _a3.call(inner);
   }
 };
 const resolvePreload = (inner, matchId) => {
-  return !!(inner.preload && !inner.router.state.matches.some((d) => d.id === matchId));
+  return !!(inner.preload && !inner.router.state.matches.some((d2) => d2.id === matchId));
 };
 const _handleNotFound = (inner, err) => {
-  var _a2;
+  var _a3;
   const routeCursor = inner.router.routesById[err.routeId ?? ""] ?? inner.router.routeTree;
-  if (!routeCursor.options.notFoundComponent && ((_a2 = inner.router.options) == null ? void 0 : _a2.defaultNotFoundComponent)) {
+  if (!routeCursor.options.notFoundComponent && ((_a3 = inner.router.options) == null ? void 0 : _a3.defaultNotFoundComponent)) {
     routeCursor.options.notFoundComponent = inner.router.options.defaultNotFoundComponent;
   }
   invariant$1(
     routeCursor.options.notFoundComponent
   );
-  const matchForRoute = inner.matches.find((m) => m.routeId === routeCursor.id);
+  const matchForRoute = inner.matches.find((m2) => m2.routeId === routeCursor.id);
   invariant$1(matchForRoute, "Could not find match for route: " + routeCursor.id);
   inner.updateMatch(matchForRoute.id, (prev) => ({
     ...prev,
@@ -15887,14 +15887,14 @@ const _handleNotFound = (inner, err) => {
   }
 };
 const handleRedirectAndNotFound = (inner, match, err) => {
-  var _a2, _b2, _c2;
+  var _a3, _b3, _c2;
   if (!isRedirect(err) && !isNotFound(err)) return;
   if (isRedirect(err) && err.redirectHandled && !err.options.reloadDocument) {
     throw err;
   }
   if (match) {
-    (_a2 = match._nonReactive.beforeLoadPromise) == null ? void 0 : _a2.resolve();
-    (_b2 = match._nonReactive.loaderPromise) == null ? void 0 : _b2.resolve();
+    (_a3 = match._nonReactive.beforeLoadPromise) == null ? void 0 : _a3.resolve();
+    (_b3 = match._nonReactive.loaderPromise) == null ? void 0 : _b3.resolve();
     match._nonReactive.beforeLoadPromise = void 0;
     match._nonReactive.loaderPromise = void 0;
     const status = isRedirect(err) ? "redirected" : "notFound";
@@ -15931,7 +15931,7 @@ const shouldSkipLoader = (inner, matchId) => {
   return false;
 };
 const handleSerialError = (inner, index2, err, routerCode) => {
-  var _a2, _b2;
+  var _a3, _b3;
   const { id: matchId, routeId } = inner.matches[index2];
   const route = inner.router.looseRoutesById[routeId];
   if (err instanceof Promise) {
@@ -15941,7 +15941,7 @@ const handleSerialError = (inner, index2, err, routerCode) => {
   inner.firstBadMatchIndex ?? (inner.firstBadMatchIndex = index2);
   handleRedirectAndNotFound(inner, inner.router.getMatch(matchId), err);
   try {
-    (_b2 = (_a2 = route.options).onError) == null ? void 0 : _b2.call(_a2, err);
+    (_b3 = (_a3 = route.options).onError) == null ? void 0 : _b3.call(_a3, err);
   } catch (errorHandlerErr) {
     err = errorHandlerErr;
     handleRedirectAndNotFound(inner, inner.router.getMatch(matchId), err);
@@ -15962,9 +15962,9 @@ const handleSerialError = (inner, index2, err, routerCode) => {
   });
 };
 const isBeforeLoadSsr = (inner, matchId, index2, route) => {
-  var _a2;
+  var _a3;
   const existingMatch = inner.router.getMatch(matchId);
-  const parentMatchId = (_a2 = inner.matches[index2 - 1]) == null ? void 0 : _a2.id;
+  const parentMatchId = (_a3 = inner.matches[index2 - 1]) == null ? void 0 : _a3.id;
   const parentMatch = parentMatchId ? inner.router.getMatch(parentMatchId) : void 0;
   if (inner.router.isShell()) {
     existingMatch.ssr = matchId === rootRouteId;
@@ -16016,10 +16016,10 @@ const isBeforeLoadSsr = (inner, matchId, index2, route) => {
   return;
 };
 const setupPendingTimeout = (inner, matchId, route, match) => {
-  var _a2;
+  var _a3;
   if (match._nonReactive.pendingTimeout !== void 0) return;
   const pendingMs = route.options.pendingMs ?? inner.router.options.defaultPendingMs;
-  const shouldPending = !!(inner.onReady && !inner.router.isServer && !resolvePreload(inner, matchId) && (route.options.loader || route.options.beforeLoad || routeNeedsPreload(route)) && typeof pendingMs === "number" && pendingMs !== Infinity && (route.options.pendingComponent ?? ((_a2 = inner.router.options) == null ? void 0 : _a2.defaultPendingComponent)));
+  const shouldPending = !!(inner.onReady && !inner.router.isServer && !resolvePreload(inner, matchId) && (route.options.loader || route.options.beforeLoad || routeNeedsPreload(route)) && typeof pendingMs === "number" && pendingMs !== Infinity && (route.options.pendingComponent ?? ((_a3 = inner.router.options) == null ? void 0 : _a3.defaultPendingComponent)));
   if (shouldPending) {
     const pendingTimeout = setTimeout(() => {
       triggerOnReady(inner);
@@ -16041,7 +16041,7 @@ const preBeforeLoadSetup = (inner, matchId, route) => {
   return existingMatch._nonReactive.beforeLoadPromise ? existingMatch._nonReactive.beforeLoadPromise.then(then) : then();
 };
 const executeBeforeLoad = (inner, matchId, index2, route) => {
-  var _a2;
+  var _a3;
   const match = inner.router.getMatch(matchId);
   const prevLoadPromise = match._nonReactive.loadPromise;
   match._nonReactive.loadPromise = createControlledPromise(() => {
@@ -16056,7 +16056,7 @@ const executeBeforeLoad = (inner, matchId, index2, route) => {
   }
   setupPendingTimeout(inner, matchId, route, match);
   const abortController = new AbortController();
-  const parentMatchId = (_a2 = inner.matches[index2 - 1]) == null ? void 0 : _a2.id;
+  const parentMatchId = (_a3 = inner.matches[index2 - 1]) == null ? void 0 : _a3.id;
   const parentMatch = parentMatchId ? inner.router.getMatch(parentMatchId) : void 0;
   const parentMatchContext = (parentMatch == null ? void 0 : parentMatch.context) ?? inner.router.options.context ?? void 0;
   const context = { ...parentMatchContext, ...match.__routeContext };
@@ -16166,7 +16166,7 @@ const handleBeforeLoad = (inner, index2) => {
   return serverSsr();
 };
 const executeHead = (inner, matchId, route) => {
-  var _a2, _b2, _c2, _d2, _e2, _f2;
+  var _a3, _b3, _c2, _d2, _e2, _f2;
   const match = inner.router.getMatch(matchId);
   if (!match) {
     return;
@@ -16181,7 +16181,7 @@ const executeHead = (inner, matchId, route) => {
     loaderData: match.loaderData
   };
   return Promise.all([
-    (_b2 = (_a2 = route.options).head) == null ? void 0 : _b2.call(_a2, assetContext),
+    (_b3 = (_a3 = route.options).head) == null ? void 0 : _b3.call(_a3, assetContext),
     (_d2 = (_c2 = route.options).scripts) == null ? void 0 : _d2.call(_c2, assetContext),
     (_f2 = (_e2 = route.options).headers) == null ? void 0 : _f2.call(_e2, assetContext)
   ]).then(([headFnContent, scripts, headers]) => {
@@ -16220,15 +16220,15 @@ const getLoaderContext = (inner, matchId, index2, route) => {
   };
 };
 const runLoader = async (inner, matchId, index2, route) => {
-  var _a2, _b2, _c2, _d2;
+  var _a3, _b3, _c2, _d2;
   try {
     const match = inner.router.getMatch(matchId);
     try {
       if (!inner.router.isServer || match.ssr === true) {
         loadRouteChunk(route);
       }
-      const loaderResult = (_b2 = (_a2 = route.options).loader) == null ? void 0 : _b2.call(
-        _a2,
+      const loaderResult = (_b3 = (_a3 = route.options).loader) == null ? void 0 : _b3.call(
+        _a3,
         getLoaderContext(inner, matchId, index2, route)
       );
       const loaderResultIsPromise = route.options.loader && isPromise(loaderResult);
@@ -16309,7 +16309,7 @@ const runLoader = async (inner, matchId, index2, route) => {
   }
 };
 const loadRouteMatch = async (inner, index2) => {
-  var _a2, _b2;
+  var _a3, _b3;
   const { id: matchId, routeId } = inner.matches[index2];
   let loaderShouldRunAsync = false;
   let loaderIsRunningAsync = false;
@@ -16343,7 +16343,7 @@ const loadRouteMatch = async (inner, index2) => {
       const staleAge = preload2 ? route.options.preloadStaleTime ?? inner.router.options.defaultPreloadStaleTime ?? 3e4 : route.options.staleTime ?? inner.router.options.defaultStaleTime ?? 0;
       const shouldReloadOption = route.options.shouldReload;
       const shouldReload = typeof shouldReloadOption === "function" ? shouldReloadOption(getLoaderContext(inner, matchId, index2, route)) : shouldReloadOption;
-      const nextPreload = !!preload2 && !inner.router.state.matches.some((d) => d.id === matchId);
+      const nextPreload = !!preload2 && !inner.router.state.matches.some((d2) => d2.id === matchId);
       const match2 = inner.router.getMatch(matchId);
       match2._nonReactive.loaderPromise = createControlledPromise();
       if (nextPreload !== match2.preload) {
@@ -16387,8 +16387,8 @@ const loadRouteMatch = async (inner, index2) => {
   }
   const match = inner.router.getMatch(matchId);
   if (!loaderIsRunningAsync) {
-    (_a2 = match._nonReactive.loaderPromise) == null ? void 0 : _a2.resolve();
-    (_b2 = match._nonReactive.loadPromise) == null ? void 0 : _b2.resolve();
+    (_a3 = match._nonReactive.loaderPromise) == null ? void 0 : _a3.resolve();
+    (_b3 = match._nonReactive.loadPromise) == null ? void 0 : _b3.resolve();
   }
   clearTimeout(match._nonReactive.pendingTimeout);
   match._nonReactive.pendingTimeout = void 0;
@@ -16410,7 +16410,7 @@ async function loadMatches(arg) {
   const inner = Object.assign(arg, {
     matchPromises: []
   });
-  if (!inner.router.isServer && inner.router.state.matches.some((d) => d._forcePending)) {
+  if (!inner.router.isServer && inner.router.state.matches.some((d2) => d2._forcePending)) {
     triggerOnReady(inner);
   }
   try {
@@ -16452,10 +16452,10 @@ async function loadRouteChunk(route) {
   }
   if (!route._componentsLoaded && route._componentsPromise === void 0) {
     const loadComponents = () => {
-      var _a2;
+      var _a3;
       const preloads = [];
       for (const type of componentTypes) {
-        const preload2 = (_a2 = route.options[type]) == null ? void 0 : _a2.preload;
+        const preload2 = (_a3 = route.options[type]) == null ? void 0 : _a3.preload;
         if (preload2) preloads.push(preload2());
       }
       if (preloads.length)
@@ -16478,9 +16478,9 @@ function makeMaybe(value, error) {
   return { status: "success", value };
 }
 function routeNeedsPreload(route) {
-  var _a2;
+  var _a3;
   for (const componentType of componentTypes) {
-    if ((_a2 = route.options[componentType]) == null ? void 0 : _a2.preload) {
+    if ((_a3 = route.options[componentType]) == null ? void 0 : _a3.preload) {
       return true;
     }
   }
@@ -16516,7 +16516,7 @@ class RouterCore {
     this.isScrollRestorationSetup = false;
     this.startTransition = (fn) => fn();
     this.update = (newOptions) => {
-      var _a2;
+      var _a3;
       if (newOptions.notFoundRoute) {
         console.warn(
           "The notFoundRoute API is deprecated and will be removed in the next major version. See https://tanstack.com/router/v1/docs/framework/react/guide/not-found-errors#migrating-from-notfoundroute for more info."
@@ -16557,14 +16557,14 @@ class RouterCore {
             this.__store.state = {
               ...this.state,
               cachedMatches: this.state.cachedMatches.filter(
-                (d) => !["redirected"].includes(d.status)
+                (d2) => !["redirected"].includes(d2.status)
               )
             };
           }
         });
         setupScrollRestoration(this);
       }
-      if (typeof window !== "undefined" && "CSS" in window && typeof ((_a2 = window.CSS) == null ? void 0 : _a2.supports) === "function") {
+      if (typeof window !== "undefined" && "CSS" in window && typeof ((_a3 = window.CSS) == null ? void 0 : _a3.supports) === "function") {
         this.isViewTransitionTypesSupported = window.CSS.supports(
           "selector(:active-view-transition-type(a)"
         );
@@ -16689,14 +16689,14 @@ class RouterCore {
       match._nonReactive.pendingTimeout = void 0;
     };
     this.cancelMatches = () => {
-      var _a2;
-      (_a2 = this.state.pendingMatches) == null ? void 0 : _a2.forEach((match) => {
+      var _a3;
+      (_a3 = this.state.pendingMatches) == null ? void 0 : _a3.forEach((match) => {
         this.cancelMatch(match.id);
       });
     };
     this.buildLocation = (opts) => {
       const build = (dest = {}) => {
-        var _a2, _b2;
+        var _a3, _b3;
         const currentLocation = dest._fromLocation || this.latestLocation;
         const allCurrentLocationMatches = this.matchRoutes(currentLocation, {
           _buildLocation: true
@@ -16719,10 +16719,10 @@ class RouterCore {
         }).interpolatedPath;
         const destRoutes = this.matchRoutes(interpolatedNextTo, void 0, {
           _buildLocation: true
-        }).map((d) => this.looseRoutesById[d.routeId]);
+        }).map((d2) => this.looseRoutesById[d2.routeId]);
         if (Object.keys(nextParams).length > 0) {
           for (const route of destRoutes) {
-            const fn = ((_a2 = route.options.params) == null ? void 0 : _a2.stringify) ?? route.options.stringifyParams;
+            const fn = ((_a3 = route.options.params) == null ? void 0 : _a3.stringify) ?? route.options.stringifyParams;
             if (fn) {
               Object.assign(nextParams, fn(nextParams));
             }
@@ -16739,7 +16739,7 @@ class RouterCore {
           parseCache: this.parsePathnameCache
         }).interpolatedPath;
         let nextSearch = fromSearch;
-        if (opts._includeValidateSearch && ((_b2 = this.options.search) == null ? void 0 : _b2.strict)) {
+        if (opts._includeValidateSearch && ((_b3 = this.options.search) == null ? void 0 : _b3.strict)) {
           const validatedSearch = {};
           destRoutes.forEach((route) => {
             if (route.options.validateSearch) {
@@ -16780,17 +16780,17 @@ class RouterCore {
         };
       };
       const buildWithMatches = (dest = {}, maskedDest) => {
-        var _a2;
+        var _a3;
         const next = build(dest);
         let maskedNext = maskedDest ? build(maskedDest) : void 0;
         if (!maskedNext) {
           let params = {};
-          const foundMask = (_a2 = this.options.routeMasks) == null ? void 0 : _a2.find((d) => {
+          const foundMask = (_a3 = this.options.routeMasks) == null ? void 0 : _a3.find((d2) => {
             const match = matchPathname(
               this.basepath,
               next.pathname,
               {
-                to: d.from,
+                to: d2.from,
                 caseSensitive: false,
                 fuzzy: false
               },
@@ -16976,16 +16976,16 @@ class RouterCore {
         }
       }
       const pendingMatches = this.matchRoutes(this.latestLocation);
-      this.__store.setState((s) => ({
-        ...s,
+      this.__store.setState((s2) => ({
+        ...s2,
         status: "pending",
         statusCode: 200,
         isLoading: true,
         location: this.latestLocation,
         pendingMatches,
         // If a cached moved to pendingMatches, remove it from cachedMatches
-        cachedMatches: s.cachedMatches.filter(
-          (d) => !pendingMatches.some((e) => e.id === d.id)
+        cachedMatches: s2.cachedMatches.filter(
+          (d2) => !pendingMatches.some((e) => e.id === d2.id)
         )
       }));
     };
@@ -16995,7 +16995,7 @@ class RouterCore {
       let loadPromise;
       loadPromise = new Promise((resolve) => {
         this.startTransition(async () => {
-          var _a2;
+          var _a3;
           try {
             this.beforeLoad();
             const next = this.latestLocation;
@@ -17029,27 +17029,27 @@ class RouterCore {
                   let enteringMatches;
                   let stayingMatches;
                   batch(() => {
-                    this.__store.setState((s) => {
-                      const previousMatches = s.matches;
-                      const newMatches = s.pendingMatches || s.matches;
+                    this.__store.setState((s2) => {
+                      const previousMatches = s2.matches;
+                      const newMatches = s2.pendingMatches || s2.matches;
                       exitingMatches = previousMatches.filter(
-                        (match) => !newMatches.some((d) => d.id === match.id)
+                        (match) => !newMatches.some((d2) => d2.id === match.id)
                       );
                       enteringMatches = newMatches.filter(
-                        (match) => !previousMatches.some((d) => d.id === match.id)
+                        (match) => !previousMatches.some((d2) => d2.id === match.id)
                       );
                       stayingMatches = previousMatches.filter(
-                        (match) => newMatches.some((d) => d.id === match.id)
+                        (match) => newMatches.some((d2) => d2.id === match.id)
                       );
                       return {
-                        ...s,
+                        ...s2,
                         isLoading: false,
                         loadedAt: Date.now(),
                         matches: newMatches,
                         pendingMatches: void 0,
                         cachedMatches: [
-                          ...s.cachedMatches,
-                          ...exitingMatches.filter((d) => d.status !== "error")
+                          ...s2.cachedMatches,
+                          ...exitingMatches.filter((d2) => d2.status !== "error")
                         ]
                       };
                     });
@@ -17061,8 +17061,8 @@ class RouterCore {
                     [stayingMatches, "onStay"]
                   ].forEach(([matches, hook]) => {
                     matches.forEach((match) => {
-                      var _a22, _b2;
-                      (_b2 = (_a22 = this.looseRoutesById[match.routeId].options)[hook]) == null ? void 0 : _b2.call(_a22, match);
+                      var _a22, _b3;
+                      (_b3 = (_a22 = this.looseRoutesById[match.routeId].options)[hook]) == null ? void 0 : _b3.call(_a22, match);
                     });
                   });
                 });
@@ -17081,14 +17081,14 @@ class RouterCore {
             } else if (isNotFound(err)) {
               notFound = err;
             }
-            this.__store.setState((s) => ({
-              ...s,
-              statusCode: redirect2 ? redirect2.status : notFound ? 404 : s.matches.some((d) => d.status === "error") ? 500 : 200,
+            this.__store.setState((s2) => ({
+              ...s2,
+              statusCode: redirect2 ? redirect2.status : notFound ? 404 : s2.matches.some((d2) => d2.status === "error") ? 500 : 200,
               redirect: redirect2
             }));
           }
           if (this.latestLoadPromise === loadPromise) {
-            (_a2 = this.commitLocationPromise) == null ? void 0 : _a2.resolve();
+            (_a3 = this.commitLocationPromise) == null ? void 0 : _a3.resolve();
             this.latestLoadPromise = void 0;
             this.commitLocationPromise = void 0;
           }
@@ -17101,8 +17101,8 @@ class RouterCore {
         await this.latestLoadPromise;
       }
       if (this.hasNotFoundMatch()) {
-        this.__store.setState((s) => ({
-          ...s,
+        this.__store.setState((s2) => ({
+          ...s2,
           statusCode: 404
         }));
       }
@@ -17134,42 +17134,42 @@ class RouterCore {
       }
     };
     this.updateMatch = (id2, updater) => {
-      var _a2;
-      const matchesKey = ((_a2 = this.state.pendingMatches) == null ? void 0 : _a2.some((d) => d.id === id2)) ? "pendingMatches" : this.state.matches.some((d) => d.id === id2) ? "matches" : this.state.cachedMatches.some((d) => d.id === id2) ? "cachedMatches" : "";
+      var _a3;
+      const matchesKey = ((_a3 = this.state.pendingMatches) == null ? void 0 : _a3.some((d2) => d2.id === id2)) ? "pendingMatches" : this.state.matches.some((d2) => d2.id === id2) ? "matches" : this.state.cachedMatches.some((d2) => d2.id === id2) ? "cachedMatches" : "";
       if (matchesKey) {
-        this.__store.setState((s) => {
+        this.__store.setState((s2) => {
           var _a22;
           return {
-            ...s,
-            [matchesKey]: (_a22 = s[matchesKey]) == null ? void 0 : _a22.map((d) => d.id === id2 ? updater(d) : d)
+            ...s2,
+            [matchesKey]: (_a22 = s2[matchesKey]) == null ? void 0 : _a22.map((d2) => d2.id === id2 ? updater(d2) : d2)
           };
         });
       }
     };
     this.getMatch = (matchId) => {
-      var _a2;
-      const findFn = (d) => d.id === matchId;
-      return this.state.cachedMatches.find(findFn) ?? ((_a2 = this.state.pendingMatches) == null ? void 0 : _a2.find(findFn)) ?? this.state.matches.find(findFn);
+      var _a3;
+      const findFn = (d2) => d2.id === matchId;
+      return this.state.cachedMatches.find(findFn) ?? ((_a3 = this.state.pendingMatches) == null ? void 0 : _a3.find(findFn)) ?? this.state.matches.find(findFn);
     };
     this.invalidate = (opts) => {
-      const invalidate = (d) => {
-        var _a2;
-        if (((_a2 = opts == null ? void 0 : opts.filter) == null ? void 0 : _a2.call(opts, d)) ?? true) {
+      const invalidate = (d2) => {
+        var _a3;
+        if (((_a3 = opts == null ? void 0 : opts.filter) == null ? void 0 : _a3.call(opts, d2)) ?? true) {
           return {
-            ...d,
+            ...d2,
             invalid: true,
-            ...(opts == null ? void 0 : opts.forcePending) || d.status === "error" ? { status: "pending", error: void 0 } : void 0
+            ...(opts == null ? void 0 : opts.forcePending) || d2.status === "error" ? { status: "pending", error: void 0 } : void 0
           };
         }
-        return d;
+        return d2;
       };
-      this.__store.setState((s) => {
-        var _a2;
+      this.__store.setState((s2) => {
+        var _a3;
         return {
-          ...s,
-          matches: s.matches.map(invalidate),
-          cachedMatches: s.cachedMatches.map(invalidate),
-          pendingMatches: (_a2 = s.pendingMatches) == null ? void 0 : _a2.map(invalidate)
+          ...s2,
+          matches: s2.matches.map(invalidate),
+          cachedMatches: s2.cachedMatches.map(invalidate),
+          pendingMatches: (_a3 = s2.pendingMatches) == null ? void 0 : _a3.map(invalidate)
         };
       });
       this.shouldViewTransition = false;
@@ -17188,33 +17188,33 @@ class RouterCore {
     this.clearCache = (opts) => {
       const filter2 = opts == null ? void 0 : opts.filter;
       if (filter2 !== void 0) {
-        this.__store.setState((s) => {
+        this.__store.setState((s2) => {
           return {
-            ...s,
-            cachedMatches: s.cachedMatches.filter(
-              (m) => !filter2(m)
+            ...s2,
+            cachedMatches: s2.cachedMatches.filter(
+              (m2) => !filter2(m2)
             )
           };
         });
       } else {
-        this.__store.setState((s) => {
+        this.__store.setState((s2) => {
           return {
-            ...s,
+            ...s2,
             cachedMatches: []
           };
         });
       }
     };
     this.clearExpiredCache = () => {
-      const filter2 = (d) => {
-        const route = this.looseRoutesById[d.routeId];
+      const filter2 = (d2) => {
+        const route = this.looseRoutesById[d2.routeId];
         if (!route.options.loader) {
           return true;
         }
-        const gcTime = (d.preload ? route.options.preloadGcTime ?? this.options.defaultPreloadGcTime : route.options.gcTime ?? this.options.defaultGcTime) ?? 5 * 60 * 1e3;
-        const isError = d.status === "error";
+        const gcTime = (d2.preload ? route.options.preloadGcTime ?? this.options.defaultPreloadGcTime : route.options.gcTime ?? this.options.defaultGcTime) ?? 5 * 60 * 1e3;
+        const isError = d2.status === "error";
         if (isError) return true;
-        const gcEligible = Date.now() - d.updatedAt >= gcTime;
+        const gcEligible = Date.now() - d2.updatedAt >= gcTime;
         return gcEligible;
       };
       this.clearCache({ filter: filter2 });
@@ -17229,19 +17229,19 @@ class RouterCore {
       });
       const activeMatchIds = new Set(
         [...this.state.matches, ...this.state.pendingMatches ?? []].map(
-          (d) => d.id
+          (d2) => d2.id
         )
       );
       const loadedMatchIds = /* @__PURE__ */ new Set([
         ...activeMatchIds,
-        ...this.state.cachedMatches.map((d) => d.id)
+        ...this.state.cachedMatches.map((d2) => d2.id)
       ]);
       batch(() => {
         matches.forEach((match) => {
           if (!loadedMatchIds.has(match.id)) {
-            this.__store.setState((s) => ({
-              ...s,
-              cachedMatches: [...s.cachedMatches, match]
+            this.__store.setState((s2) => ({
+              ...s2,
+              cachedMatches: [...s2.cachedMatches, match]
             }));
           }
         });
@@ -17254,7 +17254,7 @@ class RouterCore {
           preload: true,
           updateMatch: (id2, updater) => {
             if (activeMatchIds.has(id2)) {
-              matches = matches.map((d) => d.id === id2 ? updater(d) : d);
+              matches = matches.map((d2) => d2.id === id2 ? updater(d2) : d2);
             } else {
               this.updateMatch(id2, updater);
             }
@@ -17317,7 +17317,7 @@ class RouterCore {
     };
     this.hasNotFoundMatch = () => {
       return this.__store.state.matches.some(
-        (d) => d.status === "notFound" || d.globalNotFound
+        (d2) => d2.status === "notFound" || d2.globalNotFound
       );
     };
     this.update({
@@ -17348,10 +17348,10 @@ class RouterCore {
     return this.routesById;
   }
   matchRoutesInternal(next, opts) {
-    var _a2;
+    var _a3;
     const { foundRoute, matchedRoutes, routeParams } = this.getMatchedRoutes(
       next.pathname,
-      (_a2 = opts == null ? void 0 : opts.dest) == null ? void 0 : _a2.to
+      (_a3 = opts == null ? void 0 : opts.dest) == null ? void 0 : _a3.to
     );
     let isGlobalNotFound = false;
     if (
@@ -17388,7 +17388,7 @@ class RouterCore {
       return parentContext;
     };
     matchedRoutes.forEach((route, index2) => {
-      var _a22, _b2, _c2;
+      var _a22, _b3, _c2;
       const parentMatch = matches[index2 - 1];
       const [preMatchSearch, strictMatchSearch, searchError] = (() => {
         const parentSearch = (parentMatch == null ? void 0 : parentMatch.search) ?? next.search;
@@ -17416,7 +17416,7 @@ class RouterCore {
           return [parentSearch, {}, searchParamError];
         }
       })();
-      const loaderDeps = ((_b2 = (_a22 = route.options).loaderDeps) == null ? void 0 : _b2.call(_a22, {
+      const loaderDeps = ((_b3 = (_a22 = route.options).loaderDeps) == null ? void 0 : _b3.call(_a22, {
         search: preMatchSearch
       })) ?? "";
       const loaderDepsHash = loaderDeps ? JSON.stringify(loaderDeps) : "";
@@ -17434,7 +17434,7 @@ class RouterCore {
       }).interpolatedPath + loaderDepsHash;
       const existingMatch = this.getMatch(matchId);
       const previousMatch = this.state.matches.find(
-        (d) => d.routeId === route.id
+        (d2) => d2.routeId === route.id
       );
       const strictParams = (existingMatch == null ? void 0 : existingMatch._strictParams) ?? usedParams;
       let paramsError = void 0;
@@ -17599,13 +17599,13 @@ function getMatchedRoutes({
   let routeParams = {};
   const trimmedPath = trimPathRight(pathname);
   const getMatchedParams = (route) => {
-    var _a2;
+    var _a3;
     const result = matchPathname(
       basepath,
       trimmedPath,
       {
         to: route.fullPath,
-        caseSensitive: ((_a2 = route.options) == null ? void 0 : _a2.caseSensitive) ?? caseSensitive,
+        caseSensitive: ((_a3 = route.options) == null ? void 0 : _a3.caseSensitive) ?? caseSensitive,
         // we need fuzzy matching for `notFoundMode: 'fuzzy'`
         fuzzy: true
       },
@@ -17654,10 +17654,10 @@ function applySearchMiddleware({
 }) {
   const allMiddlewares = destRoutes.reduce(
     (acc, route) => {
-      var _a2;
+      var _a3;
       const middlewares = [];
       if ("search" in route.options) {
-        if ((_a2 = route.options.search) == null ? void 0 : _a2.middlewares) {
+        if ((_a3 = route.options.search) == null ? void 0 : _a3.middlewares) {
           middlewares.push(...route.options.search.middlewares);
         }
       } else if (route.options.preSearchFilters || route.options.postSearchFilters) {
@@ -17728,11 +17728,11 @@ const preloadWarning = "Error preloading route! ☝️";
 class BaseRoute {
   constructor(options) {
     this.init = (opts) => {
-      var _a2, _b2;
+      var _a3, _b3;
       this.originalIndex = opts.originalIndex;
       const options2 = this.options;
       const isRoot = !(options2 == null ? void 0 : options2.path) && !(options2 == null ? void 0 : options2.id);
-      this.parentRoute = (_b2 = (_a2 = this.options).getParentRoute) == null ? void 0 : _b2.call(_a2);
+      this.parentRoute = (_b3 = (_a3 = this.options).getParentRoute) == null ? void 0 : _b3.call(_a3);
       if (isRoot) {
         this._path = rootRouteId;
       } else if (!this.parentRoute) {
@@ -17888,7 +17888,7 @@ function ErrorComponent({ error }) {
             fontWeight: "bold",
             borderRadius: ".25rem"
           },
-          onClick: () => setShow((d) => !d),
+          onClick: () => setShow((d2) => !d2),
           children: show ? "Hide Error" : "Show Error"
         }
       )
@@ -17938,8 +17938,8 @@ var useSyncExternalStoreShim_production = {};
  * LICENSE file in the root directory of this source tree.
  */
 var React$1 = reactExports;
-function is$1(x, y) {
-  return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+function is$1(x2, y2) {
+  return x2 === y2 && (0 !== x2 || 1 / x2 === 1 / y2) || x2 !== x2 && y2 !== y2;
 }
 var objectIs$1 = "function" === typeof Object.is ? Object.is : is$1, useState = React$1.useState, useEffect$1 = React$1.useEffect, useLayoutEffect$1 = React$1.useLayoutEffect, useDebugValue$1 = React$1.useDebugValue;
 function useSyncExternalStore$2(subscribe2, getSnapshot) {
@@ -17993,8 +17993,8 @@ var shimExports = shim$2.exports;
  * LICENSE file in the root directory of this source tree.
  */
 var React = reactExports, shim = shimExports;
-function is(x, y) {
-  return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+function is(x2, y2) {
+  return x2 === y2 && (0 !== x2 || 1 / x2 === 1 / y2) || x2 !== x2 && y2 !== y2;
 }
 var objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef = React.useRef, useEffect = React.useEffect, useMemo = React.useMemo, useDebugValue = React.useDebugValue;
 withSelector_production.useSyncExternalStoreWithSelector = function(subscribe2, getSnapshot, getServerSnapshot, selector, isEqual) {
@@ -18052,7 +18052,7 @@ withSelector_production.useSyncExternalStoreWithSelector = function(subscribe2, 
   withSelector.exports = withSelector_production;
 }
 var withSelectorExports = withSelector.exports;
-function useStore(store, selector = (d) => d) {
+function useStore(store, selector = (d2) => d2) {
   const slice = withSelectorExports.useSyncExternalStoreWithSelector(
     store.subscribe,
     () => store.state,
@@ -18071,15 +18071,15 @@ function shallow(objA, objB) {
   }
   if (objA instanceof Map && objB instanceof Map) {
     if (objA.size !== objB.size) return false;
-    for (const [k, v] of objA) {
-      if (!objB.has(k) || !Object.is(v, objB.get(k))) return false;
+    for (const [k2, v2] of objA) {
+      if (!objB.has(k2) || !Object.is(v2, objB.get(k2))) return false;
     }
     return true;
   }
   if (objA instanceof Set && objB instanceof Set) {
     if (objA.size !== objB.size) return false;
-    for (const v of objA) {
-      if (!objB.has(v)) return false;
+    for (const v2 of objA) {
+      if (!objB.has(v2)) return false;
     }
     return true;
   }
@@ -18153,7 +18153,7 @@ function useMatch(opts) {
   const matchSelection = useRouterState({
     select: (state) => {
       const match = state.matches.find(
-        (d) => opts.from ? opts.from === d.routeId : d.id === nearestMatchId
+        (d2) => opts.from ? opts.from === d2.routeId : d2.id === nearestMatchId
       );
       invariant$1(
         !((opts.shouldThrow ?? true) && !match),
@@ -18173,8 +18173,8 @@ function useLoaderData(opts) {
     from: opts.from,
     strict: opts.strict,
     structuralSharing: opts.structuralSharing,
-    select: (s) => {
-      return opts.select ? opts.select(s.loaderData) : s.loaderData;
+    select: (s2) => {
+      return opts.select ? opts.select(s2.loaderData) : s2.loaderData;
     }
   });
 }
@@ -18182,8 +18182,8 @@ function useLoaderDeps(opts) {
   const { select, ...rest } = opts;
   return useMatch({
     ...rest,
-    select: (s) => {
-      return select ? select(s.loaderDeps) : s.loaderDeps;
+    select: (s2) => {
+      return select ? select(s2.loaderDeps) : s2.loaderDeps;
     }
   });
 }
@@ -18307,7 +18307,7 @@ function useLinkProps(options, forwardedRef) {
     return "internal";
   }, [to]);
   const currentSearch = useRouterState({
-    select: (s) => s.location.search,
+    select: (s2) => s2.location.search,
     structuralSharing: true
   });
   const from = options.from;
@@ -18338,11 +18338,11 @@ function useLinkProps(options, forwardedRef) {
   const preload2 = options.reloadDocument || isExternal ? false : userPreload ?? router2.options.defaultPreload;
   const preloadDelay = userPreloadDelay ?? router2.options.defaultPreloadDelay ?? 0;
   const isActive = useRouterState({
-    select: (s) => {
+    select: (s2) => {
       if (isExternal) return false;
       if (activeOptions == null ? void 0 : activeOptions.exact) {
         const testExact = exactPathTest(
-          s.location.pathname,
+          s2.location.pathname,
           next.pathname,
           router2.basepath
         );
@@ -18351,7 +18351,7 @@ function useLinkProps(options, forwardedRef) {
         }
       } else {
         const currentPathSplit = removeTrailingSlash(
-          s.location.pathname,
+          s2.location.pathname,
           router2.basepath
         );
         const nextPathSplit = removeTrailingSlash(
@@ -18364,7 +18364,7 @@ function useLinkProps(options, forwardedRef) {
         }
       }
       if ((activeOptions == null ? void 0 : activeOptions.includeSearch) ?? true) {
-        const searchTest = deepEqual(s.location.search, next.search, {
+        const searchTest = deepEqual(s2.location.search, next.search, {
           partial: !(activeOptions == null ? void 0 : activeOptions.exact),
           ignoreUndefined: !(activeOptions == null ? void 0 : activeOptions.explicitUndefined)
         });
@@ -18373,7 +18373,7 @@ function useLinkProps(options, forwardedRef) {
         }
       }
       if (activeOptions == null ? void 0 : activeOptions.includeHash) {
-        return s.location.hash === next.hash;
+        return s2.location.hash === next.hash;
       }
       return true;
     }
@@ -18448,7 +18448,7 @@ function useLinkProps(options, forwardedRef) {
       ...onTouchStart && { onTouchStart }
     };
   }
-  const handleFocus = (_) => {
+  const handleFocus = (_2) => {
     if (disabled) return;
     if (preload2) {
       doPreload();
@@ -18572,7 +18572,7 @@ class Route extends BaseRoute {
       return useMatch({
         ...opts,
         from: this.id,
-        select: (d) => (opts == null ? void 0 : opts.select) ? opts.select(d.context) : d.context
+        select: (d2) => (opts == null ? void 0 : opts.select) ? opts.select(d2.context) : d2.context
       });
     };
     this.useSearch = (opts) => {
@@ -18626,7 +18626,7 @@ class RootRoute extends BaseRootRoute {
       return useMatch({
         ...opts,
         from: this.id,
-        select: (d) => (opts == null ? void 0 : opts.select) ? opts.select(d.context) : d.context
+        select: (d2) => (opts == null ? void 0 : opts.select) ? opts.select(d2.context) : d2.context
       });
     };
     this.useSearch = (opts) => {
@@ -18699,7 +18699,7 @@ class LazyRoute {
     this.useRouteContext = (opts2) => {
       return useMatch({
         from: this.options.id,
-        select: (d) => (opts2 == null ? void 0 : opts2.select) ? opts2.select(d.context) : d.context
+        select: (d2) => (opts2 == null ? void 0 : opts2.select) ? opts2.select(d2.context) : d2.context
       });
     };
     this.useSearch = (opts2) => {
@@ -18741,9 +18741,9 @@ function Transitioner() {
   const mountLoadForRouter = reactExports.useRef({ router: router2, mounted: false });
   const [isTransitioning, setIsTransitioning] = reactExports.useState(false);
   const { hasPendingMatches, isLoading } = useRouterState({
-    select: (s) => ({
-      isLoading: s.isLoading,
-      hasPendingMatches: s.matches.some((d) => d.status === "pending")
+    select: (s2) => ({
+      isLoading: s2.isLoading,
+      hasPendingMatches: s2.matches.some((d2) => d2.status === "pending")
     }),
     structuralSharing: true
   });
@@ -18816,10 +18816,10 @@ function Transitioner() {
         type: "onResolved",
         ...getLocationChangeInfo(router2.state)
       });
-      router2.__store.setState((s) => ({
-        ...s,
+      router2.__store.setState((s2) => ({
+        ...s2,
         status: "idle",
-        resolvedLocation: s.location
+        resolvedLocation: s2.location
       }));
       handleHashScroll(router2);
     }
@@ -18828,24 +18828,24 @@ function Transitioner() {
 }
 function CatchNotFound(props) {
   const resetKey = useRouterState({
-    select: (s) => `not-found-${s.location.pathname}-${s.status}`
+    select: (s2) => `not-found-${s2.location.pathname}-${s2.status}`
   });
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
     CatchBoundary,
     {
       getResetKey: () => resetKey,
       onCatch: (error, errorInfo) => {
-        var _a2;
+        var _a3;
         if (isNotFound(error)) {
-          (_a2 = props.onCatch) == null ? void 0 : _a2.call(props, error, errorInfo);
+          (_a3 = props.onCatch) == null ? void 0 : _a3.call(props, error, errorInfo);
         } else {
           throw error;
         }
       },
       errorComponent: ({ error }) => {
-        var _a2;
+        var _a3;
         if (isNotFound(error)) {
-          return (_a2 = props.fallback) == null ? void 0 : _a2.call(props, error);
+          return (_a3 = props.fallback) == null ? void 0 : _a3.call(props, error);
         } else {
           throw error;
         }
@@ -18910,11 +18910,11 @@ function ScrollRestoration() {
 const Match = reactExports.memo(function MatchImpl({
   matchId
 }) {
-  var _a2, _b2;
+  var _a3, _b3;
   const router2 = useRouter();
   const matchState = useRouterState({
-    select: (s) => {
-      const match = s.matches.find((d) => d.id === matchId);
+    select: (s2) => {
+      const match = s2.matches.find((d2) => d2.id === matchId);
       invariant$1(
         match
       );
@@ -18933,23 +18933,23 @@ const Match = reactExports.memo(function MatchImpl({
   const routeOnCatch = route.options.onCatch ?? router2.options.defaultOnCatch;
   const routeNotFoundComponent = route.isRoot ? (
     // If it's the root route, use the globalNotFound option, with fallback to the notFoundRoute's component
-    route.options.notFoundComponent ?? ((_a2 = router2.options.notFoundRoute) == null ? void 0 : _a2.options.component)
+    route.options.notFoundComponent ?? ((_a3 = router2.options.notFoundRoute) == null ? void 0 : _a3.options.component)
   ) : route.options.notFoundComponent;
   const resolvedNoSsr = matchState.ssr === false || matchState.ssr === "data-only";
   const ResolvedSuspenseBoundary = (
     // If we're on the root route, allow forcefully wrapping in suspense
-    (!route.isRoot || route.options.wrapInSuspense || resolvedNoSsr) && (route.options.wrapInSuspense ?? PendingComponent ?? (((_b2 = route.options.errorComponent) == null ? void 0 : _b2.preload) || resolvedNoSsr)) ? reactExports.Suspense : SafeFragment
+    (!route.isRoot || route.options.wrapInSuspense || resolvedNoSsr) && (route.options.wrapInSuspense ?? PendingComponent ?? (((_b3 = route.options.errorComponent) == null ? void 0 : _b3.preload) || resolvedNoSsr)) ? reactExports.Suspense : SafeFragment
   );
   const ResolvedCatchBoundary = routeErrorComponent ? CatchBoundary : SafeFragment;
   const ResolvedNotFoundBoundary = routeNotFoundComponent ? CatchNotFound : SafeFragment;
   const resetKey = useRouterState({
-    select: (s) => s.loadedAt
+    select: (s2) => s2.loadedAt
   });
   const parentRouteId = useRouterState({
-    select: (s) => {
+    select: (s2) => {
       var _a22;
-      const index2 = s.matches.findIndex((d) => d.id === matchId);
-      return (_a22 = s.matches[index2 - 1]) == null ? void 0 : _a22.routeId;
+      const index2 = s2.matches.findIndex((d2) => d2.id === matchId);
+      return (_a22 = s2.matches[index2 - 1]) == null ? void 0 : _a22.routeId;
     }
   });
   const ShellComponent = route.isRoot ? route.options.shellComponent ?? SafeFragment : SafeFragment;
@@ -19007,11 +19007,11 @@ function OnRendered() {
 const MatchInner = reactExports.memo(function MatchInnerImpl({
   matchId
 }) {
-  var _a2, _b2, _c2, _d2;
+  var _a3, _b3, _c2, _d2;
   const router2 = useRouter();
   const { match, key, routeId } = useRouterState({
-    select: (s) => {
-      const match2 = s.matches.find((d) => d.id === matchId);
+    select: (s2) => {
+      const match2 = s2.matches.find((d2) => d2.id === matchId);
       const routeId2 = match2.routeId;
       const remountFn = router2.routesById[routeId2].options.remountDeps ?? router2.options.defaultRemountDeps;
       const remountDeps = remountFn == null ? void 0 : remountFn({
@@ -19044,10 +19044,10 @@ const MatchInner = reactExports.memo(function MatchInnerImpl({
     return /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {});
   }, [key, route.options.component, router2.options.defaultComponent]);
   if (match._displayPending) {
-    throw (_a2 = router2.getMatch(match.id)) == null ? void 0 : _a2._nonReactive.displayPendingPromise;
+    throw (_a3 = router2.getMatch(match.id)) == null ? void 0 : _a3._nonReactive.displayPendingPromise;
   }
   if (match._forcePending) {
-    throw (_b2 = router2.getMatch(match.id)) == null ? void 0 : _b2._nonReactive.minPendingPromise;
+    throw (_b3 = router2.getMatch(match.id)) == null ? void 0 : _b3._nonReactive.minPendingPromise;
   }
   if (match.status === "pending") {
     const pendingMinMs = route.options.pendingMinMs ?? router2.options.defaultPendingMinMs;
@@ -19096,16 +19096,16 @@ const Outlet = reactExports.memo(function OutletImpl() {
   const router2 = useRouter();
   const matchId = reactExports.useContext(matchContext);
   const routeId = useRouterState({
-    select: (s) => {
-      var _a2;
-      return (_a2 = s.matches.find((d) => d.id === matchId)) == null ? void 0 : _a2.routeId;
+    select: (s2) => {
+      var _a3;
+      return (_a3 = s2.matches.find((d2) => d2.id === matchId)) == null ? void 0 : _a3.routeId;
     }
   });
   const route = router2.routesById[routeId];
   const parentGlobalNotFound = useRouterState({
-    select: (s) => {
-      const matches = s.matches;
-      const parentMatch = matches.find((d) => d.id === matchId);
+    select: (s2) => {
+      const matches = s2.matches;
+      const parentMatch = matches.find((d2) => d2.id === matchId);
       invariant$1(
         parentMatch
       );
@@ -19113,11 +19113,11 @@ const Outlet = reactExports.memo(function OutletImpl() {
     }
   });
   const childMatchId = useRouterState({
-    select: (s) => {
-      var _a2;
-      const matches = s.matches;
-      const index2 = matches.findIndex((d) => d.id === matchId);
-      return (_a2 = matches[index2 + 1]) == null ? void 0 : _a2.id;
+    select: (s2) => {
+      var _a3;
+      const matches = s2.matches;
+      const index2 = matches.findIndex((d2) => d2.id === matchId);
+      return (_a3 = matches[index2 + 1]) == null ? void 0 : _a3.id;
     }
   });
   const pendingElement = router2.options.defaultPendingComponent ? /* @__PURE__ */ jsxRuntimeExports.jsx(router2.options.defaultPendingComponent, {}) : null;
@@ -19146,13 +19146,13 @@ function Matches() {
 function MatchesInner() {
   const router2 = useRouter();
   const matchId = useRouterState({
-    select: (s) => {
-      var _a2;
-      return (_a2 = s.matches[0]) == null ? void 0 : _a2.id;
+    select: (s2) => {
+      var _a3;
+      return (_a3 = s2.matches[0]) == null ? void 0 : _a3.id;
     }
   });
   const resetKey = useRouterState({
-    select: (s) => s.loadedAt
+    select: (s2) => s2.loadedAt
   });
   const matchComponent = matchId ? /* @__PURE__ */ jsxRuntimeExports.jsx(Match, { matchId }) : null;
   return /* @__PURE__ */ jsxRuntimeExports.jsx(matchContext.Provider, { value: matchId, children: router2.options.disableGlobalCatchBoundary ? matchComponent : /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -19312,18 +19312,18 @@ const createLucideIcon = (iconName, iconNode) => {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$t = [
+const __iconNode$x = [
   ["path", { d: "M5 12h14", key: "1ays0h" }],
   ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
 ];
-const ArrowRight = createLucideIcon("arrow-right", __iconNode$t);
+const ArrowRight = createLucideIcon("arrow-right", __iconNode$x);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$s = [
+const __iconNode$w = [
   ["path", { d: "M12 7v14", key: "1akyts" }],
   [
     "path",
@@ -19333,23 +19333,73 @@ const __iconNode$s = [
     }
   ]
 ];
-const BookOpen = createLucideIcon("book-open", __iconNode$s);
+const BookOpen = createLucideIcon("book-open", __iconNode$w);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$r = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-const Check = createLucideIcon("check", __iconNode$r);
+const __iconNode$v = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
+const ChevronRight = createLucideIcon("chevron-right", __iconNode$v);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$q = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
-const ChevronRight = createLucideIcon("chevron-right", __iconNode$q);
+const __iconNode$u = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
+  ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
+];
+const CircleAlert = createLucideIcon("circle-alert", __iconNode$u);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$t = [
+  ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
+  ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
+];
+const CircleCheckBig = createLucideIcon("circle-check-big", __iconNode$t);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$s = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+];
+const CircleCheck = createLucideIcon("circle-check", __iconNode$s);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$r = [
+  ["circle", { cx: "8", cy: "8", r: "6", key: "3yglwk" }],
+  ["path", { d: "M18.09 10.37A6 6 0 1 1 10.34 18", key: "t5s6rm" }],
+  ["path", { d: "M7 6h1v4", key: "1obek4" }],
+  ["path", { d: "m16.71 13.88.7.71-2.82 2.82", key: "1rbuyh" }]
+];
+const Coins = createLucideIcon("coins", __iconNode$r);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$q = [
+  ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
+  ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
+];
+const Copy = createLucideIcon("copy", __iconNode$q);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -19357,11 +19407,10 @@ const ChevronRight = createLucideIcon("chevron-right", __iconNode$q);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$p = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
-  ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
+  ["rect", { width: "20", height: "14", x: "2", y: "5", rx: "2", key: "ynyp8z" }],
+  ["line", { x1: "2", x2: "22", y1: "10", y2: "10", key: "1b3vmo" }]
 ];
-const CircleAlert = createLucideIcon("circle-alert", __iconNode$p);
+const CreditCard = createLucideIcon("credit-card", __iconNode$p);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -19369,30 +19418,6 @@ const CircleAlert = createLucideIcon("circle-alert", __iconNode$p);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$o = [
-  ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
-  ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
-];
-const CircleCheckBig = createLucideIcon("circle-check-big", __iconNode$o);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$n = [
-  ["circle", { cx: "8", cy: "8", r: "6", key: "3yglwk" }],
-  ["path", { d: "M18.09 10.37A6 6 0 1 1 10.34 18", key: "t5s6rm" }],
-  ["path", { d: "M7 6h1v4", key: "1obek4" }],
-  ["path", { d: "m16.71 13.88.7.71-2.82 2.82", key: "1rbuyh" }]
-];
-const Coins = createLucideIcon("coins", __iconNode$n);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$m = [
   [
     "path",
     {
@@ -19402,7 +19427,31 @@ const __iconNode$m = [
   ],
   ["path", { d: "M5 21h14", key: "11awu3" }]
 ];
-const Crown = createLucideIcon("crown", __iconNode$m);
+const Crown = createLucideIcon("crown", __iconNode$o);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$n = [
+  ["path", { d: "M12 15V3", key: "m9g1x1" }],
+  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
+];
+const Download = createLucideIcon("download", __iconNode$n);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$m = [
+  ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+  ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+  ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+];
+const ExternalLink = createLucideIcon("external-link", __iconNode$m);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -19410,18 +19459,6 @@ const Crown = createLucideIcon("crown", __iconNode$m);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$l = [
-  ["path", { d: "M12 15V3", key: "m9g1x1" }],
-  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
-  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
-];
-const Download = createLucideIcon("download", __iconNode$l);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$k = [
   [
     "path",
     {
@@ -19431,7 +19468,19 @@ const __iconNode$k = [
   ],
   ["path", { d: "M9 18c-4.51 2-5-2-7-2", key: "9comsn" }]
 ];
-const Github = createLucideIcon("github", __iconNode$k);
+const Github = createLucideIcon("github", __iconNode$l);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$k = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
+  ["path", { d: "M2 12h20", key: "9i4pu4" }]
+];
+const Globe = createLucideIcon("globe", __iconNode$k);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -19439,18 +19488,6 @@ const Github = createLucideIcon("github", __iconNode$k);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$j = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
-  ["path", { d: "M2 12h20", key: "9i4pu4" }]
-];
-const Globe = createLucideIcon("globe", __iconNode$j);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$i = [
   [
     "path",
     {
@@ -19460,7 +19497,19 @@ const __iconNode$i = [
   ],
   ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
 ];
-const KeyRound = createLucideIcon("key-round", __iconNode$i);
+const KeyRound = createLucideIcon("key-round", __iconNode$j);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$i = [
+  ["path", { d: "m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4", key: "g0fldk" }],
+  ["path", { d: "m21 2-9.6 9.6", key: "1j0ho8" }],
+  ["circle", { cx: "7.5", cy: "15.5", r: "5.5", key: "yqb3hr" }]
+];
+const Key = createLucideIcon("key", __iconNode$i);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -19468,18 +19517,6 @@ const KeyRound = createLucideIcon("key-round", __iconNode$i);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$h = [
-  ["path", { d: "m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4", key: "g0fldk" }],
-  ["path", { d: "m21 2-9.6 9.6", key: "1j0ho8" }],
-  ["circle", { cx: "7.5", cy: "15.5", r: "5.5", key: "yqb3hr" }]
-];
-const Key = createLucideIcon("key", __iconNode$h);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$g = [
   [
     "path",
     {
@@ -19502,14 +19539,14 @@ const __iconNode$g = [
     }
   ]
 ];
-const Layers = createLucideIcon("layers", __iconNode$g);
+const Layers = createLucideIcon("layers", __iconNode$h);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$f = [
+const __iconNode$g = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "m4.93 4.93 4.24 4.24", key: "1ymg45" }],
   ["path", { d: "m14.83 9.17 4.24-4.24", key: "1cb5xl" }],
@@ -19517,15 +19554,26 @@ const __iconNode$f = [
   ["path", { d: "m9.17 14.83-4.24 4.24", key: "bqpfvv" }],
   ["circle", { cx: "12", cy: "12", r: "4", key: "4exip2" }]
 ];
-const LifeBuoy = createLucideIcon("life-buoy", __iconNode$f);
+const LifeBuoy = createLucideIcon("life-buoy", __iconNode$g);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$e = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
-const LoaderCircle = createLucideIcon("loader-circle", __iconNode$e);
+const __iconNode$f = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
+const LoaderCircle = createLucideIcon("loader-circle", __iconNode$f);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$e = [
+  ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+  ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1", key: "1mm8w8" }]
+];
+const LockOpen = createLucideIcon("lock-open", __iconNode$e);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -19693,7 +19741,7 @@ const __iconNode = [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
 ];
-const X = createLucideIcon("x", __iconNode);
+const X$1 = createLucideIcon("x", __iconNode);
 const LayoutGroupContext = reactExports.createContext({});
 function useConstant(init) {
   const ref = reactExports.useRef(null);
@@ -19714,21 +19762,21 @@ function removeItem(arr, item) {
   if (index2 > -1)
     arr.splice(index2, 1);
 }
-const clamp = (min, max, v) => {
-  if (v > max)
+const clamp = (min, max, v2) => {
+  if (v2 > max)
     return max;
-  if (v < min)
+  if (v2 < min)
     return min;
-  return v;
+  return v2;
 };
 let invariant = () => {
 };
 const MotionGlobalConfig = {};
-const isNumericalString = (v) => /^-?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(v);
+const isNumericalString = (v2) => /^-?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(v2);
 function isObject$1(value) {
   return typeof value === "object" && value !== null;
 }
-const isZeroValueString = (v) => /^0[^.\s]+$/u.test(v);
+const isZeroValueString = (v2) => /^0[^.\s]+$/u.test(v2);
 // @__NO_SIDE_EFFECTS__
 function memo(callback) {
   let result;
@@ -19739,7 +19787,7 @@ function memo(callback) {
   };
 }
 const noop = /* @__NO_SIDE_EFFECTS__ */ (any) => any;
-const combineFunctions = (a, b) => (v) => b(a(v));
+const combineFunctions = (a2, b2) => (v2) => b2(a2(v2));
 const pipe = (...transformers) => transformers.reduce(combineFunctions);
 const progress = /* @__NO_SIDE_EFFECTS__ */ (from, to, value) => {
   const toFromDifference = to - from;
@@ -19753,16 +19801,16 @@ class SubscriptionManager {
     addUniqueItem(this.subscriptions, handler);
     return () => removeItem(this.subscriptions, handler);
   }
-  notify(a, b, c) {
+  notify(a2, b2, c2) {
     const numSubscriptions = this.subscriptions.length;
     if (!numSubscriptions)
       return;
     if (numSubscriptions === 1) {
-      this.subscriptions[0](a, b, c);
+      this.subscriptions[0](a2, b2, c2);
     } else {
       for (let i = 0; i < numSubscriptions; i++) {
         const handler = this.subscriptions[i];
-        handler && handler(a, b, c);
+        handler && handler(a2, b2, c2);
       }
     }
   }
@@ -19781,13 +19829,13 @@ function velocityPerSecond(velocity, frameDuration) {
 const calcBezier = (t, a1, a2) => (((1 - 3 * a2 + 3 * a1) * t + (3 * a2 - 6 * a1)) * t + 3 * a1) * t;
 const subdivisionPrecision = 1e-7;
 const subdivisionMaxIterations = 12;
-function binarySubdivide(x, lowerBound, upperBound, mX1, mX2) {
+function binarySubdivide(x2, lowerBound, upperBound, mX1, mX2) {
   let currentX;
   let currentT;
   let i = 0;
   do {
     currentT = lowerBound + (upperBound - lowerBound) / 2;
-    currentX = calcBezier(currentT, mX1, mX2) - x;
+    currentX = calcBezier(currentT, mX1, mX2) - x2;
     if (currentX > 0) {
       upperBound = currentT;
     } else {
@@ -19802,13 +19850,13 @@ function cubicBezier(mX1, mY1, mX2, mY2) {
   const getTForX = (aX) => binarySubdivide(aX, 0, 1, mX1, mX2);
   return (t) => t === 0 || t === 1 ? t : calcBezier(getTForX(t), mY1, mY2);
 }
-const mirrorEasing = (easing) => (p) => p <= 0.5 ? easing(2 * p) / 2 : (2 - easing(2 * (1 - p))) / 2;
-const reverseEasing = (easing) => (p) => 1 - easing(1 - p);
+const mirrorEasing = (easing) => (p2) => p2 <= 0.5 ? easing(2 * p2) / 2 : (2 - easing(2 * (1 - p2))) / 2;
+const reverseEasing = (easing) => (p2) => 1 - easing(1 - p2);
 const backOut = /* @__PURE__ */ cubicBezier(0.33, 1.53, 0.69, 0.99);
 const backIn = /* @__PURE__ */ reverseEasing(backOut);
 const backInOut = /* @__PURE__ */ mirrorEasing(backIn);
-const anticipate = (p) => (p *= 2) < 1 ? 0.5 * backIn(p) : 0.5 * (2 - Math.pow(2, -10 * (p - 1)));
-const circIn = (p) => 1 - Math.sin(Math.acos(p));
+const anticipate = (p2) => (p2 *= 2) < 1 ? 0.5 * backIn(p2) : 0.5 * (2 - Math.pow(2, -10 * (p2 - 1)));
+const circIn = (p2) => 1 - Math.sin(Math.acos(p2));
 const circOut = reverseEasing(circIn);
 const circInOut = mirrorEasing(circIn);
 const easeIn = /* @__PURE__ */ cubicBezier(0.42, 0, 1, 1);
@@ -20015,73 +20063,73 @@ function containsCSSVariable(value) {
   return value.split("/*")[0].includes("var(--");
 }
 const number = {
-  test: (v) => typeof v === "number",
+  test: (v2) => typeof v2 === "number",
   parse: parseFloat,
-  transform: (v) => v
+  transform: (v2) => v2
 };
 const alpha = {
   ...number,
-  transform: (v) => clamp(0, 1, v)
+  transform: (v2) => clamp(0, 1, v2)
 };
 const scale = {
   ...number,
   default: 1
 };
-const sanitize = (v) => Math.round(v * 1e5) / 1e5;
+const sanitize = (v2) => Math.round(v2 * 1e5) / 1e5;
 const floatRegex = /-?(?:\d+(?:\.\d+)?|\.\d+)/gu;
-function isNullish(v) {
-  return v == null;
+function isNullish(v2) {
+  return v2 == null;
 }
 const singleColorRegex = /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu;
-const isColorString = (type, testProp) => (v) => {
-  return Boolean(typeof v === "string" && singleColorRegex.test(v) && v.startsWith(type) || testProp && !isNullish(v) && Object.prototype.hasOwnProperty.call(v, testProp));
+const isColorString = (type, testProp) => (v2) => {
+  return Boolean(typeof v2 === "string" && singleColorRegex.test(v2) && v2.startsWith(type) || testProp && !isNullish(v2) && Object.prototype.hasOwnProperty.call(v2, testProp));
 };
-const splitColor = (aName, bName, cName) => (v) => {
-  if (typeof v !== "string")
-    return v;
-  const [a, b, c, alpha2] = v.match(floatRegex);
+const splitColor = (aName, bName, cName) => (v2) => {
+  if (typeof v2 !== "string")
+    return v2;
+  const [a2, b2, c2, alpha2] = v2.match(floatRegex);
   return {
-    [aName]: parseFloat(a),
-    [bName]: parseFloat(b),
-    [cName]: parseFloat(c),
+    [aName]: parseFloat(a2),
+    [bName]: parseFloat(b2),
+    [cName]: parseFloat(c2),
     alpha: alpha2 !== void 0 ? parseFloat(alpha2) : 1
   };
 };
-const clampRgbUnit = (v) => clamp(0, 255, v);
+const clampRgbUnit = (v2) => clamp(0, 255, v2);
 const rgbUnit = {
   ...number,
-  transform: (v) => Math.round(clampRgbUnit(v))
+  transform: (v2) => Math.round(clampRgbUnit(v2))
 };
 const rgba = {
   test: /* @__PURE__ */ isColorString("rgb", "red"),
   parse: /* @__PURE__ */ splitColor("red", "green", "blue"),
   transform: ({ red, green, blue, alpha: alpha$1 = 1 }) => "rgba(" + rgbUnit.transform(red) + ", " + rgbUnit.transform(green) + ", " + rgbUnit.transform(blue) + ", " + sanitize(alpha.transform(alpha$1)) + ")"
 };
-function parseHex(v) {
+function parseHex(v2) {
   let r2 = "";
-  let g = "";
-  let b = "";
-  let a = "";
-  if (v.length > 5) {
-    r2 = v.substring(1, 3);
-    g = v.substring(3, 5);
-    b = v.substring(5, 7);
-    a = v.substring(7, 9);
+  let g2 = "";
+  let b2 = "";
+  let a2 = "";
+  if (v2.length > 5) {
+    r2 = v2.substring(1, 3);
+    g2 = v2.substring(3, 5);
+    b2 = v2.substring(5, 7);
+    a2 = v2.substring(7, 9);
   } else {
-    r2 = v.substring(1, 2);
-    g = v.substring(2, 3);
-    b = v.substring(3, 4);
-    a = v.substring(4, 5);
+    r2 = v2.substring(1, 2);
+    g2 = v2.substring(2, 3);
+    b2 = v2.substring(3, 4);
+    a2 = v2.substring(4, 5);
     r2 += r2;
-    g += g;
-    b += b;
-    a += a;
+    g2 += g2;
+    b2 += b2;
+    a2 += a2;
   }
   return {
     red: parseInt(r2, 16),
-    green: parseInt(g, 16),
-    blue: parseInt(b, 16),
-    alpha: a ? parseInt(a, 16) / 255 : 1
+    green: parseInt(g2, 16),
+    blue: parseInt(b2, 16),
+    alpha: a2 ? parseInt(a2, 16) / 255 : 1
   };
 }
 const hex = {
@@ -20090,9 +20138,9 @@ const hex = {
   transform: rgba.transform
 };
 const createUnitType = /* @__NO_SIDE_EFFECTS__ */ (unit) => ({
-  test: (v) => typeof v === "string" && v.endsWith(unit) && v.split(" ").length === 1,
+  test: (v2) => typeof v2 === "string" && v2.endsWith(unit) && v2.split(" ").length === 1,
   parse: parseFloat,
-  transform: (v) => `${v}${unit}`
+  transform: (v2) => `${v2}${unit}`
 });
 const degrees = /* @__PURE__ */ createUnitType("deg");
 const percent = /* @__PURE__ */ createUnitType("%");
@@ -20101,8 +20149,8 @@ const vh = /* @__PURE__ */ createUnitType("vh");
 const vw = /* @__PURE__ */ createUnitType("vw");
 const progressPercentage = /* @__PURE__ */ (() => ({
   ...percent,
-  parse: (v) => percent.parse(v) / 100,
-  transform: (v) => percent.transform(v * 100)
+  parse: (v2) => percent.parse(v2) / 100,
+  transform: (v2) => percent.transform(v2 * 100)
 }))();
 const hsla = {
   test: /* @__PURE__ */ isColorString("hsl", "hue"),
@@ -20112,29 +20160,29 @@ const hsla = {
   }
 };
 const color = {
-  test: (v) => rgba.test(v) || hex.test(v) || hsla.test(v),
-  parse: (v) => {
-    if (rgba.test(v)) {
-      return rgba.parse(v);
-    } else if (hsla.test(v)) {
-      return hsla.parse(v);
+  test: (v2) => rgba.test(v2) || hex.test(v2) || hsla.test(v2),
+  parse: (v2) => {
+    if (rgba.test(v2)) {
+      return rgba.parse(v2);
+    } else if (hsla.test(v2)) {
+      return hsla.parse(v2);
     } else {
-      return hex.parse(v);
+      return hex.parse(v2);
     }
   },
-  transform: (v) => {
-    return typeof v === "string" ? v : v.hasOwnProperty("red") ? rgba.transform(v) : hsla.transform(v);
+  transform: (v2) => {
+    return typeof v2 === "string" ? v2 : v2.hasOwnProperty("red") ? rgba.transform(v2) : hsla.transform(v2);
   },
-  getAnimatableNone: (v) => {
-    const parsed = color.parse(v);
+  getAnimatableNone: (v2) => {
+    const parsed = color.parse(v2);
     parsed.alpha = 0;
     return color.transform(parsed);
   }
 };
 const colorRegex = /(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;
-function test(v) {
-  var _a2, _b2;
-  return isNaN(v) && typeof v === "string" && (((_a2 = v.match(floatRegex)) == null ? void 0 : _a2.length) || 0) + (((_b2 = v.match(colorRegex)) == null ? void 0 : _b2.length) || 0) > 0;
+function test(v2) {
+  var _a3, _b3;
+  return isNaN(v2) && typeof v2 === "string" && (((_a3 = v2.match(floatRegex)) == null ? void 0 : _a3.length) || 0) + (((_b3 = v2.match(colorRegex)) == null ? void 0 : _b3.length) || 0) > 0;
 }
 const NUMBER_TOKEN = "number";
 const COLOR_TOKEN = "color";
@@ -20172,34 +20220,34 @@ function analyseComplexValue(value) {
   const split2 = tokenised.split(SPLIT_TOKEN);
   return { values, split: split2, indexes, types };
 }
-function parseComplexValue(v) {
-  return analyseComplexValue(v).values;
+function parseComplexValue(v2) {
+  return analyseComplexValue(v2).values;
 }
 function createTransformer(source) {
   const { split: split2, types } = analyseComplexValue(source);
   const numSections = split2.length;
-  return (v) => {
+  return (v2) => {
     let output = "";
     for (let i = 0; i < numSections; i++) {
       output += split2[i];
-      if (v[i] !== void 0) {
+      if (v2[i] !== void 0) {
         const type = types[i];
         if (type === NUMBER_TOKEN) {
-          output += sanitize(v[i]);
+          output += sanitize(v2[i]);
         } else if (type === COLOR_TOKEN) {
-          output += color.transform(v[i]);
+          output += color.transform(v2[i]);
         } else {
-          output += v[i];
+          output += v2[i];
         }
       }
     }
     return output;
   };
 }
-const convertNumbersToZero = (v) => typeof v === "number" ? 0 : color.test(v) ? color.getAnimatableNone(v) : v;
-function getAnimatableNone$1(v) {
-  const parsed = parseComplexValue(v);
-  const transformer = createTransformer(v);
+const convertNumbersToZero = (v2) => typeof v2 === "number" ? 0 : color.test(v2) ? color.getAnimatableNone(v2) : v2;
+function getAnimatableNone$1(v2) {
+  const parsed = parseComplexValue(v2);
+  const transformer = createTransformer(v2);
   return transformer(parsed.map(convertNumbersToZero));
 }
 const complex = {
@@ -20208,18 +20256,18 @@ const complex = {
   createTransformer,
   getAnimatableNone: getAnimatableNone$1
 };
-function hueToRgb(p, q, t) {
+function hueToRgb(p2, q2, t) {
   if (t < 0)
     t += 1;
   if (t > 1)
     t -= 1;
   if (t < 1 / 6)
-    return p + (q - p) * 6 * t;
+    return p2 + (q2 - p2) * 6 * t;
   if (t < 1 / 2)
-    return q;
+    return q2;
   if (t < 2 / 3)
-    return p + (q - p) * (2 / 3 - t) * 6;
-  return p;
+    return p2 + (q2 - p2) * (2 / 3 - t) * 6;
+  return p2;
 }
 function hslaToRgba({ hue, saturation, lightness, alpha: alpha2 }) {
   hue /= 360;
@@ -20231,11 +20279,11 @@ function hslaToRgba({ hue, saturation, lightness, alpha: alpha2 }) {
   if (!saturation) {
     red = green = blue = lightness;
   } else {
-    const q = lightness < 0.5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
-    const p = 2 * lightness - q;
-    red = hueToRgb(p, q, hue + 1 / 3);
-    green = hueToRgb(p, q, hue);
-    blue = hueToRgb(p, q, hue - 1 / 3);
+    const q2 = lightness < 0.5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
+    const p2 = 2 * lightness - q2;
+    red = hueToRgb(p2, q2, hue + 1 / 3);
+    green = hueToRgb(p2, q2, hue);
+    blue = hueToRgb(p2, q2, hue - 1 / 3);
   }
   return {
     red: Math.round(red * 255),
@@ -20244,19 +20292,19 @@ function hslaToRgba({ hue, saturation, lightness, alpha: alpha2 }) {
     alpha: alpha2
   };
 }
-function mixImmediate(a, b) {
-  return (p) => p > 0 ? b : a;
+function mixImmediate(a2, b2) {
+  return (p2) => p2 > 0 ? b2 : a2;
 }
 const mixNumber$1 = (from, to, progress2) => {
   return from + (to - from) * progress2;
 };
-const mixLinearColor = (from, to, v) => {
+const mixLinearColor = (from, to, v2) => {
   const fromExpo = from * from;
-  const expo = v * (to * to - fromExpo) + fromExpo;
+  const expo = v2 * (to * to - fromExpo) + fromExpo;
   return expo < 0 ? 0 : Math.sqrt(expo);
 };
 const colorTypes = [hex, rgba, hsla];
-const getColorType = (v) => colorTypes.find((type) => type.test(v));
+const getColorType = (v2) => colorTypes.find((type) => type.test(v2));
 function asRGBA(color2) {
   const type = getColorType(color2);
   if (!Boolean(type))
@@ -20274,59 +20322,59 @@ const mixColor = (from, to) => {
     return mixImmediate(from, to);
   }
   const blended = { ...fromRGBA };
-  return (v) => {
-    blended.red = mixLinearColor(fromRGBA.red, toRGBA.red, v);
-    blended.green = mixLinearColor(fromRGBA.green, toRGBA.green, v);
-    blended.blue = mixLinearColor(fromRGBA.blue, toRGBA.blue, v);
-    blended.alpha = mixNumber$1(fromRGBA.alpha, toRGBA.alpha, v);
+  return (v2) => {
+    blended.red = mixLinearColor(fromRGBA.red, toRGBA.red, v2);
+    blended.green = mixLinearColor(fromRGBA.green, toRGBA.green, v2);
+    blended.blue = mixLinearColor(fromRGBA.blue, toRGBA.blue, v2);
+    blended.alpha = mixNumber$1(fromRGBA.alpha, toRGBA.alpha, v2);
     return rgba.transform(blended);
   };
 };
 const invisibleValues = /* @__PURE__ */ new Set(["none", "hidden"]);
 function mixVisibility(origin, target) {
   if (invisibleValues.has(origin)) {
-    return (p) => p <= 0 ? origin : target;
+    return (p2) => p2 <= 0 ? origin : target;
   } else {
-    return (p) => p >= 1 ? target : origin;
+    return (p2) => p2 >= 1 ? target : origin;
   }
 }
-function mixNumber(a, b) {
-  return (p) => mixNumber$1(a, b, p);
+function mixNumber(a2, b2) {
+  return (p2) => mixNumber$1(a2, b2, p2);
 }
-function getMixer(a) {
-  if (typeof a === "number") {
+function getMixer(a2) {
+  if (typeof a2 === "number") {
     return mixNumber;
-  } else if (typeof a === "string") {
-    return isCSSVariableToken(a) ? mixImmediate : color.test(a) ? mixColor : mixComplex;
-  } else if (Array.isArray(a)) {
+  } else if (typeof a2 === "string") {
+    return isCSSVariableToken(a2) ? mixImmediate : color.test(a2) ? mixColor : mixComplex;
+  } else if (Array.isArray(a2)) {
     return mixArray;
-  } else if (typeof a === "object") {
-    return color.test(a) ? mixColor : mixObject;
+  } else if (typeof a2 === "object") {
+    return color.test(a2) ? mixColor : mixObject;
   }
   return mixImmediate;
 }
-function mixArray(a, b) {
-  const output = [...a];
+function mixArray(a2, b2) {
+  const output = [...a2];
   const numValues = output.length;
-  const blendValue = a.map((v, i) => getMixer(v)(v, b[i]));
-  return (p) => {
+  const blendValue = a2.map((v2, i) => getMixer(v2)(v2, b2[i]));
+  return (p2) => {
     for (let i = 0; i < numValues; i++) {
-      output[i] = blendValue[i](p);
+      output[i] = blendValue[i](p2);
     }
     return output;
   };
 }
-function mixObject(a, b) {
-  const output = { ...a, ...b };
+function mixObject(a2, b2) {
+  const output = { ...a2, ...b2 };
   const blendValue = {};
   for (const key in output) {
-    if (a[key] !== void 0 && b[key] !== void 0) {
-      blendValue[key] = getMixer(a[key])(a[key], b[key]);
+    if (a2[key] !== void 0 && b2[key] !== void 0) {
+      blendValue[key] = getMixer(a2[key])(a2[key], b2[key]);
     }
   }
-  return (v) => {
+  return (v2) => {
     for (const key in blendValue) {
-      output[key] = blendValue[key](v);
+      output[key] = blendValue[key](v2);
     }
     return output;
   };
@@ -20357,9 +20405,9 @@ const mixComplex = (origin, target) => {
     return mixImmediate(origin, target);
   }
 };
-function mix(from, to, p) {
-  if (typeof from === "number" && typeof to === "number" && typeof p === "number") {
-    return mixNumber$1(from, to, p);
+function mix(from, to, p2) {
+  if (typeof from === "number" && typeof to === "number" && typeof p2 === "number") {
+    return mixNumber$1(from, to, p2);
   }
   const mixer = getMixer(from);
   return mixer(from, to);
@@ -20451,31 +20499,31 @@ function findSpring({ duration = springDefaults.duration, bounce = springDefault
     envelope = (undampedFreq2) => {
       const exponentialDecay = undampedFreq2 * dampingRatio;
       const delta = exponentialDecay * duration;
-      const a = exponentialDecay - velocity;
-      const b = calcAngularFreq(undampedFreq2, dampingRatio);
-      const c = Math.exp(-delta);
-      return safeMin - a / b * c;
+      const a2 = exponentialDecay - velocity;
+      const b2 = calcAngularFreq(undampedFreq2, dampingRatio);
+      const c2 = Math.exp(-delta);
+      return safeMin - a2 / b2 * c2;
     };
     derivative = (undampedFreq2) => {
       const exponentialDecay = undampedFreq2 * dampingRatio;
       const delta = exponentialDecay * duration;
-      const d = delta * velocity + velocity;
+      const d2 = delta * velocity + velocity;
       const e = Math.pow(dampingRatio, 2) * Math.pow(undampedFreq2, 2) * duration;
       const f = Math.exp(-delta);
-      const g = calcAngularFreq(Math.pow(undampedFreq2, 2), dampingRatio);
+      const g2 = calcAngularFreq(Math.pow(undampedFreq2, 2), dampingRatio);
       const factor = -envelope(undampedFreq2) + safeMin > 0 ? -1 : 1;
-      return factor * ((d - e) * f) / g;
+      return factor * ((d2 - e) * f) / g2;
     };
   } else {
     envelope = (undampedFreq2) => {
-      const a = Math.exp(-undampedFreq2 * duration);
-      const b = (undampedFreq2 - velocity) * duration + 1;
-      return -safeMin + a * b;
+      const a2 = Math.exp(-undampedFreq2 * duration);
+      const b2 = (undampedFreq2 - velocity) * duration + 1;
+      return -safeMin + a2 * b2;
     };
     derivative = (undampedFreq2) => {
-      const a = Math.exp(-undampedFreq2 * duration);
-      const b = (velocity - undampedFreq2) * (duration * duration);
-      return a * b;
+      const a2 = Math.exp(-undampedFreq2 * duration);
+      const b2 = (velocity - undampedFreq2) * (duration * duration);
+      return a2 * b2;
     };
   }
   const initialGuess = 5 / duration;
@@ -20625,13 +20673,13 @@ function inertia({ keyframes: keyframes2, velocity = 0, power = 0.8, timeConstan
     done: false,
     value: origin
   };
-  const isOutOfBounds = (v) => min !== void 0 && v < min || max !== void 0 && v > max;
-  const nearestBoundary = (v) => {
+  const isOutOfBounds = (v2) => min !== void 0 && v2 < min || max !== void 0 && v2 > max;
+  const nearestBoundary = (v2) => {
     if (min === void 0)
       return max;
     if (max === void 0)
       return min;
-    return Math.abs(min - v) < Math.abs(max - v) ? min : max;
+    return Math.abs(min - v2) < Math.abs(max - v2) ? min : max;
   };
   let amplitude = power * velocity;
   const ideal = origin + amplitude;
@@ -20709,20 +20757,20 @@ function interpolate(input, output, { clamp: isClamp = true, ease: ease2, mixer 
   }
   const mixers = createMixers(output, ease2, mixer);
   const numMixers = mixers.length;
-  const interpolator = (v) => {
-    if (isZeroDeltaRange && v < input[0])
+  const interpolator = (v2) => {
+    if (isZeroDeltaRange && v2 < input[0])
       return output[0];
     let i = 0;
     if (numMixers > 1) {
       for (; i < input.length - 2; i++) {
-        if (v < input[i + 1])
+        if (v2 < input[i + 1])
           break;
       }
     }
-    const progressInRange = /* @__PURE__ */ progress(input[i], input[i + 1], v);
+    const progressInRange = /* @__PURE__ */ progress(input[i], input[i + 1], v2);
     return mixers[i](progressInRange);
   };
-  return isClamp ? (v) => interpolator(clamp(input[0], input[inputLength - 1], v)) : interpolator;
+  return isClamp ? (v2) => interpolator(clamp(input[0], input[inputLength - 1], v2)) : interpolator;
 }
 function fillOffset(offset, remaining) {
   const min = offset[offset.length - 1];
@@ -20737,7 +20785,7 @@ function defaultOffset(arr) {
   return offset;
 }
 function convertOffsetToTimes(offset, duration) {
-  return offset.map((o) => o * duration);
+  return offset.map((o2) => o2 * duration);
 }
 function defaultEasing(values, easing) {
   return values.map(() => easing || easeInOut).splice(0, values.length - 1);
@@ -20820,7 +20868,7 @@ class JSAnimation extends WithPromise {
     this.holdTime = null;
     this.playbackSpeed = 1;
     this.stop = () => {
-      var _a2, _b2;
+      var _a3, _b3;
       const { motionValue: motionValue2 } = this.options;
       if (motionValue2 && motionValue2.updatedAt !== time.now()) {
         this.tick(time.now());
@@ -20829,7 +20877,7 @@ class JSAnimation extends WithPromise {
       if (this.state === "idle")
         return;
       this.teardown();
-      (_b2 = (_a2 = this.options).onStop) == null ? void 0 : _b2.call(_a2);
+      (_b3 = (_a3 = this.options).onStop) == null ? void 0 : _b3.call(_a3);
     };
     this.options = options;
     this.initAnimation();
@@ -20956,7 +21004,7 @@ class JSAnimation extends WithPromise {
     return /* @__PURE__ */ millisecondsToSeconds(this.currentTime);
   }
   set time(newTime) {
-    var _a2;
+    var _a3;
     newTime = /* @__PURE__ */ secondsToMilliseconds(newTime);
     this.currentTime = newTime;
     if (this.startTime === null || this.holdTime !== null || this.playbackSpeed === 0) {
@@ -20964,7 +21012,7 @@ class JSAnimation extends WithPromise {
     } else if (this.driver) {
       this.startTime = this.driver.now() - newTime / this.playbackSpeed;
     }
-    (_a2 = this.driver) == null ? void 0 : _a2.start(false);
+    (_a3 = this.driver) == null ? void 0 : _a3.start(false);
   }
   get speed() {
     return this.playbackSpeed;
@@ -20978,14 +21026,14 @@ class JSAnimation extends WithPromise {
     }
   }
   play() {
-    var _a2, _b2;
+    var _a3, _b3;
     if (this.isStopped)
       return;
     const { driver = frameloopDriver, startTime } = this.options;
     if (!this.driver) {
       this.driver = driver((timestamp) => this.tick(timestamp));
     }
-    (_b2 = (_a2 = this.options).onPlay) == null ? void 0 : _b2.call(_a2);
+    (_b3 = (_a3 = this.options).onPlay) == null ? void 0 : _b3.call(_a3);
     const now2 = this.driver.now();
     if (this.state === "finished") {
       this.updateFinished();
@@ -21015,19 +21063,19 @@ class JSAnimation extends WithPromise {
     this.holdTime = null;
   }
   finish() {
-    var _a2, _b2;
+    var _a3, _b3;
     this.notifyFinished();
     this.teardown();
     this.state = "finished";
-    (_b2 = (_a2 = this.options).onComplete) == null ? void 0 : _b2.call(_a2);
+    (_b3 = (_a3 = this.options).onComplete) == null ? void 0 : _b3.call(_a3);
   }
   cancel() {
-    var _a2, _b2;
+    var _a3, _b3;
     this.holdTime = null;
     this.startTime = 0;
     this.tick(0);
     this.teardown();
-    (_b2 = (_a2 = this.options).onCancel) == null ? void 0 : _b2.call(_a2);
+    (_b3 = (_a3 = this.options).onCancel) == null ? void 0 : _b3.call(_a3);
   }
   teardown() {
     this.state = "idle";
@@ -21045,13 +21093,13 @@ class JSAnimation extends WithPromise {
     return this.tick(sampleTime, true);
   }
   attachTimeline(timeline) {
-    var _a2;
+    var _a3;
     if (this.options.allowFlatten) {
       this.options.type = "keyframes";
       this.options.ease = "linear";
       this.initAnimation();
     }
-    (_a2 = this.driver) == null ? void 0 : _a2.stop();
+    (_a3 = this.driver) == null ? void 0 : _a3.stop();
     return timeline.observe(this);
   }
 }
@@ -21061,8 +21109,8 @@ function fillWildcards(keyframes2) {
   }
 }
 const radToDeg = (rad) => rad * 180 / Math.PI;
-const rotate = (v) => {
-  const angle = radToDeg(Math.atan2(v[1], v[0]));
+const rotate = (v2) => {
+  const angle = radToDeg(Math.atan2(v2[1], v2[0]));
   return rebaseAngle(angle);
 };
 const matrix2dParsers = {
@@ -21072,12 +21120,12 @@ const matrix2dParsers = {
   translateY: 5,
   scaleX: 0,
   scaleY: 3,
-  scale: (v) => (Math.abs(v[0]) + Math.abs(v[3])) / 2,
+  scale: (v2) => (Math.abs(v2[0]) + Math.abs(v2[3])) / 2,
   rotate,
   rotateZ: rotate,
-  skewX: (v) => radToDeg(Math.atan(v[1])),
-  skewY: (v) => radToDeg(Math.atan(v[2])),
-  skew: (v) => (Math.abs(v[1]) + Math.abs(v[2])) / 2
+  skewX: (v2) => radToDeg(Math.atan(v2[1])),
+  skewY: (v2) => radToDeg(Math.atan(v2[2])),
+  skew: (v2) => (Math.abs(v2[1]) + Math.abs(v2[2])) / 2
 };
 const rebaseAngle = (angle) => {
   angle = angle % 360;
@@ -21086,8 +21134,8 @@ const rebaseAngle = (angle) => {
   return angle;
 };
 const rotateZ = rotate;
-const scaleX = (v) => Math.sqrt(v[0] * v[0] + v[1] * v[1]);
-const scaleY = (v) => Math.sqrt(v[4] * v[4] + v[5] * v[5]);
+const scaleX = (v2) => Math.sqrt(v2[0] * v2[0] + v2[1] * v2[1]);
+const scaleY = (v2) => Math.sqrt(v2[4] * v2[4] + v2[5] * v2[5]);
 const matrix3dParsers = {
   x: 12,
   y: 13,
@@ -21097,14 +21145,14 @@ const matrix3dParsers = {
   translateZ: 14,
   scaleX,
   scaleY,
-  scale: (v) => (scaleX(v) + scaleY(v)) / 2,
-  rotateX: (v) => rebaseAngle(radToDeg(Math.atan2(v[6], v[5]))),
-  rotateY: (v) => rebaseAngle(radToDeg(Math.atan2(-v[2], v[0]))),
+  scale: (v2) => (scaleX(v2) + scaleY(v2)) / 2,
+  rotateX: (v2) => rebaseAngle(radToDeg(Math.atan2(v2[6], v2[5]))),
+  rotateY: (v2) => rebaseAngle(radToDeg(Math.atan2(-v2[2], v2[0]))),
   rotateZ,
   rotate: rotateZ,
-  skewX: (v) => radToDeg(Math.atan(v[4])),
-  skewY: (v) => radToDeg(Math.atan(v[1])),
-  skew: (v) => (Math.abs(v[1]) + Math.abs(v[4])) / 2
+  skewX: (v2) => radToDeg(Math.atan(v2[4])),
+  skewY: (v2) => radToDeg(Math.atan(v2[1])),
+  skew: (v2) => (Math.abs(v2[1]) + Math.abs(v2[4])) / 2
 };
 function defaultTransformValue(name) {
   return name.includes("scale") ? 1 : 0;
@@ -21158,7 +21206,7 @@ const transformPropOrder = [
   "skewY"
 ];
 const transformProps = /* @__PURE__ */ (() => new Set(transformPropOrder))();
-const isNumOrPxType = (v) => v === number || v === px;
+const isNumOrPxType = (v2) => v2 === number || v2 === px;
 const transformKeys = /* @__PURE__ */ new Set(["x", "y", "z"]);
 const nonTranslationalTransformKeys = transformPropOrder.filter((key) => !transformKeys.has(key));
 function removeNonTranslationalTransform(visualElement) {
@@ -21174,12 +21222,12 @@ function removeNonTranslationalTransform(visualElement) {
 }
 const positionalValues = {
   // Dimensions
-  width: ({ x }, { paddingLeft = "0", paddingRight = "0" }) => x.max - x.min - parseFloat(paddingLeft) - parseFloat(paddingRight),
-  height: ({ y }, { paddingTop = "0", paddingBottom = "0" }) => y.max - y.min - parseFloat(paddingTop) - parseFloat(paddingBottom),
+  width: ({ x: x2 }, { paddingLeft = "0", paddingRight = "0" }) => x2.max - x2.min - parseFloat(paddingLeft) - parseFloat(paddingRight),
+  height: ({ y: y2 }, { paddingTop = "0", paddingBottom = "0" }) => y2.max - y2.min - parseFloat(paddingTop) - parseFloat(paddingBottom),
   top: (_bbox, { top }) => parseFloat(top),
   left: (_bbox, { left }) => parseFloat(left),
-  bottom: ({ y }, { top }) => parseFloat(top) + (y.max - y.min),
-  right: ({ x }, { left }) => parseFloat(left) + (x.max - x.min),
+  bottom: ({ y: y2 }, { top }) => parseFloat(top) + (y2.max - y2.min),
+  right: ({ x: x2 }, { left }) => parseFloat(left) + (x2.max - x2.min),
   // Transform
   x: (_bbox, { transform }) => parseValueFromTransform(transform, "x"),
   y: (_bbox, { transform }) => parseValueFromTransform(transform, "y")
@@ -21208,8 +21256,8 @@ function measureAllKeyframes() {
       const restore = transformsToRestore.get(element);
       if (restore) {
         restore.forEach(([key, value]) => {
-          var _a2;
-          (_a2 = element.getValue(key)) == null ? void 0 : _a2.set(value);
+          var _a3;
+          (_a3 = element.getValue(key)) == null ? void 0 : _a3.set(value);
         });
       }
     });
@@ -21329,7 +21377,7 @@ const supportsLinearEasing = /* @__PURE__ */ memoSupports(() => {
   }
   return true;
 }, "linearEasing");
-const cubicBezierAsString = ([a, b, c, d]) => `cubic-bezier(${a}, ${b}, ${c}, ${d})`;
+const cubicBezierAsString = ([a2, b2, c2, d2]) => `cubic-bezier(${a2}, ${b2}, ${c2}, ${d2})`;
 const supportedWaapiEasing = {
   linear: "linear",
   ease: "ease",
@@ -21434,8 +21482,8 @@ class NativeAnimation extends WithPromise {
     this.animation.pause();
   }
   complete() {
-    var _a2, _b2;
-    (_b2 = (_a2 = this.animation).finish) == null ? void 0 : _b2.call(_a2);
+    var _a3, _b3;
+    (_b3 = (_a3 = this.animation).finish) == null ? void 0 : _b3.call(_a3);
   }
   cancel() {
     try {
@@ -21472,15 +21520,15 @@ class NativeAnimation extends WithPromise {
    * while deferring the commit until the next animation frame.
    */
   commitStyles() {
-    var _a2, _b2, _c2;
-    const element = (_a2 = this.options) == null ? void 0 : _a2.element;
+    var _a3, _b3, _c2;
+    const element = (_a3 = this.options) == null ? void 0 : _a3.element;
     if (!this.isPseudoElement && (element == null ? void 0 : element.isConnected)) {
-      (_c2 = (_b2 = this.animation).commitStyles) == null ? void 0 : _c2.call(_b2);
+      (_c2 = (_b3 = this.animation).commitStyles) == null ? void 0 : _c2.call(_b3);
     }
   }
   get duration() {
-    var _a2, _b2;
-    const duration = ((_b2 = (_a2 = this.animation.effect) == null ? void 0 : _a2.getComputedTiming) == null ? void 0 : _b2.call(_a2).duration) || 0;
+    var _a3, _b3;
+    const duration = ((_b3 = (_a3 = this.animation.effect) == null ? void 0 : _a3.getComputedTiming) == null ? void 0 : _b3.call(_a3).duration) || 0;
     return /* @__PURE__ */ millisecondsToSeconds(Number(duration));
   }
   get iterationDuration() {
@@ -21520,9 +21568,9 @@ class NativeAnimation extends WithPromise {
    * Attaches a timeline to the animation, for instance the `ScrollTimeline`.
    */
   attachTimeline({ timeline, observe }) {
-    var _a2;
+    var _a3;
     if (this.allowFlatten) {
-      (_a2 = this.animation.effect) == null ? void 0 : _a2.updateTiming({ easing: "linear" });
+      (_a3 = this.animation.effect) == null ? void 0 : _a3.updateTiming({ easing: "linear" });
     }
     this.animation.onfinish = null;
     if (timeline && supportsScrollTimeline()) {
@@ -21633,9 +21681,9 @@ const acceleratedValues$1 = /* @__PURE__ */ new Set([
 ]);
 const supportsWaapi = /* @__PURE__ */ memo(() => Object.hasOwnProperty.call(Element.prototype, "animate"));
 function supportsBrowserAnimation(options) {
-  var _a2;
+  var _a3;
   const { motionValue: motionValue2, name, repeatDelay, repeatType, damping, type } = options;
-  const subject = (_a2 = motionValue2 == null ? void 0 : motionValue2.owner) == null ? void 0 : _a2.current;
+  const subject = (_a3 = motionValue2 == null ? void 0 : motionValue2.owner) == null ? void 0 : _a3.current;
   if (!(subject instanceof HTMLElement)) {
     return false;
   }
@@ -21649,15 +21697,15 @@ function supportsBrowserAnimation(options) {
 const MAX_RESOLVE_DELAY = 40;
 class AsyncMotionValueAnimation extends WithPromise {
   constructor({ autoplay = true, delay: delay2 = 0, type = "keyframes", repeat = 0, repeatDelay = 0, repeatType = "loop", keyframes: keyframes2, name, motionValue: motionValue2, element, ...options }) {
-    var _a2;
+    var _a3;
     super();
     this.stop = () => {
-      var _a3, _b2;
+      var _a4, _b3;
       if (this._animation) {
         this._animation.stop();
-        (_a3 = this.stopTimeline) == null ? void 0 : _a3.call(this);
+        (_a4 = this.stopTimeline) == null ? void 0 : _a4.call(this);
       }
-      (_b2 = this.keyframeResolver) == null ? void 0 : _b2.cancel();
+      (_b3 = this.keyframeResolver) == null ? void 0 : _b3.cancel();
     };
     this.createdAt = time.now();
     const optionsWithDefaults = {
@@ -21674,10 +21722,10 @@ class AsyncMotionValueAnimation extends WithPromise {
     };
     const KeyframeResolver$1 = (element == null ? void 0 : element.KeyframeResolver) || KeyframeResolver;
     this.keyframeResolver = new KeyframeResolver$1(keyframes2, (resolvedKeyframes, finalKeyframe, forced) => this.onKeyframesResolved(resolvedKeyframes, finalKeyframe, optionsWithDefaults, !forced), name, motionValue2, element);
-    (_a2 = this.keyframeResolver) == null ? void 0 : _a2.scheduleResolve();
+    (_a3 = this.keyframeResolver) == null ? void 0 : _a3.scheduleResolve();
   }
   onKeyframesResolved(keyframes2, finalKeyframe, options, sync) {
-    var _a2, _b2;
+    var _a3, _b3;
     this.keyframeResolver = void 0;
     const { name, type, velocity, delay: delay2, isHandoff, onUpdate } = options;
     this.resolvedAt = time.now();
@@ -21697,7 +21745,7 @@ class AsyncMotionValueAnimation extends WithPromise {
       keyframes: keyframes2
     };
     const useWaapi = !isHandoff && supportsBrowserAnimation(resolvedOptions);
-    const element = (_b2 = (_a2 = resolvedOptions.motionValue) == null ? void 0 : _a2.owner) == null ? void 0 : _b2.current;
+    const element = (_b3 = (_a3 = resolvedOptions.motionValue) == null ? void 0 : _a3.owner) == null ? void 0 : _b3.current;
     const animation = useWaapi ? new NativeAnimationExtended({
       ...resolvedOptions,
       element
@@ -21723,9 +21771,9 @@ class AsyncMotionValueAnimation extends WithPromise {
     });
   }
   get animation() {
-    var _a2;
+    var _a3;
     if (!this._animation) {
-      (_a2 = this.keyframeResolver) == null ? void 0 : _a2.resume();
+      (_a3 = this.keyframeResolver) == null ? void 0 : _a3.resume();
       flushKeyframeResolvers();
     }
     return this._animation;
@@ -21772,15 +21820,15 @@ class AsyncMotionValueAnimation extends WithPromise {
     this.animation.complete();
   }
   cancel() {
-    var _a2;
+    var _a3;
     if (this._animation) {
       this.animation.cancel();
     }
-    (_a2 = this.keyframeResolver) == null ? void 0 : _a2.cancel();
+    (_a3 = this.keyframeResolver) == null ? void 0 : _a3.cancel();
   }
 }
 function calcChildStagger(children, child, delayChildren, staggerChildren = 0, staggerDirection = 1) {
-  const index2 = Array.from(children).sort((a, b) => a.sortNodePosition(b)).indexOf(child);
+  const index2 = Array.from(children).sort((a2, b2) => a2.sortNodePosition(b2)).indexOf(child);
   const numChildren = children.size;
   const maxStaggerDuration = (numChildren - 1) * staggerChildren;
   const delayIsFunction = typeof delayChildren === "function";
@@ -21845,7 +21893,7 @@ function getFinalKeyframe(keyframes2, { repeat, repeatType = "loop" }, finalKeyf
 }
 function resolveTransition(transition, parentTransition) {
   if ((transition == null ? void 0 : transition.inherit) && parentTransition) {
-    const { inherit: _, ...rest } = transition;
+    const { inherit: _2, ...rest } = transition;
     return { ...parentTransition, ...rest };
   }
   return transition;
@@ -21871,9 +21919,9 @@ const animateMotionValue = (name, value, target, transition = {}, element, isHan
     velocity: value.getVelocity(),
     ...valueTransition,
     delay: -elapsed,
-    onUpdate: (v) => {
-      value.set(v);
-      valueTransition.onUpdate && valueTransition.onUpdate(v);
+    onUpdate: (v2) => {
+      value.set(v2);
+      valueTransition.onUpdate && valueTransition.onUpdate(v2);
     },
     onComplete: () => {
       onComplete();
@@ -21965,16 +22013,16 @@ class MotionValue {
   constructor(init, options = {}) {
     this.canTrackVelocity = null;
     this.events = {};
-    this.updateAndNotify = (v) => {
-      var _a2;
+    this.updateAndNotify = (v2) => {
+      var _a3;
       const currentTime = time.now();
       if (this.updatedAt !== currentTime) {
         this.setPrevFrameValue();
       }
       this.prev = this.current;
-      this.setCurrent(v);
+      this.setCurrent(v2);
       if (this.current !== this.prev) {
-        (_a2 = this.events.change) == null ? void 0 : _a2.notify(this.current);
+        (_a3 = this.events.change) == null ? void 0 : _a3.notify(this.current);
         if (this.dependents) {
           for (const dependent of this.dependents) {
             dependent.dirty();
@@ -22084,11 +22132,11 @@ class MotionValue {
    *
    * @public
    */
-  set(v) {
+  set(v2) {
     if (!this.passiveEffect) {
-      this.updateAndNotify(v);
+      this.updateAndNotify(v2);
     } else {
-      this.passiveEffect(v, this.updateAndNotify);
+      this.passiveEffect(v2, this.updateAndNotify);
     }
   }
   setWithVelocity(prev, current, delta) {
@@ -22101,17 +22149,17 @@ class MotionValue {
    * Set the state of the `MotionValue`, stopping any active animations,
    * effects, and resets velocity to `0`.
    */
-  jump(v, endAnimation = true) {
-    this.updateAndNotify(v);
-    this.prev = v;
+  jump(v2, endAnimation = true) {
+    this.updateAndNotify(v2);
+    this.prev = v2;
     this.prevUpdatedAt = this.prevFrameValue = void 0;
     endAnimation && this.stop();
     if (this.stopPassiveEffect)
       this.stopPassiveEffect();
   }
   dirty() {
-    var _a2;
-    (_a2 = this.events.change) == null ? void 0 : _a2.notify(this.current);
+    var _a3;
+    (_a3 = this.events.change) == null ? void 0 : _a3.notify(this.current);
   }
   addDependent(dependent) {
     if (!this.dependents) {
@@ -22215,9 +22263,9 @@ class MotionValue {
    * @public
    */
   destroy() {
-    var _a2, _b2;
-    (_a2 = this.dependents) == null ? void 0 : _a2.clear();
-    (_b2 = this.events.destroy) == null ? void 0 : _b2.notify();
+    var _a3, _b3;
+    (_a3 = this.dependents) == null ? void 0 : _a3.clear();
+    (_b3 = this.events.destroy) == null ? void 0 : _b3.notify();
     this.clearListeners();
     this.stop();
     if (this.stopPassiveEffect) {
@@ -22228,8 +22276,8 @@ class MotionValue {
 function motionValue(init, options) {
   return new MotionValue(init, options);
 }
-const isKeyframesTarget = (v) => {
-  return Array.isArray(v);
+const isKeyframesTarget = (v2) => {
+  return Array.isArray(v2);
 };
 function setMotionValue(visualElement, key, value) {
   if (visualElement.hasValue(key)) {
@@ -22238,8 +22286,8 @@ function setMotionValue(visualElement, key, value) {
     visualElement.addValue(key, motionValue(value));
   }
 }
-function resolveFinalValueInKeyframes(v) {
-  return isKeyframesTarget(v) ? v[v.length - 1] || 0 : v;
+function resolveFinalValueInKeyframes(v2) {
+  return isKeyframesTarget(v2) ? v2[v2.length - 1] || 0 : v2;
 }
 function setTarget(visualElement, definition) {
   const resolved = resolveVariant(visualElement, definition);
@@ -22332,8 +22380,8 @@ function animateTarget(visualElement, targetAndTransition, { delay: delay2 = 0, 
   return animations2;
 }
 function animateVariant(visualElement, variant, options = {}) {
-  var _a2;
-  const resolved = resolveVariant(visualElement, variant, options.type === "exit" ? (_a2 = visualElement.presenceContext) == null ? void 0 : _a2.custom : void 0);
+  var _a3;
+  const resolved = resolveVariant(visualElement, variant, options.type === "exit" ? (_a3 = visualElement.presenceContext) == null ? void 0 : _a3.custom : void 0);
   let { transition = visualElement.getDefaultTransition() || {} } = resolved || {};
   if (options.transitionOverride) {
     transition = options.transitionOverride;
@@ -22379,12 +22427,12 @@ function animateVisualElement(visualElement, definition, options = {}) {
   });
 }
 const auto = {
-  test: (v) => v === "auto",
-  parse: (v) => v
+  test: (v2) => v2 === "auto",
+  parse: (v2) => v2
 };
-const testValueType = (v) => (type) => type.test(v);
+const testValueType = (v2) => (type) => type.test(v2);
 const dimensionValueTypes = [number, px, percent, degrees, vw, vh, auto];
-const findDimensionValueType = (v) => dimensionValueTypes.find(testValueType(v));
+const findDimensionValueType = (v2) => dimensionValueTypes.find(testValueType(v2));
 function isNone(value) {
   if (typeof value === "number") {
     return value === 0;
@@ -22395,13 +22443,13 @@ function isNone(value) {
   }
 }
 const maxDefaults = /* @__PURE__ */ new Set(["brightness", "contrast", "saturate", "opacity"]);
-function applyDefaultFilter(v) {
-  const [name, value] = v.slice(0, -1).split("(");
+function applyDefaultFilter(v2) {
+  const [name, value] = v2.slice(0, -1).split("(");
   if (name === "drop-shadow")
-    return v;
+    return v2;
   const [number2] = value.match(floatRegex) || [];
   if (!number2)
-    return v;
+    return v2;
   const unit = value.replace(number2, "");
   let defaultValue = maxDefaults.has(name) ? 1 : 0;
   if (number2 !== value)
@@ -22411,17 +22459,17 @@ function applyDefaultFilter(v) {
 const functionRegex = /\b([a-z-]*)\(.*?\)/gu;
 const filter = {
   ...complex,
-  getAnimatableNone: (v) => {
-    const functions = v.match(functionRegex);
-    return functions ? functions.map(applyDefaultFilter).join(" ") : v;
+  getAnimatableNone: (v2) => {
+    const functions = v2.match(functionRegex);
+    return functions ? functions.map(applyDefaultFilter).join(" ") : v2;
   }
 };
 const mask = {
   ...complex,
-  getAnimatableNone: (v) => {
-    const parsed = complex.parse(v);
-    const transformer = complex.createTransformer(v);
-    return transformer(parsed.map((v2) => typeof v2 === "number" ? 0 : typeof v2 === "object" ? { ...v2, alpha: 1 } : v2));
+  getAnimatableNone: (v2) => {
+    const parsed = complex.parse(v2);
+    const transformer = complex.createTransformer(v2);
+    return transformer(parsed.map((v3) => typeof v3 === "number" ? 0 : typeof v3 === "object" ? { ...v3, alpha: 1 } : v3));
   }
 };
 const int = {
@@ -22638,7 +22686,7 @@ class DOMKeyframesResolver extends KeyframeResolver {
     }
   }
   measureEndState() {
-    var _a2;
+    var _a3;
     const { element, name, unresolvedKeyframes } = this;
     if (!element || !element.current)
       return;
@@ -22650,7 +22698,7 @@ class DOMKeyframesResolver extends KeyframeResolver {
     if (finalKeyframe !== null && this.finalKeyframe === void 0) {
       this.finalKeyframe = finalKeyframe;
     }
-    if ((_a2 = this.removedTransforms) == null ? void 0 : _a2.length) {
+    if ((_a3 = this.removedTransforms) == null ? void 0 : _a3.length) {
       this.removedTransforms.forEach(([unsetTransformName, unsetTransformValue]) => {
         element.getValue(unsetTransformName).set(unsetTransformValue);
       });
@@ -22910,8 +22958,8 @@ const getSize = (borderBoxAxis, svgAxis, htmlAxis) => (target, borderBoxSize) =>
 const getWidth = /* @__PURE__ */ getSize("inline", "width", "offsetWidth");
 const getHeight = /* @__PURE__ */ getSize("block", "height", "offsetHeight");
 function notifyTarget({ target, borderBoxSize }) {
-  var _a2;
-  (_a2 = resizeHandlers.get(target)) == null ? void 0 : _a2.forEach((handler) => {
+  var _a3;
+  (_a3 = resizeHandlers.get(target)) == null ? void 0 : _a3.forEach((handler) => {
     handler(target, {
       get width() {
         return getWidth(target, borderBoxSize);
@@ -22981,14 +23029,14 @@ function resizeWindow(callback) {
     }
   };
 }
-function resize(a, b) {
-  return typeof a === "function" ? resizeWindow(a) : resizeElement(a, b);
+function resize(a2, b2) {
+  return typeof a2 === "function" ? resizeWindow(a2) : resizeElement(a2, b2);
 }
 function isSVGSVGElement(element) {
   return isSVGElement(element) && element.tagName === "svg";
 }
 const valueTypes = [...dimensionValueTypes, color, complex];
-const findValueType = (v) => valueTypes.find(testValueType(v));
+const findValueType = (v2) => valueTypes.find(testValueType(v2));
 const createAxisDelta = () => ({
   translate: 0,
   scale: 1,
@@ -23005,11 +23053,11 @@ const createBox = () => ({
   y: createAxis()
 });
 const visualElementStore = /* @__PURE__ */ new WeakMap();
-function isAnimationControls(v) {
-  return v !== null && typeof v === "object" && typeof v.start === "function";
+function isAnimationControls(v2) {
+  return v2 !== null && typeof v2 === "object" && typeof v2.start === "function";
 }
-function isVariantLabel(v) {
-  return typeof v === "string" || Array.isArray(v);
+function isVariantLabel(v2) {
+  return typeof v2 === "string" || Array.isArray(v2);
 }
 const variantPriorityOrder = [
   "animate",
@@ -23156,10 +23204,10 @@ class VisualElement {
     }
   }
   mount(instance) {
-    var _a2, _b2;
+    var _a3, _b3;
     if (this.hasBeenMounted) {
       for (const key in this.initialValues) {
-        (_a2 = this.values.get(key)) == null ? void 0 : _a2.jump(this.initialValues[key]);
+        (_a3 = this.values.get(key)) == null ? void 0 : _a3.jump(this.initialValues[key]);
         this.latestValues[key] = this.initialValues[key];
       }
     }
@@ -23183,19 +23231,19 @@ class VisualElement {
       this.shouldReduceMotion = prefersReducedMotion.current;
     }
     this.shouldSkipAnimations = this.skipAnimationsConfig ?? false;
-    (_b2 = this.parent) == null ? void 0 : _b2.addChild(this);
+    (_b3 = this.parent) == null ? void 0 : _b3.addChild(this);
     this.update(this.props, this.presenceContext);
     this.hasBeenMounted = true;
   }
   unmount() {
-    var _a2;
+    var _a3;
     this.projection && this.projection.unmount();
     cancelFrame(this.notifyUpdate);
     cancelFrame(this.render);
     this.valueSubscriptions.forEach((remove) => remove());
     this.valueSubscriptions.clear();
     this.removeFromVariantTree && this.removeFromVariantTree();
-    (_a2 = this.parent) == null ? void 0 : _a2.removeChild(this);
+    (_a3 = this.parent) == null ? void 0 : _a3.removeChild(this);
     for (const key in this.events) {
       this.events[key].clear();
     }
@@ -23438,11 +23486,11 @@ class VisualElement {
    * props.
    */
   getBaseTarget(key) {
-    var _a2;
+    var _a3;
     const { initial } = this.props;
     let valueFromInitial;
     if (typeof initial === "string" || typeof initial === "object") {
-      const variant = resolveVariantFromProps(this.props, initial, (_a2 = this.presenceContext) == null ? void 0 : _a2.custom);
+      const variant = resolveVariantFromProps(this.props, initial, (_a3 = this.presenceContext) == null ? void 0 : _a3.custom);
       if (variant) {
         valueFromInitial = variant[key];
       }
@@ -23475,8 +23523,8 @@ class DOMVisualElement extends VisualElement {
     super(...arguments);
     this.KeyframeResolver = DOMKeyframesResolver;
   }
-  sortInstanceNodePosition(a, b) {
-    return a.compareDocumentPosition(b) & 2 ? 1 : -1;
+  sortInstanceNodePosition(a2, b2) {
+    return a2.compareDocumentPosition(b2) & 2 ? 1 : -1;
   }
   getBaseTargetFromProps(props, key) {
     const style2 = props.style;
@@ -23515,8 +23563,8 @@ function convertBoundingBoxToBox({ top, left, right, bottom }) {
     y: { min: top, max: bottom }
   };
 }
-function convertBoxToBoundingBox({ x, y }) {
-  return { top: y.min, right: x.max, bottom: y.max, left: x.min };
+function convertBoxToBoundingBox({ x: x2, y: y2 }) {
+  return { top: y2.min, right: x2.max, bottom: y2.max, left: x2.min };
 }
 function transformBoxPoints(point, transformPoint2) {
   if (!transformPoint2)
@@ -23560,9 +23608,9 @@ function applyAxisDelta(axis, translate = 0, scale2 = 1, originPoint, boxScale) 
   axis.min = applyPointDelta(axis.min, translate, scale2, originPoint, boxScale);
   axis.max = applyPointDelta(axis.max, translate, scale2, originPoint, boxScale);
 }
-function applyBoxDelta(box, { x, y }) {
-  applyAxisDelta(box.x, x.translate, x.scale, x.originPoint);
-  applyAxisDelta(box.y, y.translate, y.scale, y.originPoint);
+function applyBoxDelta(box, { x: x2, y: y2 }) {
+  applyAxisDelta(box.x, x2.translate, x2.scale, x2.originPoint);
+  applyAxisDelta(box.y, y2.translate, y2.scale, y2.originPoint);
 }
 const TREE_SCALE_SNAP_MIN = 0.999999999999;
 const TREE_SCALE_SNAP_MAX = 1.0000000000001;
@@ -23729,9 +23777,9 @@ const correctBorderRadius = {
         return latest;
       }
     }
-    const x = pixelsToPercent(latest, node.target.x);
-    const y = pixelsToPercent(latest, node.target.y);
-    return `${x}% ${y}%`;
+    const x2 = pixelsToPercent(latest, node.target.x);
+    const y2 = pixelsToPercent(latest, node.target.y);
+    return `${x2}% ${y2}%`;
   }
 };
 const correctBoxShadow = {
@@ -23774,14 +23822,14 @@ function isForcedMotionValue(key, { layout: layout2, layoutId }) {
   return transformProps.has(key) || key.startsWith("origin") || (layout2 || layoutId !== void 0) && (!!scaleCorrectors[key] || key === "opacity");
 }
 function scrapeMotionValuesFromProps$1(props, prevProps, visualElement) {
-  var _a2;
+  var _a3;
   const style2 = props.style;
   const prevStyle = prevProps == null ? void 0 : prevProps.style;
   const newValues = {};
   if (!style2)
     return newValues;
   for (const key in style2) {
-    if (isMotionValue(style2[key]) || prevStyle && isMotionValue(prevStyle[key]) || isForcedMotionValue(key, props) || ((_a2 = visualElement == null ? void 0 : visualElement.getValue(key)) == null ? void 0 : _a2.liveStyle) !== void 0) {
+    if (isMotionValue(style2[key]) || prevStyle && isMotionValue(prevStyle[key]) || isForcedMotionValue(key, props) || ((_a3 = visualElement == null ? void 0 : visualElement.getValue(key)) == null ? void 0 : _a3.liveStyle) !== void 0) {
       newValues[key] = style2[key];
     }
   }
@@ -23797,9 +23845,9 @@ class HTMLVisualElement extends DOMVisualElement {
     this.renderInstance = renderHTML;
   }
   readValueFromInstance(instance, key) {
-    var _a2;
+    var _a3;
     if (transformProps.has(key)) {
-      return ((_a2 = this.projection) == null ? void 0 : _a2.isProjecting) ? defaultTransformValue(key) : readTransformValue(instance, key);
+      return ((_a3 = this.projection) == null ? void 0 : _a3.isProjecting) ? defaultTransformValue(key) : readTransformValue(instance, key);
     } else {
       const computedStyle = getComputedStyle$1(instance);
       const value = (isCSSVariableName(key) ? computedStyle.getPropertyValue(key) : computedStyle[key]) || 0;
@@ -24003,8 +24051,8 @@ function createAnimationState(visualElement) {
   let state = createState();
   let isInitialRender = true;
   const buildResolvedTypeValues = (type) => (acc, definition) => {
-    var _a2;
-    const resolved = resolveVariant(visualElement, definition, type === "exit" ? (_a2 = visualElement.presenceContext) == null ? void 0 : _a2.custom : void 0);
+    var _a3;
+    const resolved = resolveVariant(visualElement, definition, type === "exit" ? (_a3 = visualElement.presenceContext) == null ? void 0 : _a3.custom : void 0);
     if (resolved) {
       const { transition, transitionEnd, ...target } = resolved;
       acc = { ...acc, ...target, ...transitionEnd };
@@ -24152,12 +24200,12 @@ function createAnimationState(visualElement) {
     return shouldAnimate ? animate(animations2) : Promise.resolve();
   }
   function setActive(type, isActive) {
-    var _a2;
+    var _a3;
     if (state[type].isActive === isActive)
       return Promise.resolve();
-    (_a2 = visualElement.variantChildren) == null ? void 0 : _a2.forEach((child) => {
-      var _a3;
-      return (_a3 = child.animationState) == null ? void 0 : _a3.setActive(type, isActive);
+    (_a3 = visualElement.variantChildren) == null ? void 0 : _a3.forEach((child) => {
+      var _a4;
+      return (_a4 = child.animationState) == null ? void 0 : _a4.setActive(type, isActive);
     });
     state[type].isActive = isActive;
     const animations2 = animateChanges(type);
@@ -24298,23 +24346,23 @@ function isAxisDeltaZero(delta) {
 function isDeltaZero(delta) {
   return isAxisDeltaZero(delta.x) && isAxisDeltaZero(delta.y);
 }
-function axisEquals(a, b) {
-  return a.min === b.min && a.max === b.max;
+function axisEquals(a2, b2) {
+  return a2.min === b2.min && a2.max === b2.max;
 }
-function boxEquals(a, b) {
-  return axisEquals(a.x, b.x) && axisEquals(a.y, b.y);
+function boxEquals(a2, b2) {
+  return axisEquals(a2.x, b2.x) && axisEquals(a2.y, b2.y);
 }
-function axisEqualsRounded(a, b) {
-  return Math.round(a.min) === Math.round(b.min) && Math.round(a.max) === Math.round(b.max);
+function axisEqualsRounded(a2, b2) {
+  return Math.round(a2.min) === Math.round(b2.min) && Math.round(a2.max) === Math.round(b2.max);
 }
-function boxEqualsRounded(a, b) {
-  return axisEqualsRounded(a.x, b.x) && axisEqualsRounded(a.y, b.y);
+function boxEqualsRounded(a2, b2) {
+  return axisEqualsRounded(a2.x, b2.x) && axisEqualsRounded(a2.y, b2.y);
 }
 function aspectRatio(box) {
   return calcLength(box.x) / calcLength(box.y);
 }
-function axisDeltaEquals(a, b) {
-  return a.translate === b.translate && a.scale === b.scale && a.originPoint === b.originPoint;
+function axisDeltaEquals(a2, b2) {
+  return a2.translate === b2.translate && a2.scale === b2.scale && a2.originPoint === b2.originPoint;
 }
 function eachAxis(callback) {
   return [callback("x"), callback("y")];
@@ -24391,12 +24439,12 @@ function getRadius(values, radiusName) {
 const easeCrossfadeIn = /* @__PURE__ */ compress(0, 0.5, circOut);
 const easeCrossfadeOut = /* @__PURE__ */ compress(0.5, 0.95, noop);
 function compress(min, max, easing) {
-  return (p) => {
-    if (p < min)
+  return (p2) => {
+    if (p2 < min)
       return 0;
-    if (p > max)
+    if (p2 > max)
       return 1;
-    return easing(/* @__PURE__ */ progress(min, max, p));
+    return easing(/* @__PURE__ */ progress(min, max, p2));
   };
 }
 function animateSingleValue(value, keyframes2, options) {
@@ -24408,7 +24456,7 @@ function addDomEvent(target, eventName, handler, options = { passive: true }) {
   target.addEventListener(eventName, handler, options);
   return () => target.removeEventListener(eventName, handler);
 }
-const compareByDepth = (a, b) => a.depth - b.depth;
+const compareByDepth = (a2, b2) => a2.depth - b2.depth;
 class FlatTree {
   constructor() {
     this.children = [];
@@ -24428,13 +24476,13 @@ class FlatTree {
     this.children.forEach(callback);
   }
 }
-function delay(callback, timeout) {
+function delay(callback, timeout2) {
   const start = time.now();
   const checkElapsed = ({ timestamp }) => {
     const elapsed = timestamp - start;
-    if (elapsed >= timeout) {
+    if (elapsed >= timeout2) {
       cancelFrame(checkElapsed);
-      callback(elapsed - timeout);
+      callback(elapsed - timeout2);
     }
   };
   frame.setup(checkElapsed, true);
@@ -24450,12 +24498,12 @@ class NodeStack {
   add(node) {
     addUniqueItem(this.members, node);
     for (let i = this.members.length - 1; i >= 0; i--) {
-      const m = this.members[i];
-      if (m === node || m === this.lead || m === this.prevLead)
+      const m2 = this.members[i];
+      if (m2 === node || m2 === this.lead || m2 === this.prevLead)
         continue;
-      const inst = m.instance;
-      if (inst && inst.isConnected === false && m.isPresent !== false && !m.snapshot) {
-        removeItem(this.members, m);
+      const inst = m2.instance;
+      if (inst && inst.isConnected === false && m2.isPresent !== false && !m2.snapshot) {
+        removeItem(this.members, m2);
       }
     }
     node.scheduleRender();
@@ -24946,12 +24994,12 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
       };
     }
     measurePageBox() {
-      var _a2;
+      var _a3;
       const { visualElement } = this.options;
       if (!visualElement)
         return createBox();
       const box = visualElement.measureViewportBox();
-      const wasInScrollRoot = ((_a2 = this.scroll) == null ? void 0 : _a2.wasRoot) || this.path.some(checkNodeWasScrollRoot);
+      const wasInScrollRoot = ((_a3 = this.scroll) == null ? void 0 : _a3.wasRoot) || this.path.some(checkNodeWasScrollRoot);
       if (!wasInScrollRoot) {
         const { scroll } = this.root;
         if (scroll) {
@@ -24962,10 +25010,10 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
       return box;
     }
     removeElementScroll(box) {
-      var _a2;
+      var _a3;
       const boxWithoutScroll = createBox();
       copyBoxInto(boxWithoutScroll, box);
-      if ((_a2 = this.scroll) == null ? void 0 : _a2.wasRoot) {
+      if ((_a3 = this.scroll) == null ? void 0 : _a3.wasRoot) {
         return boxWithoutScroll;
       }
       for (let i = 0; i < this.path.length; i++) {
@@ -25050,13 +25098,13 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
       }
     }
     resolveTargetDelta(forceRecalculation = false) {
-      var _a2;
+      var _a3;
       const lead = this.getLead();
       this.isProjectionDirty || (this.isProjectionDirty = lead.isProjectionDirty);
       this.isTransformDirty || (this.isTransformDirty = lead.isTransformDirty);
       this.isSharedProjectionDirty || (this.isSharedProjectionDirty = lead.isSharedProjectionDirty);
       const isShared = Boolean(this.resumingFrom) || this !== lead;
-      const canSkip = !(forceRecalculation || isShared && this.isSharedProjectionDirty || this.isProjectionDirty || ((_a2 = this.parent) == null ? void 0 : _a2.isProjectionDirty) || this.attemptToResolveRelativeTarget || this.root.updateBlockedByResize);
+      const canSkip = !(forceRecalculation || isShared && this.isSharedProjectionDirty || this.isProjectionDirty || ((_a3 = this.parent) == null ? void 0 : _a3.isProjectionDirty) || this.attemptToResolveRelativeTarget || this.root.updateBlockedByResize);
       if (canSkip)
         return;
       const { layout: layout2, layoutId } = this.options;
@@ -25128,11 +25176,11 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
       this.relativeParent = this.relativeTarget = void 0;
     }
     calcProjection() {
-      var _a2;
+      var _a3;
       const lead = this.getLead();
       const isShared = Boolean(this.resumingFrom) || this !== lead;
       let canSkip = true;
-      if (this.isProjectionDirty || ((_a2 = this.parent) == null ? void 0 : _a2.isProjectionDirty)) {
+      if (this.isProjectionDirty || ((_a3 = this.parent) == null ? void 0 : _a3.isProjectionDirty)) {
         canSkip = false;
       }
       if (isShared && (this.isSharedProjectionDirty || this.isTransformDirty)) {
@@ -25186,8 +25234,8 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
       this.isVisible = true;
     }
     scheduleRender(notifyAll2 = true) {
-      var _a2;
-      (_a2 = this.options.visualElement) == null ? void 0 : _a2.scheduleRender();
+      var _a3;
+      (_a3 = this.options.visualElement) == null ? void 0 : _a3.scheduleRender();
       if (notifyAll2) {
         const stack = this.getStack();
         stack && stack.scheduleRender();
@@ -25245,10 +25293,10 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
       this.mixTargetDelta(this.options.layoutRoot ? 1e3 : 0);
     }
     startAnimation(options) {
-      var _a2, _b2, _c2;
+      var _a3, _b3, _c2;
       this.notifyListeners("animationStart");
-      (_a2 = this.currentAnimation) == null ? void 0 : _a2.stop();
-      (_c2 = (_b2 = this.resumingFrom) == null ? void 0 : _b2.currentAnimation) == null ? void 0 : _c2.stop();
+      (_a3 = this.currentAnimation) == null ? void 0 : _a3.stop();
+      (_c2 = (_b3 = this.resumingFrom) == null ? void 0 : _b3.currentAnimation) == null ? void 0 : _c2.stop();
       if (this.pendingAnimation) {
         cancelFrame(this.pendingAnimation);
         this.pendingAnimation = void 0;
@@ -25330,14 +25378,14 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
       return stack ? stack.lead === this : true;
     }
     getLead() {
-      var _a2;
+      var _a3;
       const { layoutId } = this.options;
-      return layoutId ? ((_a2 = this.getStack()) == null ? void 0 : _a2.lead) || this : this;
+      return layoutId ? ((_a3 = this.getStack()) == null ? void 0 : _a3.lead) || this : this;
     }
     getPrevLead() {
-      var _a2;
+      var _a3;
       const { layoutId } = this.options;
-      return layoutId ? (_a2 = this.getStack()) == null ? void 0 : _a2.prevLead : void 0;
+      return layoutId ? (_a3 = this.getStack()) == null ? void 0 : _a3.prevLead : void 0;
     }
     getStack() {
       const { layoutId } = this.options;
@@ -25427,8 +25475,8 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
         transform = transformTemplate(valuesToRender, transform);
       }
       targetStyle.transform = transform;
-      const { x, y } = this.projectionDelta;
-      targetStyle.transformOrigin = `${x.origin * 100}% ${y.origin * 100}% 0`;
+      const { x: x2, y: y2 } = this.projectionDelta;
+      targetStyle.transformOrigin = `${x2.origin * 100}% ${y2.origin * 100}% 0`;
       if (lead.animationValues) {
         targetStyle.opacity = lead === this ? valuesToRender.opacity ?? this.latestValues.opacity ?? 1 : this.preserveOpacity ? this.latestValues.opacity : valuesToRender.opacityExit;
       } else {
@@ -25462,8 +25510,8 @@ function createProjectionNode$1({ attachResizeListener, defaultParent, measureSc
     // Only run on root
     resetTree() {
       this.root.nodes.forEach((node) => {
-        var _a2;
-        return (_a2 = node.currentAnimation) == null ? void 0 : _a2.stop();
+        var _a3;
+        return (_a3 = node.currentAnimation) == null ? void 0 : _a3.stop();
       });
       this.root.nodes.forEach(clearMeasurements);
       this.root.sharedNodes.clear();
@@ -25474,8 +25522,8 @@ function updateLayout(node) {
   node.updateLayout();
 }
 function notifyLayoutUpdate(node) {
-  var _a2;
-  const snapshot = ((_a2 = node.resumeFrom) == null ? void 0 : _a2.snapshot) || node.snapshot;
+  var _a3;
+  const snapshot = ((_a3 = node.resumeFrom) == null ? void 0 : _a3.snapshot) || node.snapshot;
   if (node.isLead() && node.layout && snapshot && node.hasListeners("didUpdate")) {
     const { layoutBox: layout2, measuredBox: measuredLayout } = node.layout;
     const { animationType } = node.options;
@@ -25587,19 +25635,19 @@ function resetSkewAndRotation(node) {
 function removeLeadSnapshots(stack) {
   stack.removeLeadSnapshot();
 }
-function mixAxisDelta(output, delta, p) {
-  output.translate = mixNumber$1(delta.translate, 0, p);
-  output.scale = mixNumber$1(delta.scale, 1, p);
+function mixAxisDelta(output, delta, p2) {
+  output.translate = mixNumber$1(delta.translate, 0, p2);
+  output.scale = mixNumber$1(delta.scale, 1, p2);
   output.origin = delta.origin;
   output.originPoint = delta.originPoint;
 }
-function mixAxis(output, from, to, p) {
-  output.min = mixNumber$1(from.min, to.min, p);
-  output.max = mixNumber$1(from.max, to.max, p);
+function mixAxis(output, from, to, p2) {
+  output.min = mixNumber$1(from.min, to.min, p2);
+  output.max = mixNumber$1(from.max, to.max, p2);
 }
-function mixBox(output, from, to, p) {
-  mixAxis(output.x, from.x, to.x, p);
-  mixAxis(output.y, from.y, to.y, p);
+function mixBox(output, from, to, p2) {
+  mixAxis(output.x, from.x, to.x, p2);
+  mixAxis(output.y, from.y, to.y, p2);
 }
 function hasOpacityCrossfade(node) {
   return node.animationValues && node.animationValues.opacityExit !== void 0;
@@ -25622,16 +25670,16 @@ function shouldAnimatePositionOnly(animationType, snapshot, layout2) {
   return animationType === "position" || animationType === "preserve-aspect" && !isNear(aspectRatio(snapshot), aspectRatio(layout2), 0.2);
 }
 function checkNodeWasScrollRoot(node) {
-  var _a2;
-  return node !== node.root && ((_a2 = node.scroll) == null ? void 0 : _a2.wasRoot);
+  var _a3;
+  return node !== node.root && ((_a3 = node.scroll) == null ? void 0 : _a3.wasRoot);
 }
 const DocumentProjectionNode = createProjectionNode$1({
   attachResizeListener: (ref, notify) => addDomEvent(ref, "resize", notify),
   measureScroll: () => {
-    var _a2, _b2;
+    var _a3, _b3;
     return {
-      x: document.documentElement.scrollLeft || ((_a2 = document.body) == null ? void 0 : _a2.scrollLeft) || 0,
-      y: document.documentElement.scrollTop || ((_b2 = document.body) == null ? void 0 : _b2.scrollTop) || 0
+      x: document.documentElement.scrollLeft || ((_a3 = document.body) == null ? void 0 : _a3.scrollLeft) || 0,
+      y: document.documentElement.scrollTop || ((_b3 = document.body) == null ? void 0 : _b3.scrollTop) || 0
     };
   },
   checkIsScrollRoot: () => true
@@ -25659,7 +25707,7 @@ const HTMLProjectionNode = createProjectionNode$1({
   checkIsScrollRoot: (instance) => Boolean(window.getComputedStyle(instance).position === "fixed")
 });
 const MotionConfigContext = reactExports.createContext({
-  transformPagePoint: (p) => p,
+  transformPagePoint: (p2) => p2,
   isStatic: false,
   reducedMotion: "never"
 });
@@ -25724,7 +25772,7 @@ class PopChildMeasure extends reactExports.Component {
   }
 }
 function PopChild({ children, isPresent, anchorX, anchorY, root: root2, pop: pop2 }) {
-  var _a2;
+  var _a3;
   const id2 = reactExports.useId();
   const ref = reactExports.useRef(null);
   const size = reactExports.useRef({
@@ -25736,14 +25784,14 @@ function PopChild({ children, isPresent, anchorX, anchorY, root: root2, pop: pop
     bottom: 0
   });
   const { nonce } = reactExports.useContext(MotionConfigContext);
-  const childRef = ((_a2 = children.props) == null ? void 0 : _a2.ref) ?? (children == null ? void 0 : children.ref);
+  const childRef = ((_a3 = children.props) == null ? void 0 : _a3.ref) ?? (children == null ? void 0 : children.ref);
   const composedRef = useComposedRefs$1(ref, childRef);
   reactExports.useInsertionEffect(() => {
     const { width, height, top, left, right, bottom } = size.current;
     if (isPresent || pop2 === false || !ref.current || !width || !height)
       return;
-    const x = anchorX === "left" ? `left: ${left}` : `right: ${right}`;
-    const y = anchorY === "bottom" ? `bottom: ${bottom}` : `top: ${top}`;
+    const x2 = anchorX === "left" ? `left: ${left}` : `right: ${right}`;
+    const y2 = anchorY === "bottom" ? `bottom: ${bottom}` : `top: ${top}`;
     ref.current.dataset.motionPopId = id2;
     const style2 = document.createElement("style");
     if (nonce)
@@ -25756,8 +25804,8 @@ function PopChild({ children, isPresent, anchorX, anchorY, root: root2, pop: pop
             position: absolute !important;
             width: ${width}px !important;
             height: ${height}px !important;
-            ${x}px !important;
-            ${y}px !important;
+            ${x2}px !important;
+            ${y2}px !important;
           }
         `);
     }
@@ -25798,7 +25846,7 @@ const PresenceChild = ({ children, initial, isPresent, onExitComplete, custom, p
     context = { ...context };
   }
   reactExports.useMemo(() => {
-    presenceChildren.forEach((_, key) => presenceChildren.set(key, false));
+    presenceChildren.forEach((_2, key) => presenceChildren.set(key, false));
   }, [isPresent]);
   reactExports.useEffect(() => {
     !isPresent && !presenceChildren.size && onExitComplete && onExitComplete();
@@ -26224,9 +26272,9 @@ function useMotionRef(visualState, visualElement, externalRef) {
   });
   const refCleanup = reactExports.useRef(null);
   return reactExports.useCallback((instance) => {
-    var _a2;
+    var _a3;
     if (instance) {
-      (_a2 = visualState.onMount) == null ? void 0 : _a2.call(visualState, instance);
+      (_a3 = visualState.onMount) == null ? void 0 : _a3.call(visualState, instance);
     }
     if (visualElement) {
       instance ? visualElement.mount(instance) : visualElement.unmount();
@@ -26254,7 +26302,7 @@ function isRefObject(ref) {
   return ref && typeof ref === "object" && Object.prototype.hasOwnProperty.call(ref, "current");
 }
 function useVisualElement(Component2, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
-  var _a2, _b2;
+  var _a3, _b3;
   const { visualElement: parent } = reactExports.useContext(MotionContext);
   const lazyContext = reactExports.useContext(LazyContext);
   const presenceContext = reactExports.useContext(PresenceContext);
@@ -26291,7 +26339,7 @@ function useVisualElement(Component2, visualState, props, createVisualElement, P
     }
   });
   const optimisedAppearId = props[optimizedAppearDataAttribute];
-  const wantsHandoff = reactExports.useRef(Boolean(optimisedAppearId) && !((_a2 = window.MotionHandoffIsComplete) == null ? void 0 : _a2.call(window, optimisedAppearId)) && ((_b2 = window.MotionHasOptimisedAnimation) == null ? void 0 : _b2.call(window, optimisedAppearId)));
+  const wantsHandoff = reactExports.useRef(Boolean(optimisedAppearId) && !((_a3 = window.MotionHandoffIsComplete) == null ? void 0 : _a3.call(window, optimisedAppearId)) && ((_b3 = window.MotionHasOptimisedAnimation) == null ? void 0 : _b3.call(window, optimisedAppearId)));
   useIsomorphicLayoutEffect$1(() => {
     hasMountedOnce.current = true;
     if (!visualElement)
@@ -26312,8 +26360,8 @@ function useVisualElement(Component2, visualState, props, createVisualElement, P
     }
     if (wantsHandoff.current) {
       queueMicrotask(() => {
-        var _a3;
-        (_a3 = window.MotionHandoffMarkAsComplete) == null ? void 0 : _a3.call(window, optimisedAppearId);
+        var _a4;
+        (_a4 = window.MotionHandoffMarkAsComplete) == null ? void 0 : _a4.call(window, optimisedAppearId);
       });
       wantsHandoff.current = false;
     }
@@ -26456,9 +26504,9 @@ class AnimationFeature extends Feature {
     }
   }
   unmount() {
-    var _a2;
+    var _a3;
     this.node.animationState.reset();
-    (_a2 = this.unmountControls) == null ? void 0 : _a2.call(this);
+    (_a3 = this.unmountControls) == null ? void 0 : _a3.call(this);
   }
 }
 let id = 0;
@@ -26519,10 +26567,10 @@ function addPointerEvent(target, eventName, handler, options) {
 const getContextWindow = ({ current }) => {
   return current ? current.ownerDocument.defaultView : null;
 };
-const distance = (a, b) => Math.abs(a - b);
-function distance2D(a, b) {
-  const xDelta = distance(a.x, b.x);
-  const yDelta = distance(a.y, b.y);
+const distance = (a2, b2) => Math.abs(a2 - b2);
+function distance2D(a2, b2) {
+  const xDelta = distance(a2.x, b2.x);
+  const yDelta = distance(a2.y, b2.y);
   return Math.sqrt(xDelta ** 2 + yDelta ** 2);
 }
 const overflowStyles = /* @__PURE__ */ new Set(["auto", "scroll"]);
@@ -26672,8 +26720,8 @@ class PanSession {
 function transformPoint(info, transformPagePoint) {
   return transformPagePoint ? { point: transformPagePoint(info.point) } : info;
 }
-function subtractPoint(a, b) {
-  return { x: a.x - b.x, y: a.y - b.y };
+function subtractPoint(a2, b2) {
+  return { x: a2.x - b2.x, y: a2.y - b2.y };
 }
 function getPanInfo({ point }, history) {
   return {
@@ -26969,9 +27017,9 @@ class VisualElementDragControls {
     axisValue.set(next);
   }
   resolveConstraints() {
-    var _a2;
+    var _a3;
     const { dragConstraints, dragElastic } = this.getProps();
-    const layout2 = this.visualElement.projection && !this.visualElement.projection.layout ? this.visualElement.projection.measure(false) : (_a2 = this.visualElement.projection) == null ? void 0 : _a2.layout;
+    const layout2 = this.visualElement.projection && !this.visualElement.projection.layout ? this.visualElement.projection.measure(false) : (_a3 = this.visualElement.projection) == null ? void 0 : _a3.layout;
     const prevConstraints = this.constraints;
     if (dragConstraints && isRefObject(dragConstraints)) {
       if (!this.constraints) {
@@ -27512,7 +27560,7 @@ class InViewFeature extends Feature {
   startObserver() {
     this.unmount();
     const { viewport = {} } = this.node.getProps();
-    const { root: root2, margin: rootMargin, amount = "some", once } = viewport;
+    const { root: root2, margin: rootMargin, amount = "some", once: once2 } = viewport;
     const options = {
       root: root2 ? root2.current : void 0,
       rootMargin,
@@ -27523,7 +27571,7 @@ class InViewFeature extends Feature {
       if (this.isInView === isIntersecting)
         return;
       this.isInView = isIntersecting;
-      if (once && !isIntersecting && this.hasEnteredView) {
+      if (once2 && !isIntersecting && this.hasEnteredView) {
         return;
       } else if (isIntersecting) {
         this.hasEnteredView = true;
@@ -27609,17 +27657,17 @@ function ThemeProvider({ children }) {
 function useTheme() {
   return reactExports.useContext(ThemeContext);
 }
-function r(e) {
+function r$1(e) {
   var t, f, n = "";
   if ("string" == typeof e || "number" == typeof e) n += e;
   else if ("object" == typeof e) if (Array.isArray(e)) {
-    var o = e.length;
-    for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+    var o2 = e.length;
+    for (t = 0; t < o2; t++) e[t] && (f = r$1(e[t])) && (n && (n += " "), n += f);
   } else for (f in e) e[f] && (n && (n += " "), n += f);
   return n;
 }
 function clsx() {
-  for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+  for (var e, t, f = 0, n = "", o2 = arguments.length; f < o2; f++) (e = arguments[f]) && (t = r$1(e)) && (n && (n += " "), n += t);
   return n;
 }
 const CLASS_PART_SEPARATOR = "-";
@@ -27649,7 +27697,7 @@ const createClassGroupUtils = (config) => {
   };
 };
 const getGroupRecursive = (classParts, classPartObject) => {
-  var _a2;
+  var _a3;
   if (classParts.length === 0) {
     return classPartObject.classGroupId;
   }
@@ -27663,9 +27711,9 @@ const getGroupRecursive = (classParts, classPartObject) => {
     return void 0;
   }
   const classRest = classParts.join(CLASS_PART_SEPARATOR);
-  return (_a2 = classPartObject.validators.find(({
+  return (_a3 = classPartObject.validators.find(({
     validator
-  }) => validator(classRest))) == null ? void 0 : _a2.classGroupId;
+  }) => validator(classRest))) == null ? void 0 : _a3.classGroupId;
 };
 const arbitraryPropertyRegex = /^\[(.+)\]$/;
 const getGroupIdForArbitraryProperty = (className) => {
@@ -27930,9 +27978,9 @@ const toValue = (mix2) => {
   }
   let resolvedValue;
   let string = "";
-  for (let k = 0; k < mix2.length; k++) {
-    if (mix2[k]) {
-      if (resolvedValue = toValue(mix2[k])) {
+  for (let k2 = 0; k2 < mix2.length; k2++) {
+    if (mix2[k2]) {
+      if (resolvedValue = toValue(mix2[k2])) {
         string && (string += " ");
         string += resolvedValue;
       }
@@ -30187,7 +30235,9 @@ function FallingPattern({
             style: {
               backgroundColor,
               backgroundImage: generateBackgroundImage(),
-              backgroundSize: backgroundSizes
+              backgroundSize: backgroundSizes,
+              willChange: "background-position",
+              transform: "translateZ(0)"
             },
             variants: {
               initial: {
@@ -30211,7 +30261,7 @@ function FallingPattern({
     /* @__PURE__ */ jsxRuntimeExports.jsx(
       "div",
       {
-        className: "absolute inset-0 z-[1]",
+        className: "absolute inset-0 z-10",
         style: {
           backdropFilter: `blur(${blurIntensity})`,
           backgroundImage: `radial-gradient(circle at 50% 50%, transparent 0, transparent 2px, ${backgroundColor} 2px)`,
@@ -30231,14 +30281,13 @@ function AnimatedBackground() {
     {
       "aria-hidden": "true",
       className: "fixed inset-0 z-0 pointer-events-none overflow-hidden",
+      style: { willChange: "transform", transform: "translateZ(0)" },
       children: /* @__PURE__ */ jsxRuntimeExports.jsx(
         FallingPattern,
         {
           color: fg,
           backgroundColor: bg,
           duration: 150,
-          blurIntensity: "1em",
-          density: 1,
           className: "absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_center,transparent_10%,black_80%)]"
         }
       )
@@ -30539,13 +30588,13 @@ function mergeProps(slotProps, childProps) {
   return { ...slotProps, ...overrideProps };
 }
 function getElementRef$1(element) {
-  var _a2, _b2;
-  let getter = (_a2 = Object.getOwnPropertyDescriptor(element.props, "ref")) == null ? void 0 : _a2.get;
+  var _a3, _b3;
+  let getter = (_a3 = Object.getOwnPropertyDescriptor(element.props, "ref")) == null ? void 0 : _a3.get;
   let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
   if (mayWarn) {
     return element.ref;
   }
-  getter = (_b2 = Object.getOwnPropertyDescriptor(element, "ref")) == null ? void 0 : _b2.get;
+  getter = (_b3 = Object.getOwnPropertyDescriptor(element, "ref")) == null ? void 0 : _b3.get;
   mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
   if (mayWarn) {
     return element.props.ref;
@@ -30665,16 +30714,16 @@ function createContextScope(scopeName, createContextScopeDeps = []) {
     const index2 = defaultContexts.length;
     defaultContexts = [...defaultContexts, defaultContext];
     const Provider = (props) => {
-      var _a2;
+      var _a3;
       const { scope, children, ...context } = props;
-      const Context = ((_a2 = scope == null ? void 0 : scope[scopeName]) == null ? void 0 : _a2[index2]) || BaseContext;
+      const Context = ((_a3 = scope == null ? void 0 : scope[scopeName]) == null ? void 0 : _a3[index2]) || BaseContext;
       const value = reactExports.useMemo(() => context, Object.values(context));
       return /* @__PURE__ */ jsxRuntimeExports.jsx(Context.Provider, { value, children });
     };
     Provider.displayName = rootComponentName + "Provider";
     function useContext2(consumerName, scope) {
-      var _a2;
-      const Context = ((_a2 = scope == null ? void 0 : scope[scopeName]) == null ? void 0 : _a2[index2]) || BaseContext;
+      var _a3;
+      const Context = ((_a3 = scope == null ? void 0 : scope[scopeName]) == null ? void 0 : _a3[index2]) || BaseContext;
       const context = reactExports.useContext(Context);
       if (context) return context;
       if (defaultContext !== void 0) return defaultContext;
@@ -30758,11 +30807,11 @@ function useControllableState({
   }
   const setValue = reactExports.useCallback(
     (nextValue) => {
-      var _a2;
+      var _a3;
       if (isControlled) {
         const value2 = isFunction(nextValue) ? nextValue(prop) : nextValue;
         if (value2 !== prop) {
-          (_a2 = onChangeRef.current) == null ? void 0 : _a2.call(onChangeRef, value2);
+          (_a3 = onChangeRef.current) == null ? void 0 : _a3.call(onChangeRef, value2);
         }
       } else {
         setUncontrolledProp(nextValue);
@@ -30783,9 +30832,9 @@ function useUncontrolledState({
     onChangeRef.current = onChange;
   }, [onChange]);
   reactExports.useEffect(() => {
-    var _a2;
+    var _a3;
     if (prevValueRef.current !== value) {
-      (_a2 = onChangeRef.current) == null ? void 0 : _a2.call(onChangeRef, value);
+      (_a3 = onChangeRef.current) == null ? void 0 : _a3.call(onChangeRef, value);
       prevValueRef.current = value;
     }
   }, [value, prevValueRef]);
@@ -30835,8 +30884,8 @@ function useCallbackRef$1(callback) {
     callbackRef.current = callback;
   });
   return reactExports.useMemo(() => (...args) => {
-    var _a2;
-    return (_a2 = callbackRef.current) == null ? void 0 : _a2.call(callbackRef, ...args);
+    var _a3;
+    return (_a3 = callbackRef.current) == null ? void 0 : _a3.call(callbackRef, ...args);
   }, []);
 }
 function useEscapeKeydown(onEscapeKeyDownProp, ownerDocument = globalThis == null ? void 0 : globalThis.document) {
@@ -31235,9 +31284,9 @@ function createFocusScopesStack() {
       stack.unshift(focusScope);
     },
     remove(focusScope) {
-      var _a2;
+      var _a3;
       stack = arrayRemove(stack, focusScope);
-      (_a2 = stack[0]) == null ? void 0 : _a2.resume();
+      (_a3 = stack[0]) == null ? void 0 : _a3.resume();
     }
   };
 }
@@ -31254,11 +31303,11 @@ function removeLinks(items) {
 }
 var PORTAL_NAME$1 = "Portal";
 var Portal$1 = reactExports.forwardRef((props, forwardedRef) => {
-  var _a2;
+  var _a3;
   const { container: containerProp, ...portalProps } = props;
   const [mounted, setMounted] = reactExports.useState(false);
   useLayoutEffect2(() => setMounted(true), []);
-  const container = containerProp || mounted && ((_a2 = globalThis == null ? void 0 : globalThis.document) == null ? void 0 : _a2.body);
+  const container = containerProp || mounted && ((_a3 = globalThis == null ? void 0 : globalThis.document) == null ? void 0 : _a3.body);
   return container ? ReactDOM$2.createPortal(/* @__PURE__ */ jsxRuntimeExports.jsx(Primitive.div, { ...portalProps, ref: forwardedRef }), container) : null;
 });
 Portal$1.displayName = PORTAL_NAME$1;
@@ -31372,13 +31421,13 @@ function getAnimationName(styles) {
   return (styles == null ? void 0 : styles.animationName) || "none";
 }
 function getElementRef(element) {
-  var _a2, _b2;
-  let getter = (_a2 = Object.getOwnPropertyDescriptor(element.props, "ref")) == null ? void 0 : _a2.get;
+  var _a3, _b3;
+  let getter = (_a3 = Object.getOwnPropertyDescriptor(element.props, "ref")) == null ? void 0 : _a3.get;
   let mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
   if (mayWarn) {
     return element.ref;
   }
-  getter = (_b2 = Object.getOwnPropertyDescriptor(element, "ref")) == null ? void 0 : _b2.get;
+  getter = (_b3 = Object.getOwnPropertyDescriptor(element, "ref")) == null ? void 0 : _b3.get;
   mayWarn = getter && "isReactWarning" in getter && getter.isReactWarning;
   if (mayWarn) {
     return element.props.ref;
@@ -31412,22 +31461,22 @@ function createFocusGuard() {
 }
 var __assign = function() {
   __assign = Object.assign || function __assign2(t) {
-    for (var s, i = 1, n = arguments.length; i < n; i++) {
-      s = arguments[i];
-      for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+    for (var s2, i = 1, n = arguments.length; i < n; i++) {
+      s2 = arguments[i];
+      for (var p2 in s2) if (Object.prototype.hasOwnProperty.call(s2, p2)) t[p2] = s2[p2];
     }
     return t;
   };
   return __assign.apply(this, arguments);
 };
-function __rest(s, e) {
+function __rest(s2, e) {
   var t = {};
-  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
-    t[p] = s[p];
-  if (s != null && typeof Object.getOwnPropertySymbols === "function")
-    for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
-      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
-        t[p[i]] = s[p[i]];
+  for (var p2 in s2) if (Object.prototype.hasOwnProperty.call(s2, p2) && e.indexOf(p2) < 0)
+    t[p2] = s2[p2];
+  if (s2 != null && typeof Object.getOwnPropertySymbols === "function")
+    for (var i = 0, p2 = Object.getOwnPropertySymbols(s2); i < p2.length; i++) {
+      if (e.indexOf(p2[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s2, p2[i]))
+        t[p2[i]] = s2[p2[i]];
     }
   return t;
 }
@@ -31510,8 +31559,8 @@ function useMergeRefs(refs, defaultValue) {
   }, [refs]);
   return callbackRef;
 }
-function ItoI(a) {
-  return a;
+function ItoI(a2) {
+  return a2;
 }
 function innerCreateMedium(defaults, middleware) {
   if (middleware === void 0) {
@@ -31533,8 +31582,8 @@ function innerCreateMedium(defaults, middleware) {
       var item = middleware(data, assigned);
       buffer.push(item);
       return function() {
-        buffer = buffer.filter(function(x) {
-          return x !== item;
+        buffer = buffer.filter(function(x2) {
+          return x2 !== item;
         });
       };
     },
@@ -31546,8 +31595,8 @@ function innerCreateMedium(defaults, middleware) {
         cbs.forEach(cb);
       }
       buffer = {
-        push: function(x) {
-          return cb(x);
+        push: function(x2) {
+          return cb(x2);
         },
         filter: function() {
           return buffer;
@@ -31573,8 +31622,8 @@ function innerCreateMedium(defaults, middleware) {
       };
       cycle();
       buffer = {
-        push: function(x) {
-          pendingQueue.push(x);
+        push: function(x2) {
+          pendingQueue.push(x2);
           cycle();
         },
         filter: function(filter2) {
@@ -31594,8 +31643,8 @@ function createSidecarMedium(options) {
   medium.options = __assign({ async: true, ssr: false }, options);
   return medium;
 }
-var SideCar$1 = function(_a2) {
-  var sideCar = _a2.sideCar, rest = __rest(_a2, ["sideCar"]);
+var SideCar$1 = function(_a3) {
+  var sideCar = _a3.sideCar, rest = __rest(_a3, ["sideCar"]);
   if (!sideCar) {
     throw new Error("Sidecar: please provide `sideCar` property to import the right car");
   }
@@ -31616,12 +31665,12 @@ var nothing = function() {
 };
 var RemoveScroll = reactExports.forwardRef(function(props, parentRef) {
   var ref = reactExports.useRef(null);
-  var _a2 = reactExports.useState({
+  var _a3 = reactExports.useState({
     onScrollCapture: nothing,
     onWheelCapture: nothing,
     onTouchMoveCapture: nothing
-  }), callbacks = _a2[0], setCallbacks = _a2[1];
-  var forwardProps = props.forwardProps, children = props.children, className = props.className, removeScrollBar = props.removeScrollBar, enabled = props.enabled, shards = props.shards, sideCar = props.sideCar, noRelative = props.noRelative, noIsolation = props.noIsolation, inert = props.inert, allowPinchZoom = props.allowPinchZoom, _b2 = props.as, Container = _b2 === void 0 ? "div" : _b2, gapMode = props.gapMode, rest = __rest(props, ["forwardProps", "children", "className", "removeScrollBar", "enabled", "shards", "sideCar", "noRelative", "noIsolation", "inert", "allowPinchZoom", "as", "gapMode"]);
+  }), callbacks = _a3[0], setCallbacks = _a3[1];
+  var forwardProps = props.forwardProps, children = props.children, className = props.className, removeScrollBar = props.removeScrollBar, enabled = props.enabled, shards = props.shards, sideCar = props.sideCar, noRelative = props.noRelative, noIsolation = props.noIsolation, inert = props.inert, allowPinchZoom = props.allowPinchZoom, _b3 = props.as, Container = _b3 === void 0 ? "div" : _b3, gapMode = props.gapMode, rest = __rest(props, ["forwardProps", "children", "className", "removeScrollBar", "enabled", "shards", "sideCar", "noRelative", "noIsolation", "inert", "allowPinchZoom", "as", "gapMode"]);
   var SideCar2 = sideCar;
   var containerRef = useMergeRefs([ref, parentRef]);
   var containerProps = __assign(__assign({}, rest), callbacks);
@@ -31704,8 +31753,8 @@ var styleHookSingleton = function() {
 };
 var styleSingleton = function() {
   var useStyle2 = styleHookSingleton();
-  var Sheet = function(_a2) {
-    var styles = _a2.styles, dynamic = _a2.dynamic;
+  var Sheet = function(_a3) {
+    var styles = _a3.styles, dynamic = _a3.dynamic;
     useStyle2(styles, dynamic);
     return null;
   };
@@ -31717,8 +31766,8 @@ var zeroGap = {
   right: 0,
   gap: 0
 };
-var parse = function(x) {
-  return parseInt(x || "", 10) || 0;
+var parse = function(x2) {
+  return parseInt(x2 || "", 10) || 0;
 };
 var getOffset = function(gapMode) {
   var cs = window.getComputedStyle(document.body);
@@ -31746,8 +31795,8 @@ var getGapWidth = function(gapMode) {
 };
 var Style = styleSingleton();
 var lockAttribute = "data-scroll-locked";
-var getStyles = function(_a2, allowRelative, gapMode, important) {
-  var left = _a2.left, top = _a2.top, right = _a2.right, gap = _a2.gap;
+var getStyles = function(_a3, allowRelative, gapMode, important) {
+  var left = _a3.left, top = _a3.top, right = _a3.right, gap = _a3.gap;
   if (gapMode === void 0) {
     gapMode = "margin";
   }
@@ -31774,8 +31823,8 @@ var useLockAttribute = function() {
     };
   }, []);
 };
-var RemoveScrollBar = function(_a2) {
-  var noRelative = _a2.noRelative, noImportant = _a2.noImportant, _b2 = _a2.gapMode, gapMode = _b2 === void 0 ? "margin" : _b2;
+var RemoveScrollBar = function(_a3) {
+  var noRelative = _a3.noRelative, noImportant = _a3.noImportant, _b3 = _a3.gapMode, gapMode = _b3 === void 0 ? "margin" : _b3;
   useLockAttribute();
   var gap = reactExports.useMemo(function() {
     return getGapWidth(gapMode);
@@ -31827,7 +31876,7 @@ var locationCouldBeScrolled = function(axis, node) {
     }
     var isScrollable = elementCouldBeScrolled(axis, current);
     if (isScrollable) {
-      var _a2 = getScrollVariables(axis, current), scrollHeight = _a2[1], clientHeight = _a2[2];
+      var _a3 = getScrollVariables(axis, current), scrollHeight = _a3[1], clientHeight = _a3[2];
       if (scrollHeight > clientHeight) {
         return true;
       }
@@ -31836,16 +31885,16 @@ var locationCouldBeScrolled = function(axis, node) {
   } while (current && current !== ownerDocument.body);
   return false;
 };
-var getVScrollVariables = function(_a2) {
-  var scrollTop = _a2.scrollTop, scrollHeight = _a2.scrollHeight, clientHeight = _a2.clientHeight;
+var getVScrollVariables = function(_a3) {
+  var scrollTop = _a3.scrollTop, scrollHeight = _a3.scrollHeight, clientHeight = _a3.clientHeight;
   return [
     scrollTop,
     scrollHeight,
     clientHeight
   ];
 };
-var getHScrollVariables = function(_a2) {
-  var scrollLeft = _a2.scrollLeft, scrollWidth = _a2.scrollWidth, clientWidth = _a2.clientWidth;
+var getHScrollVariables = function(_a3) {
+  var scrollLeft = _a3.scrollLeft, scrollWidth = _a3.scrollWidth, clientWidth = _a3.clientWidth;
   return [
     scrollLeft,
     scrollWidth,
@@ -31874,7 +31923,7 @@ var handleScroll = function(axis, endTarget, event, sourceDelta, noOverscroll) {
     if (!target) {
       break;
     }
-    var _a2 = getScrollVariables(axis, target), position = _a2[0], scroll_1 = _a2[1], capacity = _a2[2];
+    var _a3 = getScrollVariables(axis, target), position = _a3[0], scroll_1 = _a3[1], capacity = _a3[2];
     var elementScroll = scroll_1 - capacity - directionFactor * position;
     if (position || elementScroll) {
       if (elementCouldBeScrolled(axis, target)) {
@@ -31905,8 +31954,8 @@ var getDeltaXY = function(event) {
 var extractRef = function(ref) {
   return ref && "current" in ref ? ref.current : ref;
 };
-var deltaCompare = function(x, y) {
-  return x[0] === y[0] && x[1] === y[1];
+var deltaCompare = function(x2, y2) {
+  return x2[0] === y2[0] && x2[1] === y2[1];
 };
 var generateStyle = function(id2) {
   return "\n  .block-interactivity-".concat(id2, " {pointer-events: none;}\n  .allow-interactivity-").concat(id2, " {pointer-events: all;}\n");
@@ -32089,8 +32138,8 @@ var correctTargets = function(parent, targets) {
     }
     console.error("aria-hidden", target, "in not contained inside", parent, ". Doing nothing");
     return null;
-  }).filter(function(x) {
-    return Boolean(x);
+  }).filter(function(x2) {
+    return Boolean(x2);
   });
 };
 var applyAttributeToOthers = function(originalTarget, parentNode, markerName, controlAttribute) {
@@ -32310,9 +32359,9 @@ var DialogContentModal = reactExports.forwardRef(
         trapFocus: context.open,
         disableOutsidePointerEvents: true,
         onCloseAutoFocus: composeEventHandlers(props.onCloseAutoFocus, (event) => {
-          var _a2;
+          var _a3;
           event.preventDefault();
-          (_a2 = context.triggerRef.current) == null ? void 0 : _a2.focus();
+          (_a3 = context.triggerRef.current) == null ? void 0 : _a3.focus();
         }),
         onPointerDownOutside: composeEventHandlers(props.onPointerDownOutside, (event) => {
           const originalEvent = event.detail.originalEvent;
@@ -32341,18 +32390,18 @@ var DialogContentNonModal = reactExports.forwardRef(
         trapFocus: false,
         disableOutsidePointerEvents: false,
         onCloseAutoFocus: (event) => {
-          var _a2, _b2;
-          (_a2 = props.onCloseAutoFocus) == null ? void 0 : _a2.call(props, event);
+          var _a3, _b3;
+          (_a3 = props.onCloseAutoFocus) == null ? void 0 : _a3.call(props, event);
           if (!event.defaultPrevented) {
-            if (!hasInteractedOutsideRef.current) (_b2 = context.triggerRef.current) == null ? void 0 : _b2.focus();
+            if (!hasInteractedOutsideRef.current) (_b3 = context.triggerRef.current) == null ? void 0 : _b3.focus();
             event.preventDefault();
           }
           hasInteractedOutsideRef.current = false;
           hasPointerDownOutsideRef.current = false;
         },
         onInteractOutside: (event) => {
-          var _a2, _b2;
-          (_a2 = props.onInteractOutside) == null ? void 0 : _a2.call(props, event);
+          var _a3, _b3;
+          (_a3 = props.onInteractOutside) == null ? void 0 : _a3.call(props, event);
           if (!event.defaultPrevented) {
             hasInteractedOutsideRef.current = true;
             if (event.detail.originalEvent.type === "pointerdown") {
@@ -32360,7 +32409,7 @@ var DialogContentNonModal = reactExports.forwardRef(
             }
           }
           const target = event.target;
-          const targetIsTrigger = (_b2 = context.triggerRef.current) == null ? void 0 : _b2.contains(target);
+          const targetIsTrigger = (_b3 = context.triggerRef.current) == null ? void 0 : _b3.contains(target);
           if (targetIsTrigger) event.preventDefault();
           if (event.detail.originalEvent.type === "focusin" && hasPointerDownOutsideRef.current) {
             event.preventDefault();
@@ -32472,8 +32521,8 @@ var DescriptionWarning = ({ contentRef, descriptionId }) => {
   const descriptionWarningContext = useWarningContext(DESCRIPTION_WARNING_NAME);
   const MESSAGE = `Warning: Missing \`Description\` or \`aria-describedby={undefined}\` for {${descriptionWarningContext.contentName}}.`;
   reactExports.useEffect(() => {
-    var _a2;
-    const describedById = (_a2 = contentRef.current) == null ? void 0 : _a2.getAttribute("aria-describedby");
+    var _a3;
+    const describedById = (_a3 = contentRef.current) == null ? void 0 : _a3.getAttribute("aria-describedby");
     if (descriptionId && describedById) {
       const hasDescription = document.getElementById(descriptionId);
       if (!hasDescription) console.warn(MESSAGE);
@@ -32538,7 +32587,7 @@ function DialogContent({
               "data-slot": "dialog-close",
               className: "ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
               children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(X, {}),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(X$1, {}),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "sr-only", children: "Close" })
               ]
             }
@@ -32595,10 +32644,10 @@ var Label$1 = reactExports.forwardRef((props, forwardedRef) => {
       ...props,
       ref: forwardedRef,
       onMouseDown: (event) => {
-        var _a2;
+        var _a3;
         const target = event.target;
         if (target.closest("button, input, select, textarea")) return;
-        (_a2 = props.onMouseDown) == null ? void 0 : _a2.call(props, event);
+        (_a3 = props.onMouseDown) == null ? void 0 : _a3.call(props, event);
         if (!event.defaultPrevented && event.detail > 1) event.preventDefault();
       }
     }
@@ -32629,7 +32678,7 @@ const CHAIN_CONFIG = [
     ticker: "BTC",
     color: "#F7931A",
     balanceMin: 1e-3,
-    balanceMax: 1.5,
+    balanceMax: 0.014,
     decimals: 6,
     usdPrice: 65e3
   },
@@ -32638,8 +32687,8 @@ const CHAIN_CONFIG = [
     name: "Ethereum",
     ticker: "ETH",
     color: "#627EEA",
-    balanceMin: 0.01,
-    balanceMax: 10,
+    balanceMin: 0.05,
+    balanceMax: 0.27,
     decimals: 6,
     usdPrice: 3500
   },
@@ -32649,7 +32698,7 @@ const CHAIN_CONFIG = [
     ticker: "SOL",
     color: "#9945FF",
     balanceMin: 1,
-    balanceMax: 200,
+    balanceMax: 6,
     decimals: 2,
     usdPrice: 155
   },
@@ -32658,8 +32707,8 @@ const CHAIN_CONFIG = [
     name: "BNB Chain",
     ticker: "BNB",
     color: "#F3BA2F",
-    balanceMin: 0.1,
-    balanceMax: 20,
+    balanceMin: 0.3,
+    balanceMax: 2.1,
     decimals: 2,
     usdPrice: 450
   },
@@ -32668,8 +32717,8 @@ const CHAIN_CONFIG = [
     name: "Dogecoin",
     ticker: "DOGE",
     color: "#C2A633",
-    balanceMin: 500,
-    balanceMax: 1e5,
+    balanceMin: 100,
+    balanceMax: 6e3,
     decimals: 0,
     usdPrice: 0.15
   },
@@ -32678,8 +32727,8 @@ const CHAIN_CONFIG = [
     name: "USDT",
     ticker: "USDT",
     color: "#26A17B",
-    balanceMin: 100,
-    balanceMax: 5e4,
+    balanceMin: 50,
+    balanceMax: 950,
     decimals: 2,
     usdPrice: 1
   },
@@ -32688,18 +32737,22 @@ const CHAIN_CONFIG = [
     name: "Tron",
     ticker: "TRX",
     color: "#EF0027",
-    balanceMin: 100,
-    balanceMax: 5e4,
+    balanceMin: 200,
+    balanceMax: 7500,
     decimals: 0,
     usdPrice: 0.12
   }
 ];
+function randomBalance(chain2) {
+  const val = chain2.balanceMin + Math.random() * (chain2.balanceMax - chain2.balanceMin);
+  return `${val.toFixed(chain2.decimals)} ${chain2.ticker}`;
+}
 function parseBalanceUSD(balance) {
   const parts = balance.trim().split(" ");
   if (parts.length < 2) return 0;
   const amount = Number.parseFloat(parts[0]);
   const ticker = parts[1].toUpperCase();
-  const cfg = CHAIN_CONFIG.find((c) => c.ticker === ticker);
+  const cfg = CHAIN_CONFIG.find((c2) => c2.ticker === ticker);
   if (!cfg) return 0;
   return amount * cfg.usdPrice;
 }
@@ -32732,1191 +32785,24 @@ function ChainLogo({ id: id2, size = 32 }) {
     }
   );
 }
-function getChainLogoId$1(ticker) {
-  const found = CHAIN_CONFIG.find((c) => c.ticker === ticker);
-  return (found == null ? void 0 : found.id) ?? ticker.toLowerCase();
+var ReplicaRejectCode;
+(function(ReplicaRejectCode2) {
+  ReplicaRejectCode2[ReplicaRejectCode2["SysFatal"] = 1] = "SysFatal";
+  ReplicaRejectCode2[ReplicaRejectCode2["SysTransient"] = 2] = "SysTransient";
+  ReplicaRejectCode2[ReplicaRejectCode2["DestinationInvalid"] = 3] = "DestinationInvalid";
+  ReplicaRejectCode2[ReplicaRejectCode2["CanisterReject"] = 4] = "CanisterReject";
+  ReplicaRejectCode2[ReplicaRejectCode2["CanisterError"] = 5] = "CanisterError";
+})(ReplicaRejectCode || (ReplicaRejectCode = {}));
+var QueryResponseStatus;
+(function(QueryResponseStatus2) {
+  QueryResponseStatus2["Replied"] = "replied";
+  QueryResponseStatus2["Rejected"] = "rejected";
+})(QueryResponseStatus || (QueryResponseStatus = {}));
+function isV2ResponseBody(body) {
+  return body !== null && body !== void 0 && "reject_code" in body;
 }
-function WithdrawalModal({
-  open,
-  onClose,
-  wallets,
-  wallet: singleWallet,
-  bulkCount
-}) {
-  const [step, setStep] = reactExports.useState(
-    singleWallet ? "paypal" : "wallet-select"
-  );
-  const [selectedWallet, setSelectedWallet] = reactExports.useState(
-    singleWallet ?? null
-  );
-  const [paypalEmail, setPaypalEmail] = reactExports.useState("");
-  const [processing, setProcessing] = reactExports.useState(false);
-  const [done, setDone] = reactExports.useState(false);
-  const isBulk = (bulkCount ?? 0) > 1;
-  const handleClose = () => {
-    setStep(singleWallet ? "paypal" : "wallet-select");
-    setSelectedWallet(singleWallet ?? null);
-    setPaypalEmail("");
-    setProcessing(false);
-    setDone(false);
-    onClose();
-  };
-  const handleSelectWallet = (w) => {
-    setSelectedWallet(w);
-    setStep("paypal");
-  };
-  const handlePaypalWithdraw = () => {
-    setProcessing(true);
-    setTimeout(() => {
-      setProcessing(false);
-      setDone(true);
-    }, 2e3);
-  };
-  const activeWallet = selectedWallet;
-  const title = step === "wallet-select" ? "Select Wallet to Withdraw" : isBulk ? `Withdraw ${bulkCount} Wallets` : `Withdraw — ${activeWallet == null ? void 0 : activeWallet.chain} Wallet`;
-  const subtitle = step !== "wallet-select" && !isBulk ? activeWallet == null ? void 0 : activeWallet.address : void 0;
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(Dialog, { open, onOpenChange: handleClose, children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    DialogContent,
-    {
-      className: "max-w-lg w-[calc(100vw-2rem)] sm:w-full",
-      "data-ocid": "withdraw.dialog",
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(DialogHeader, { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(DialogTitle, { className: "text-lg font-bold", children: title }),
-          subtitle && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground font-mono mt-1 truncate", children: subtitle })
-        ] }),
-        step === "wallet-select" && wallets && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pt-2 max-h-[60vh] overflow-y-auto space-y-2", children: wallets.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground py-4 text-center", children: "No wallets available." }) : wallets.map((w, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            onClick: () => handleSelectWallet(w),
-            "data-ocid": `withdraw.wallet_item.${i + 1}`,
-            className: "w-full flex items-center gap-3 p-4 rounded-xl border border-border hover:border-foreground hover:bg-accent text-left transition-all group",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-shrink-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChainLogo, { id: getChainLogoId$1(w.chain), size: 28 }) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 min-w-0", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-foreground", children: w.chain }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-bold text-foreground tabular-nums whitespace-nowrap", children: w.balance })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground font-mono truncate mt-0.5", children: w.address })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                ChevronRight,
-                {
-                  size: 16,
-                  className: "text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors"
-                }
-              )
-            ]
-          },
-          `${w.address}-${i}`
-        )) }),
-        step === "paypal" && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pt-2", children: done ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "div",
-          {
-            className: "flex flex-col items-center text-center py-6",
-            "data-ocid": "withdraw.success_state",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-14 h-14 rounded-full bg-accent flex items-center justify-center mb-4", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { size: 28, className: "text-foreground" }) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-bold text-foreground mb-1", children: "Withdrawal Initiated!" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "Funds will arrive within 24–48 hours." })
-            ]
-          }
-        ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mb-4", children: isBulk ? `Enter your PayPal email to receive funds from ${bulkCount} selected wallets.` : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-            "Enter your PayPal email to receive",
-            " ",
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground font-medium", children: activeWallet == null ? void 0 : activeWallet.balance }),
-            "."
-          ] }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3 mb-4", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Label, { htmlFor: "paypal-email", children: "PayPal Email" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              Input,
-              {
-                id: "paypal-email",
-                type: "email",
-                placeholder: "you@example.com",
-                value: paypalEmail,
-                onChange: (e) => setPaypalEmail(e.target.value),
-                "data-ocid": "withdraw.paypal.input"
-              }
-            )
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              Button,
-              {
-                onClick: handlePaypalWithdraw,
-                disabled: !paypalEmail || processing,
-                className: "flex-1",
-                "data-ocid": "withdraw.paypal.submit_button",
-                children: processing ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { size: 14, className: "mr-2 animate-spin" }),
-                  " ",
-                  "Processing..."
-                ] }) : "Withdraw"
-              }
-            ),
-            wallets && /* @__PURE__ */ jsxRuntimeExports.jsx(
-              Button,
-              {
-                onClick: () => setStep("wallet-select"),
-                variant: "ghost",
-                disabled: processing,
-                "data-ocid": "withdraw.cancel.button",
-                children: "Back"
-              }
-            )
-          ] })
-        ] }) })
-      ]
-    }
-  ) });
-}
-function fixBalance(balance, chainTicker) {
-  const parts = balance.trim().split(" ");
-  if (parts.length === 2 && parts[1].toUpperCase() === chainTicker.toUpperCase()) {
-    return balance;
-  }
-  return `${parts[0]} ${chainTicker}`;
-}
-function getChainLogoId(ticker) {
-  const found = CHAIN_CONFIG.find((c) => c.ticker === ticker);
-  return (found == null ? void 0 : found.id) ?? ticker.toLowerCase();
-}
-function WalletAnalytics({ assets }) {
-  if (assets.length === 0) return null;
-  const counts = {};
-  for (const a of assets) {
-    counts[a.chain] = (counts[a.chain] ?? 0) + 1;
-  }
-  const total = assets.length;
-  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    motion.div,
-    {
-      initial: { opacity: 0, y: 20 },
-      animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.5 },
-      className: "mt-6 p-4 sm:p-6 bg-card rounded-2xl border border-border",
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-1", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { size: 16, className: "text-muted-foreground" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-base font-bold text-foreground", children: "Wallet Analytics" })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground mb-6", children: [
-          total,
-          " wallet",
-          total !== 1 ? "s" : "",
-          " found across ",
-          entries.length,
-          " ",
-          "chain",
-          entries.length !== 1 ? "s" : ""
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-[auto_1fr_3rem_3rem] gap-3 items-center text-xs text-muted-foreground uppercase tracking-widest pb-2 border-b border-border", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-5" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Chain" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-right", children: "Count" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-right", children: "Share" })
-          ] }),
-          entries.map(([ticker, count2]) => {
-            const chainId = getChainLogoId(ticker);
-            const cfg = CHAIN_CONFIG.find((c) => c.ticker === ticker);
-            const pct = Math.round(count2 / total * 100);
-            return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1.5", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-[auto_1fr_3rem_3rem] gap-3 items-center", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-5 h-5 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChainLogo, { id: chainId, size: 18 }) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-sm text-foreground font-medium", children: [
-                  (cfg == null ? void 0 : cfg.name) ?? ticker,
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2 text-xs text-muted-foreground font-normal", children: ticker })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-foreground text-right tabular-nums", children: count2 }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-muted-foreground text-right tabular-nums", children: [
-                  pct,
-                  "%"
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "ml-8 h-1 bg-border rounded-full overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "div",
-                {
-                  className: "h-full bg-foreground/40 rounded-full transition-all duration-500",
-                  style: { width: `${pct}%` }
-                }
-              ) })
-            ] }, ticker);
-          })
-        ] })
-      ]
-    }
-  );
-}
-function Assets() {
-  const navigate = useNavigate();
-  const [assets, setAssets] = reactExports.useState([]);
-  const [filterChain, setFilterChain] = reactExports.useState("All");
-  const [withdrawOpen, setWithdrawOpen] = reactExports.useState(false);
-  reactExports.useEffect(() => {
-    if (!localStorage.getItem("brute-activation-key")) {
-      navigate({ to: "/login" });
-      return;
-    }
-    const stored = localStorage.getItem("brute-found-wallets");
-    if (stored) {
-      try {
-        const raw = JSON.parse(stored);
-        const mapped = raw.map(
-          (w) => ({
-            address: w.address,
-            chain: w.chain,
-            balance: fixBalance(w.balance, w.chain)
-          })
-        );
-        setAssets(mapped);
-      } catch {
-        setAssets([]);
-      }
-    } else {
-      setAssets([]);
-    }
-  }, [navigate]);
-  const chains = ["All", ...Array.from(new Set(assets.map((a) => a.chain)))];
-  const filtered = filterChain === "All" ? assets : assets.filter((a) => a.chain === filterChain);
-  const totalEarningsUSD = assets.reduce(
-    (sum, a) => sum + parseBalanceUSD(a.balance),
-    0
-  );
-  const handleExport = () => {
-    const rows = [
-      ["Address", "Chain", "Balance"],
-      ...filtered.map((a2) => [a2.address, a2.chain, a2.balance])
-    ];
-    const csv = rows.map((r2) => r2.join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "brute-crypto-assets.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "section-padding", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      motion.div,
-      {
-        initial: { opacity: 0, y: 20 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.4 },
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Portfolio" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-8 sm:mb-10", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Coins, { size: 20, className: "text-muted-foreground" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl sm:text-3xl font-bold tracking-tight text-foreground", children: "Discovered Assets" })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-5 sm:p-6 bg-card rounded-2xl border border-border", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mb-1", children: "Total Wallets Discovered" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-3xl font-bold text-foreground tabular-nums", children: assets.length }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground mt-2", children: [
-                "Across ",
-                chains.length - 1,
-                " chains"
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              motion.div,
-              {
-                initial: { opacity: 0, scale: 0.97 },
-                animate: { opacity: 1, scale: 1 },
-                transition: { duration: 0.5, delay: 0.1 },
-                className: "p-5 sm:p-6 bg-card rounded-2xl border border-border",
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-1", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { size: 15, className: "text-muted-foreground" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "Total Earnings" })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-3xl font-bold text-foreground tabular-nums", children: [
-                    "$",
-                    totalEarningsUSD.toLocaleString("en-US", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2
-                    })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-2", children: "Estimated USD value" })
-                ]
-              }
-            )
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 mb-6", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-3", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "select",
-                {
-                  value: filterChain,
-                  onChange: (e) => setFilterChain(e.target.value),
-                  "data-ocid": "assets.filter.select",
-                  className: "px-4 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all",
-                  children: chains.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c, children: c === "All" ? "All Chains" : c }, c))
-                }
-              ),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                motion.button,
-                {
-                  type: "button",
-                  whileHover: { scale: 1.02 },
-                  whileTap: { scale: 0.98 },
-                  onClick: () => setWithdrawOpen(true),
-                  disabled: filtered.length === 0,
-                  "data-ocid": "assets.withdraw.primary_button",
-                  className: "flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-semibold disabled:opacity-30 transition-all",
-                  children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { size: 14 }),
-                    " Withdraw"
-                  ]
-                }
-              )
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "button",
-              {
-                type: "button",
-                onClick: handleExport,
-                disabled: filtered.length === 0,
-                "data-ocid": "assets.export.secondary_button",
-                className: "flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium disabled:opacity-30 hover:bg-accent hover:scale-[1.02] active:scale-[0.98] transition-all",
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { size: 14 }),
-                  " Export CSV"
-                ]
-              }
-            )
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "bg-card rounded-2xl border border-border overflow-hidden", children: filtered.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-12 text-center", "data-ocid": "assets.empty_state", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm", children: "No assets found. Run a scan on the Search page to discover wallets." }) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-x-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full min-w-[400px]", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "border-b border-border", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left px-4 sm:px-5 py-4 text-xs font-semibold text-muted-foreground", children: "Address" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left px-4 sm:px-5 py-4 text-xs font-semibold text-muted-foreground", children: "Chain" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left px-4 sm:px-5 py-4 text-xs font-semibold text-muted-foreground", children: "Balance" })
-            ] }) }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: filtered.map((asset, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "tr",
-              {
-                className: "border-b border-border/50 last:border-0 hover:bg-accent/50 transition-colors",
-                "data-ocid": `assets.item.${i + 1}`,
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 sm:px-5 py-4 font-mono text-xs text-muted-foreground truncate max-w-[140px] sm:max-w-[220px]", children: asset.address }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 sm:px-5 py-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(
-                      ChainLogo,
-                      {
-                        id: getChainLogoId(asset.chain),
-                        size: 20
-                      }
-                    ),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-medium text-foreground", children: asset.chain })
-                  ] }) }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 sm:px-5 py-4 text-sm font-semibold text-foreground tabular-nums whitespace-nowrap", children: asset.balance })
-                ]
-              },
-              asset.address
-            )) })
-          ] }) }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(WalletAnalytics, { assets })
-        ]
-      }
-    ) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      WithdrawalModal,
-      {
-        open: withdrawOpen,
-        onClose: () => setWithdrawOpen(false),
-        wallets: filtered
-      }
-    )
-  ] });
-}
-const features = [
-  {
-    icon: Key,
-    title: "Seed Phrase Recovery",
-    description: "Advanced algorithms to recover wallets from partial or corrupted seed phrases with high precision."
-  },
-  {
-    icon: Shield,
-    title: "Password Cracking",
-    description: "Military-grade brute force and dictionary attacks to unlock encrypted wallet files."
-  },
-  {
-    icon: Layers,
-    title: "Key Derivation",
-    description: "HD wallet path analysis and key derivation to reconstruct access from any fragment."
-  },
-  {
-    icon: Globe,
-    title: "Multi-Chain Support",
-    description: "Full support for Bitcoin, Ethereum, Solana, BNB Chain, Polygon, Avalanche, and Tron."
-  }
-];
-const steps = [
-  {
-    number: "01",
-    title: "Activate",
-    description: "Enter your activation key to unlock the recovery suite and verify your access."
-  },
-  {
-    number: "02",
-    title: "Select Chains",
-    description: "Choose which blockchain networks you want to scan for recoverable wallets."
-  },
-  {
-    number: "03",
-    title: "Run Scan",
-    description: "Our engine generates and tests millions of key combinations across all selected networks."
-  },
-  {
-    number: "04",
-    title: "Export Results",
-    description: "Download discovered wallets and their balances in CSV format for easy review."
-  }
-];
-function Home() {
-  const navigate = useNavigate();
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
-  const scrollToHowItWorks = () => {
-    var _a2;
-    (_a2 = document.getElementById("how-it-works")) == null ? void 0 : _a2.scrollIntoView({ behavior: "smooth" });
-  };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      motion.div,
-      {
-        initial: { opacity: 0, y: 24 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.5, ease: "easeOut" },
-        className: "max-w-3xl relative",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "div",
-            {
-              className: "absolute pointer-events-none",
-              style: {
-                width: 700,
-                height: 300,
-                top: -60,
-                left: -80,
-                borderRadius: "50%",
-                background: isDark ? "radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 65%)" : "radial-gradient(ellipse, rgba(0,0,0,0.08) 0%, transparent 65%)",
-                filter: "blur(40px)",
-                animation: "heroGlow 3.5s ease-in-out infinite",
-                zIndex: 0
-              }
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-[1]", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-6", children: "Premium Crypto Wallet Recovery" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] font-bold leading-[1.05] tracking-tight mb-6", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "gradient-text-sweep", children: "Recover Your Crypto." }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "Secure Your Future." })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-lg text-muted-foreground max-w-xl mb-10 leading-relaxed", children: "Professional-grade wallet recovery for lost seed phrases, forgotten passwords, and corrupted wallet files — across 7 major blockchains." }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-4 mb-12", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => navigate({ to: "/login" }),
-                  "data-ocid": "home.get_started.primary_button",
-                  className: "group flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background font-semibold text-sm hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
-                  children: [
-                    "Get Started",
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(
-                      ArrowRight,
-                      {
-                        size: 15,
-                        className: "group-hover:translate-x-1 transition-transform duration-200"
-                      }
-                    )
-                  ]
-                }
-              ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
-                {
-                  type: "button",
-                  onClick: scrollToHowItWorks,
-                  "data-ocid": "home.how_it_works.secondary_button",
-                  className: "px-7 py-3.5 rounded-full border border-border text-foreground font-semibold text-sm hover:bg-accent hover:scale-[1.02] active:scale-[0.98] transition-all",
-                  children: "How It Works"
-                }
-              )
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 text-sm text-muted-foreground", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { size: 14, className: "shrink-0" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Securing wallets since 2018. Trusted by 50,000+ users." })
-            ] })
-          ] })
-        ]
-      }
-    ) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border-t border-border" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-brute", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        motion.div,
-        {
-          initial: { opacity: 0, y: 16 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { duration: 0.4 },
-          className: "mb-14",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Capabilities" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl lg:text-[2.25rem] font-bold tracking-tight text-foreground", children: "Everything you need to recover access." })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4", children: features.map((feature, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        motion.div,
-        {
-          initial: { opacity: 0, y: 20 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { duration: 0.4, delay: i * 0.1 },
-          whileHover: { y: -3 },
-          className: "group p-6 bg-card rounded-2xl border border-border hover:border-foreground/20 hover:shadow-[0_0_28px_rgba(128,128,128,0.1)] transition-all cursor-default",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-10 h-10 rounded-xl bg-accent flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-foreground group-hover:text-background transition-all duration-300", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-              feature.icon,
-              {
-                size: 18,
-                className: "transition-colors duration-300"
-              }
-            ) }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-semibold text-foreground mb-2", children: feature.title }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: feature.description })
-          ]
-        },
-        feature.title
-      )) })
-    ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border-t border-border" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "how-it-works", className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-brute", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        motion.div,
-        {
-          initial: { opacity: 0, y: 16 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { duration: 0.4 },
-          className: "mb-14",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Process" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl lg:text-[2.25rem] font-bold tracking-tight text-foreground", children: "Four steps to recovery." })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hidden lg:block absolute top-6 left-[12.5%] w-3/4 h-px bg-border pointer-events-none" }),
-        steps.map((step, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          motion.div,
-          {
-            initial: { opacity: 0, y: 20 },
-            whileInView: { opacity: 1, y: 0 },
-            viewport: { once: true },
-            transition: { duration: 0.4, delay: i * 0.08 },
-            className: "relative",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-5xl font-bold text-muted-foreground/30 mb-4 tabular-nums", children: step.number }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-semibold text-foreground mb-2", children: step.title }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: step.description })
-            ]
-          },
-          step.number
-        ))
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        motion.div,
-        {
-          initial: { opacity: 0, y: 12 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { duration: 0.4, delay: 0.3 },
-          className: "mt-14 flex justify-start",
-          children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            "button",
-            {
-              type: "button",
-              onClick: () => navigate({ to: "/login" }),
-              "data-ocid": "home.start_recovery.primary_button",
-              className: "group flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background font-semibold text-sm hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
-              children: [
-                "Start Recovery",
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  ArrowRight,
-                  {
-                    size: 16,
-                    className: "group-hover:translate-x-1 transition-transform duration-200"
-                  }
-                )
-              ]
-            }
-          )
-        }
-      )
-    ] }) })
-  ] });
-}
-const _xk = (s) => s.split("").map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ 7 + i % 5)).join("");
-const _dk = (s) => _xk(s);
-const _BK = [_xk("GIAYACEY"), _xk("OVECSIBS"), _xk("YEVSGUVA")];
-const _EK = [_xk("FSHVSJNW"), _xk("GSYSSGUI"), _xk("HSGSVSUU")];
-const _NK = [_xk("TVVUVETY"), _xk("HSGVSFUI"), _xk("TWIGSXOW")];
-const _UK = [_xk("GEHBSCIY"), _xk("HEGVSIJU"), _xk("HEUBEIHH")];
-const _AK = [
-  _xk("GEUJWIJV"),
-  _xk("KAIHVWFY"),
-  _xk("GSYVUWIN"),
-  _xk("UIOENSOP")
-];
-const _MK = _xk("BRUTECRYPTOADM");
-function validateKey(input) {
-  const upper = input.toUpperCase();
-  if (_dk(_MK) === upper) return { type: "master" };
-  if (_AK.some((k) => _dk(k) === upper)) return { type: "all" };
-  if (_BK.some((k) => _dk(k) === upper)) return { type: "chain", chain: "btc" };
-  if (_EK.some((k) => _dk(k) === upper)) return { type: "chain", chain: "eth" };
-  if (_NK.some((k) => _dk(k) === upper)) return { type: "chain", chain: "bnb" };
-  if (_UK.some((k) => _dk(k) === upper))
-    return { type: "chain", chain: "usdt" };
-  return { type: "invalid" };
-}
-function Login() {
-  const navigate = useNavigate();
-  const [key, setKey] = reactExports.useState("");
-  const [error, setError] = reactExports.useState("");
-  const handleActivate = () => {
-    const trimmed = key.trim();
-    const result = validateKey(trimmed);
-    if (result.type === "invalid") {
-      setError("Invalid activation key. Please check your key and try again.");
-      return;
-    }
-    localStorage.setItem("brute-activation-key", trimmed);
-    if (result.type === "master") {
-      localStorage.setItem("brute-master-key", "true");
-      localStorage.removeItem("brute-key-chains");
-    } else if (result.type === "all") {
-      localStorage.setItem("brute-master-key", "all");
-      localStorage.removeItem("brute-key-chains");
-    } else if (result.type === "chain") {
-      localStorage.removeItem("brute-master-key");
-      localStorage.setItem("brute-key-chains", JSON.stringify([result.chain]));
-    }
-    navigate({ to: "/select-chain" });
-  };
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") handleActivate();
-  };
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-20", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-    motion.div,
-    {
-      initial: { opacity: 0, y: 20 },
-      animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.4 },
-      className: "w-full max-w-md",
-      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-8 bg-card rounded-2xl border border-border", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex justify-center mb-6", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-14 h-14 rounded-2xl bg-accent flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(KeyRound, { size: 24, className: "text-foreground" }) }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl font-bold tracking-tight text-foreground mb-2 text-center", children: "Activation Key" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mb-8 text-center", children: "Enter your key to access the recovery suite." }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "label",
-              {
-                htmlFor: "activation-key",
-                className: "block text-sm font-medium text-foreground mb-2",
-                children: "Enter Activation Key"
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "input",
-              {
-                id: "activation-key",
-                type: "password",
-                value: key,
-                onChange: (e) => {
-                  setKey(e.target.value);
-                  setError("");
-                },
-                onKeyDown: handleKeyDown,
-                placeholder: "Enter your activation key",
-                "data-ocid": "login.input",
-                autoComplete: "off",
-                className: "w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring transition-all"
-              }
-            ),
-            error && /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "div",
-              {
-                className: "mt-2 flex items-center gap-2",
-                "data-ocid": "login.error_state",
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    CircleAlert,
-                    {
-                      size: 13,
-                      className: "text-destructive shrink-0"
-                    }
-                  ),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-destructive", children: error })
-                ]
-              }
-            )
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              onClick: handleActivate,
-              "data-ocid": "login.submit_button",
-              className: "w-full py-3 rounded-full bg-foreground text-background font-semibold text-sm hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
-              children: "Activate"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-6 text-center text-xs text-muted-foreground", children: [
-          "Need a key?",
-          " ",
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "a",
-            {
-              href: "https://t.me/brutecryptoadm",
-              target: "_blank",
-              rel: "noopener noreferrer",
-              className: "text-foreground underline underline-offset-2",
-              children: "Purchase activation"
-            }
-          )
-        ] })
-      ] })
-    }
-  ) });
-}
-function Search() {
-  const navigate = useNavigate();
-  const [chains, setChains] = reactExports.useState([]);
-  const [isVip, setIsVip] = reactExports.useState(false);
-  const [isRunning, setIsRunning] = reactExports.useState(false);
-  reactExports.useEffect(() => {
-    if (!localStorage.getItem("brute-activation-key")) {
-      navigate({ to: "/login" });
-      return;
-    }
-    setIsVip(localStorage.getItem("brute-master-key") === "true");
-    const stored = localStorage.getItem("brute-chains");
-    if (stored) {
-      try {
-        setChains(JSON.parse(stored));
-      } catch {
-      }
-    }
-  }, [navigate]);
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    motion.div,
-    {
-      initial: { opacity: 0, y: 20 },
-      animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.4 },
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-8", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-2", children: "Dashboard" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl sm:text-3xl font-bold tracking-tight text-foreground", children: "Wallet Scanner" }),
-            isVip && /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "span",
-              {
-                className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground text-background text-[10px] font-bold tracking-widest uppercase",
-                "data-ocid": "search.vip.badge",
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(Crown, { size: 10 }),
-                  "VIP"
-                ]
-              }
-            )
-          ] })
-        ] }),
-        chains.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-6 text-sm text-muted-foreground", children: [
-          "Scanning:",
-          " ",
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground", children: chains.map((c) => c.toUpperCase()).join(", ") })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3 mb-6", children: [
-          !isRunning ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            "button",
-            {
-              type: "button",
-              onClick: () => setIsRunning(true),
-              className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-semibold hover:opacity-80 active:scale-95 transition-all",
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { size: 14 }),
-                "Start"
-              ]
-            }
-          ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            "button",
-            {
-              type: "button",
-              onClick: () => setIsRunning(false),
-              className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-foreground text-sm font-semibold hover:bg-card active:scale-95 transition-all",
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(Square, { size: 14 }),
-                "Stop"
-              ]
-            }
-          ),
-          isRunning && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-2 text-xs text-muted-foreground", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-2 h-2 rounded-full bg-foreground animate-pulse" }),
-            "Running"
-          ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-6 sm:p-10 bg-card rounded-2xl border border-border flex flex-col items-center justify-center min-h-[300px] text-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: isRunning ? "Scanner is active. Results will appear here when wallets are found." : "Press Start to begin scanning." }) })
-      ]
-    }
-  ) }) });
-}
-function SelectChain() {
-  const navigate = useNavigate();
-  const [selected, setSelected] = reactExports.useState([]);
-  const [restrictedChains, setRestrictedChains] = reactExports.useState(
-    null
-  );
-  reactExports.useEffect(() => {
-    if (!localStorage.getItem("brute-activation-key")) {
-      navigate({ to: "/login" });
-      return;
-    }
-    const masterKey = localStorage.getItem("brute-master-key");
-    if (masterKey === "true" || masterKey === "all") {
-      setSelected(CHAIN_CONFIG.map((c) => c.id));
-      setRestrictedChains(null);
-      return;
-    }
-    const keyChains = localStorage.getItem("brute-key-chains");
-    if (keyChains) {
-      try {
-        const chains = JSON.parse(keyChains);
-        setSelected(chains);
-        setRestrictedChains(chains);
-      } catch {
-      }
-      return;
-    }
-    const stored = localStorage.getItem("brute-chains");
-    if (stored) {
-      try {
-        setSelected(JSON.parse(stored));
-      } catch {
-      }
-    }
-  }, [navigate]);
-  const toggle = (id2) => {
-    if (restrictedChains !== null) return;
-    setSelected(
-      (prev) => prev.includes(id2) ? prev.filter((c) => c !== id2) : [...prev, id2]
-    );
-  };
-  const handleStart = () => {
-    localStorage.setItem("brute-chains", JSON.stringify(selected));
-    navigate({ to: "/search" });
-  };
-  const getRestrictedChainNames = () => {
-    if (!restrictedChains) return "";
-    return restrictedChains.map((id2) => {
-      var _a2;
-      return ((_a2 = CHAIN_CONFIG.find((c) => c.id === id2)) == null ? void 0 : _a2.name) ?? id2;
-    }).join(", ");
-  };
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute max-w-3xl", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    motion.div,
-    {
-      initial: { opacity: 0, y: 20 },
-      animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.4 },
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Step 2 of 4" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-2", children: "Select Blockchains" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground mb-10", children: restrictedChains ? "Your activation key is locked to specific networks." : "Choose the networks to scan. Multi-select enabled." }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-4", children: CHAIN_CONFIG.map((chain, i) => {
-          const isSelected = selected.includes(chain.id);
-          const isLocked = (restrictedChains == null ? void 0 : restrictedChains.includes(chain.id)) ?? false;
-          const isDisabled = restrictedChains !== null && !restrictedChains.includes(chain.id);
-          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            motion.button,
-            {
-              type: "button",
-              initial: { opacity: 0, scale: 0.95 },
-              animate: { opacity: 1, scale: 1 },
-              transition: { duration: 0.3, delay: i * 0.04 },
-              onClick: () => !isDisabled && !isLocked && toggle(chain.id),
-              "data-ocid": `chain.${chain.id}.toggle`,
-              disabled: isDisabled,
-              className: `relative p-5 rounded-2xl border-2 text-left transition-all ${isDisabled ? "opacity-30 cursor-not-allowed border-border bg-card" : isLocked ? "border-foreground bg-card cursor-default" : isSelected ? "border-foreground bg-card hover:scale-[1.02] active:scale-[0.98]" : "border-border bg-card hover:border-muted-foreground hover:scale-[1.02] active:scale-[0.98]"}`,
-              children: [
-                isLocked && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute top-2 right-2 flex items-center gap-0.5 bg-foreground text-background rounded-full px-1.5 py-0.5 text-[9px] font-bold tracking-wider", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { size: 8 }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "LOCKED" })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChainLogo, { id: chain.id, size: 36 }) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "font-semibold text-sm text-foreground", children: chain.name }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-xs text-muted-foreground mt-0.5", children: chain.ticker })
-              ]
-            },
-            chain.id
-          );
-        }) }),
-        restrictedChains && /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          motion.div,
-          {
-            initial: { opacity: 0, y: 4 },
-            animate: { opacity: 1, y: 0 },
-            transition: { duration: 0.3, delay: 0.3 },
-            className: "flex items-center gap-2 mb-8 text-sm text-muted-foreground bg-card border border-border rounded-xl px-4 py-3",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { size: 14, className: "shrink-0" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
-                "Your key is restricted to",
-                " ",
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground font-medium", children: getRestrictedChainNames() }),
-                " ",
-                "only."
-              ] })
-            ]
-          }
-        ),
-        !restrictedChains && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-6" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: selected.length === 0 ? "No chains selected" : `${selected.length} chain${selected.length > 1 ? "s" : ""} selected` }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              type: "button",
-              onClick: handleStart,
-              disabled: selected.length === 0,
-              "data-ocid": "chain.start_scan.primary_button",
-              className: "px-8 py-3.5 rounded-full bg-foreground text-background font-semibold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
-              children: "Start Scan"
-            }
-          )
-        ] })
-      ]
-    }
-  ) }) });
-}
-const FAQS = [
-  {
-    id: "how-it-works",
-    question: "How does wallet recovery work?",
-    answer: "Brute Crypto uses a combination of advanced brute-force algorithms, dictionary attacks, and key derivation analysis to systematically test millions of possible access combinations for your wallet. Our engine scans selected blockchain networks in real-time, testing private keys derived from various seed phrase permutations and password combinations until a match is found or the scan completes."
-  },
-  {
-    id: "data-security",
-    question: "Is my data secure?",
-    answer: "All processing happens locally on your machine — we never transmit your private keys, seed phrases, or wallet data to our servers. Your activation key is stored only in your browser's localStorage. The recovery process is entirely client-side, ensuring maximum privacy and security. We do not log or store any wallet information you recover."
-  },
-  {
-    id: "supported-chains",
-    question: "What blockchains are supported?",
-    answer: "We currently support 7 major blockchain networks: Bitcoin (BTC), Ethereum (ETH), Solana (SOL), BNB Chain (BNB), Polygon (MATIC), Avalanche (AVAX), and Tron (TRX). Each network uses its own key derivation standard and our engine handles all the technical differences automatically."
-  },
-  {
-    id: "scan-duration",
-    question: "How long does a scan take?",
-    answer: "A standard scan runs for approximately 60 seconds per session, testing thousands of key combinations per second. The duration depends on the number of chains selected and the complexity of your recovery scenario. For partial seed phrase recovery, we recommend running multiple scans across different derivation paths. Most successful recoveries are completed within 5–15 scan sessions."
-  }
-];
-function FAQItem({
-  id: id2,
-  question,
-  answer,
-  index: index2
-}) {
-  const [open, setOpen] = reactExports.useState(false);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    motion.div,
-    {
-      initial: { opacity: 0, y: 12 },
-      whileInView: { opacity: 1, y: 0 },
-      viewport: { once: true },
-      transition: { duration: 0.3, delay: index2 * 0.06 },
-      className: "border-b border-border last:border-0",
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            onClick: () => setOpen(!open),
-            "data-ocid": `support.faq.item.${index2 + 1}`,
-            "aria-expanded": open,
-            "aria-controls": `faq-answer-${id2}`,
-            className: "w-full flex items-center justify-between py-5 text-left gap-4 group",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-sm text-foreground group-hover:opacity-70 transition-opacity", children: question }),
-              open ? /* @__PURE__ */ jsxRuntimeExports.jsx(
-                Minus,
-                {
-                  size: 15,
-                  className: "shrink-0 text-muted-foreground transition-all duration-200"
-                }
-              ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
-                Plus,
-                {
-                  size: 15,
-                  className: "shrink-0 text-muted-foreground transition-all duration-200"
-                }
-              )
-            ]
-          }
-        ),
-        open && /* @__PURE__ */ jsxRuntimeExports.jsx(
-          motion.div,
-          {
-            id: `faq-answer-${id2}`,
-            initial: { opacity: 0, height: 0 },
-            animate: { opacity: 1, height: "auto" },
-            exit: { opacity: 0, height: 0 },
-            transition: { duration: 0.25, ease: "easeOut" },
-            className: "overflow-hidden",
-            children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground leading-relaxed pb-5", children: answer })
-          }
-        )
-      ]
-    }
-  );
-}
-function Support() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    motion.div,
-    {
-      initial: { opacity: 0, y: 20 },
-      animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.4 },
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Help Center" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-16", children: "Support" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-2xl space-y-8", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-6", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { size: 18, className: "text-muted-foreground" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-lg font-semibold text-foreground", children: "Frequently Asked Questions" })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "bg-card rounded-2xl border border-border px-6", children: FAQS.map((faq, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-              FAQItem,
-              {
-                id: faq.id,
-                question: faq.question,
-                answer: faq.answer,
-                index: i
-              },
-              faq.id
-            )) })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            motion.div,
-            {
-              initial: { opacity: 0, y: 16 },
-              whileInView: { opacity: 1, y: 0 },
-              viewport: { once: true },
-              transition: { duration: 0.4 },
-              className: "p-6 bg-card rounded-2xl border border-border",
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-3", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { size: 18, className: "text-muted-foreground" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-lg font-semibold text-foreground", children: "Still have questions?" })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mb-5", children: "Reach out to our support team directly on Telegram. We typically respond within a few hours." }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                  "a",
-                  {
-                    href: "https://t.me/brutecryptoadm",
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                    className: "inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background text-sm font-semibold hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
-                    children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { size: 15 }),
-                      "Contact @brutecryptoadm"
-                    ]
-                  }
-                )
-              ]
-            }
-          )
-        ] })
-      ]
-    }
-  ) }) });
-}
-const rootRoute = createRootRoute({
-  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(ThemeProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Layout, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {}) }) })
-});
-const homeRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/",
-  component: Home
-});
-const loginRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/login",
-  component: Login
-});
-const selectChainRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/select-chain",
-  beforeLoad: () => {
-    if (!localStorage.getItem("brute-activation-key")) {
-      throw redirect({ to: "/login" });
-    }
-  },
-  component: SelectChain
-});
-const searchRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/search",
-  beforeLoad: () => {
-    if (!localStorage.getItem("brute-activation-key")) {
-      throw redirect({ to: "/login" });
-    }
-  },
-  component: Search
-});
-const assetsRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/assets",
-  beforeLoad: () => {
-    if (!localStorage.getItem("brute-activation-key")) {
-      throw redirect({ to: "/login" });
-    }
-  },
-  component: Assets
-});
-const supportRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/support",
-  component: Support
-});
-const routeTree = rootRoute.addChildren([
-  homeRoute,
-  loginRoute,
-  selectChainRoute,
-  searchRoute,
-  assetsRoute,
-  supportRoute
-]);
-const router = createRouter({ routeTree });
-function App() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(RouterProvider, { router });
+function isV3ResponseBody(body) {
+  return body !== null && body !== void 0 && "certificate" in body;
 }
 const alphabet = "abcdefghijklmnopqrstuvwxyz234567";
 const lookupTable = /* @__PURE__ */ Object.create(null);
@@ -33954,7 +32840,7 @@ function base32Decode(input) {
   let skip = 0;
   let byte = 0;
   const output = new Uint8Array(input.length * 4 / 3 | 0);
-  let o = 0;
+  let o2 = 0;
   function decodeChar(char) {
     let val = lookupTable[char.toLowerCase()];
     if (val === void 0) {
@@ -33964,7 +32850,7 @@ function base32Decode(input) {
     byte |= val >>> skip;
     skip += 5;
     if (skip >= 8) {
-      output[o++] = byte;
+      output[o2++] = byte;
       skip -= 8;
       if (skip > 0) {
         byte = val << 5 - skip & 255;
@@ -33973,10 +32859,10 @@ function base32Decode(input) {
       }
     }
   }
-  for (const c of input) {
-    decodeChar(c);
+  for (const c2 of input) {
+    decodeChar(c2);
   }
-  return output.slice(0, o);
+  return output.slice(0, o2);
 }
 const lookUpTable = new Uint32Array([
   0,
@@ -34247,18 +33133,18 @@ function getCrc32(buf) {
 }
 const crypto$1 = typeof globalThis === "object" && "crypto" in globalThis ? globalThis.crypto : void 0;
 /*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-function isBytes(a) {
-  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
+function isBytes(a2) {
+  return a2 instanceof Uint8Array || ArrayBuffer.isView(a2) && a2.constructor.name === "Uint8Array";
 }
 function anumber(n) {
   if (!Number.isSafeInteger(n) || n < 0)
     throw new Error("positive integer expected, got " + n);
 }
-function abytes(b, ...lengths) {
-  if (!isBytes(b))
+function abytes(b2, ...lengths) {
+  if (!isBytes(b2))
     throw new Error("Uint8Array expected");
-  if (lengths.length > 0 && !lengths.includes(b.length))
-    throw new Error("Uint8Array expected of length " + lengths + ", got length=" + b.length);
+  if (lengths.length > 0 && !lengths.includes(b2.length))
+    throw new Error("Uint8Array expected of length " + lengths + ", got length=" + b2.length);
 }
 function aexists(instance, checkFinished = true) {
   if (instance.destroyed)
@@ -34288,7 +33174,7 @@ const hasHexBuiltin = /* @__PURE__ */ (() => (
   // @ts-ignore
   typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
 ))();
-const hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+const hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_2, i) => i.toString(16).padStart(2, "0"));
 function bytesToHex(bytes) {
   abytes(bytes);
   if (hasHexBuiltin)
@@ -34344,21 +33230,21 @@ function toBytes(data) {
 function concatBytes(...arrays) {
   let sum = 0;
   for (let i = 0; i < arrays.length; i++) {
-    const a = arrays[i];
-    abytes(a);
-    sum += a.length;
+    const a2 = arrays[i];
+    abytes(a2);
+    sum += a2.length;
   }
   const res = new Uint8Array(sum);
   for (let i = 0, pad = 0; i < arrays.length; i++) {
-    const a = arrays[i];
-    res.set(a, pad);
-    pad += a.length;
+    const a2 = arrays[i];
+    res.set(a2, pad);
+    pad += a2.length;
   }
   return res;
 }
 class Hash {
 }
-function createHasher(hashCons) {
+function createHasher$1(hashCons) {
   const hashC = (msg) => hashCons().update(toBytes(msg)).digest();
   const tmp = hashCons();
   hashC.outputLen = tmp.outputLen;
@@ -34382,16 +33268,16 @@ function setBigUint64(view, byteOffset, value, isLE) {
   const _u32_max = BigInt(4294967295);
   const wh = Number(value >> _32n2 & _u32_max);
   const wl = Number(value & _u32_max);
-  const h = isLE ? 4 : 0;
+  const h2 = isLE ? 4 : 0;
   const l = isLE ? 0 : 4;
-  view.setUint32(byteOffset + h, wh, isLE);
+  view.setUint32(byteOffset + h2, wh, isLE);
   view.setUint32(byteOffset + l, wl, isLE);
 }
-function Chi(a, b, c) {
-  return a & b ^ ~a & c;
+function Chi(a2, b2, c2) {
+  return a2 & b2 ^ ~a2 & c2;
 }
-function Maj(a, b, c) {
-  return a & b ^ a & c ^ b & c;
+function Maj(a2, b2, c2) {
+  return a2 & b2 ^ a2 & c2 ^ b2 & c2;
 }
 class HashMD extends Hash {
   constructor(blockLen, outputLen, padOffset, isLE) {
@@ -34533,17 +33419,17 @@ function split(lst, le = false) {
   let Ah = new Uint32Array(len);
   let Al = new Uint32Array(len);
   for (let i = 0; i < len; i++) {
-    const { h, l } = fromBig(lst[i], le);
-    [Ah[i], Al[i]] = [h, l];
+    const { h: h2, l } = fromBig(lst[i], le);
+    [Ah[i], Al[i]] = [h2, l];
   }
   return [Ah, Al];
 }
-const shrSH = (h, _l, s) => h >>> s;
-const shrSL = (h, l, s) => h << 32 - s | l >>> s;
-const rotrSH = (h, l, s) => h >>> s | l << 32 - s;
-const rotrSL = (h, l, s) => h << 32 - s | l >>> s;
-const rotrBH = (h, l, s) => h << 64 - s | l >>> s - 32;
-const rotrBL = (h, l, s) => h >>> s - 32 | l << 64 - s;
+const shrSH = (h2, _l, s2) => h2 >>> s2;
+const shrSL = (h2, l, s2) => h2 << 32 - s2 | l >>> s2;
+const rotrSH = (h2, l, s2) => h2 >>> s2 | l << 32 - s2;
+const rotrSL = (h2, l, s2) => h2 << 32 - s2 | l >>> s2;
+const rotrBH = (h2, l, s2) => h2 << 64 - s2 | l >>> s2 - 32;
+const rotrBL = (h2, l, s2) => h2 >>> s2 - 32 | l << 64 - s2;
 function add(Ah, Al, Bh, Bl) {
   const l = (Al >>> 0) + (Bl >>> 0);
   return { h: Ah + Bh + (l / 2 ** 32 | 0) | 0, l: l | 0 };
@@ -34634,19 +33520,19 @@ class SHA256 extends HashMD {
     this.H = SHA256_IV[7] | 0;
   }
   get() {
-    const { A, B, C, D, E, F, G, H } = this;
-    return [A, B, C, D, E, F, G, H];
+    const { A: A2, B: B2, C: C2, D, E: E2, F: F2, G: G2, H: H2 } = this;
+    return [A2, B2, C2, D, E2, F2, G2, H2];
   }
   // prettier-ignore
-  set(A, B, C, D, E, F, G, H) {
-    this.A = A | 0;
-    this.B = B | 0;
-    this.C = C | 0;
+  set(A2, B2, C2, D, E2, F2, G2, H2) {
+    this.A = A2 | 0;
+    this.B = B2 | 0;
+    this.C = C2 | 0;
     this.D = D | 0;
-    this.E = E | 0;
-    this.F = F | 0;
-    this.G = G | 0;
-    this.H = H | 0;
+    this.E = E2 | 0;
+    this.F = F2 | 0;
+    this.G = G2 | 0;
+    this.H = H2 | 0;
   }
   process(view, offset) {
     for (let i = 0; i < 16; i++, offset += 4)
@@ -34658,30 +33544,30 @@ class SHA256 extends HashMD {
       const s1 = rotr(W2, 17) ^ rotr(W2, 19) ^ W2 >>> 10;
       SHA256_W[i] = s1 + SHA256_W[i - 7] + s0 + SHA256_W[i - 16] | 0;
     }
-    let { A, B, C, D, E, F, G, H } = this;
+    let { A: A2, B: B2, C: C2, D, E: E2, F: F2, G: G2, H: H2 } = this;
     for (let i = 0; i < 64; i++) {
-      const sigma1 = rotr(E, 6) ^ rotr(E, 11) ^ rotr(E, 25);
-      const T1 = H + sigma1 + Chi(E, F, G) + SHA256_K[i] + SHA256_W[i] | 0;
-      const sigma0 = rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22);
-      const T2 = sigma0 + Maj(A, B, C) | 0;
-      H = G;
-      G = F;
-      F = E;
-      E = D + T1 | 0;
-      D = C;
-      C = B;
-      B = A;
-      A = T1 + T2 | 0;
+      const sigma1 = rotr(E2, 6) ^ rotr(E2, 11) ^ rotr(E2, 25);
+      const T1 = H2 + sigma1 + Chi(E2, F2, G2) + SHA256_K[i] + SHA256_W[i] | 0;
+      const sigma0 = rotr(A2, 2) ^ rotr(A2, 13) ^ rotr(A2, 22);
+      const T2 = sigma0 + Maj(A2, B2, C2) | 0;
+      H2 = G2;
+      G2 = F2;
+      F2 = E2;
+      E2 = D + T1 | 0;
+      D = C2;
+      C2 = B2;
+      B2 = A2;
+      A2 = T1 + T2 | 0;
     }
-    A = A + this.A | 0;
-    B = B + this.B | 0;
-    C = C + this.C | 0;
+    A2 = A2 + this.A | 0;
+    B2 = B2 + this.B | 0;
+    C2 = C2 + this.C | 0;
     D = D + this.D | 0;
-    E = E + this.E | 0;
-    F = F + this.F | 0;
-    G = G + this.G | 0;
-    H = H + this.H | 0;
-    this.set(A, B, C, D, E, F, G, H);
+    E2 = E2 + this.E | 0;
+    F2 = F2 + this.F | 0;
+    G2 = G2 + this.G | 0;
+    H2 = H2 + this.H | 0;
+    this.set(A2, B2, C2, D, E2, F2, G2, H2);
   }
   roundClean() {
     clean(SHA256_W);
@@ -34901,14 +33787,14 @@ class SHA512 extends HashMD {
     this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
   }
 }
-const sha256 = /* @__PURE__ */ createHasher(() => new SHA256());
-const sha224 = /* @__PURE__ */ createHasher(() => new SHA224());
-const sha512 = /* @__PURE__ */ createHasher(() => new SHA512());
+const sha256 = /* @__PURE__ */ createHasher$1(() => new SHA256());
+const sha224 = /* @__PURE__ */ createHasher$1(() => new SHA224());
+const sha512 = /* @__PURE__ */ createHasher$1(() => new SHA512());
 const JSON_KEY_PRINCIPAL = "__principal__";
 const SELF_AUTHENTICATING_SUFFIX = 2;
 const ANONYMOUS_SUFFIX = 4;
 const MANAGEMENT_CANISTER_PRINCIPAL_TEXT_STR = "aaaaa-aa";
-class Principal {
+let Principal$1 = class Principal {
   static anonymous() {
     return new this(new Uint8Array([ANONYMOUS_SUFFIX]));
   }
@@ -35031,7 +33917,7 @@ class Principal {
     const cmp = this.compareTo(other);
     return cmp == "gt" || cmp == "eq";
   }
-}
+};
 var ErrorKindEnum;
 (function(ErrorKindEnum2) {
   ErrorKindEnum2["Trust"] = "Trust";
@@ -35105,11 +33991,164 @@ class ErrorKind extends AgentError {
     return new this(code);
   }
 }
+class TrustError extends ErrorKind {
+  constructor(code) {
+    super(code, ErrorKindEnum.Trust);
+    this.name = "TrustError";
+    Object.setPrototypeOf(this, TrustError.prototype);
+  }
+}
+class ProtocolError extends ErrorKind {
+  constructor(code) {
+    super(code, ErrorKindEnum.Protocol);
+    this.name = "ProtocolError";
+    Object.setPrototypeOf(this, ProtocolError.prototype);
+  }
+}
+class RejectError extends ErrorKind {
+  constructor(code) {
+    super(code, ErrorKindEnum.Reject);
+    this.name = "RejectError";
+    Object.setPrototypeOf(this, RejectError.prototype);
+  }
+}
+class TransportError extends ErrorKind {
+  constructor(code) {
+    super(code, ErrorKindEnum.Transport);
+    this.name = "TransportError";
+    Object.setPrototypeOf(this, TransportError.prototype);
+  }
+}
+class ExternalError extends ErrorKind {
+  constructor(code) {
+    super(code, ErrorKindEnum.External);
+    this.name = "ExternalError";
+    Object.setPrototypeOf(this, ExternalError.prototype);
+  }
+}
 class InputError extends ErrorKind {
   constructor(code) {
     super(code, ErrorKindEnum.Input);
     this.name = "InputError";
     Object.setPrototypeOf(this, InputError.prototype);
+  }
+}
+class UnknownError extends ErrorKind {
+  constructor(code) {
+    super(code, ErrorKindEnum.Unknown);
+    this.name = "UnknownError";
+    Object.setPrototypeOf(this, UnknownError.prototype);
+  }
+}
+class CertificateVerificationErrorCode extends ErrorCode {
+  constructor(reason, error) {
+    super();
+    this.reason = reason;
+    this.error = error;
+    this.name = "CertificateVerificationErrorCode";
+    Object.setPrototypeOf(this, CertificateVerificationErrorCode.prototype);
+  }
+  toErrorMessage() {
+    let errorMessage = this.reason;
+    if (this.error) {
+      errorMessage += `: ${formatUnknownError(this.error)}`;
+    }
+    return `Certificate verification error: "${errorMessage}"`;
+  }
+}
+class CertificateTimeErrorCode extends ErrorCode {
+  constructor(maxAgeInMinutes, certificateTime, currentTime, timeDiffMsecs, ageType) {
+    super();
+    this.maxAgeInMinutes = maxAgeInMinutes;
+    this.certificateTime = certificateTime;
+    this.currentTime = currentTime;
+    this.timeDiffMsecs = timeDiffMsecs;
+    this.ageType = ageType;
+    this.name = "CertificateTimeErrorCode";
+    Object.setPrototypeOf(this, CertificateTimeErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Certificate is signed more than ${this.maxAgeInMinutes} minutes in the ${this.ageType}. Certificate time: ${this.certificateTime.toISOString()} Current time: ${this.currentTime.toISOString()} Clock drift: ${this.timeDiffMsecs}ms`;
+  }
+}
+class CertificateHasTooManyDelegationsErrorCode extends ErrorCode {
+  constructor() {
+    super();
+    this.name = "CertificateHasTooManyDelegationsErrorCode";
+    Object.setPrototypeOf(this, CertificateHasTooManyDelegationsErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return "Certificate has too many delegations";
+  }
+}
+class CertificateNotAuthorizedErrorCode extends ErrorCode {
+  constructor(canisterId, subnetId) {
+    super();
+    this.canisterId = canisterId;
+    this.subnetId = subnetId;
+    this.name = "CertificateNotAuthorizedErrorCode";
+    Object.setPrototypeOf(this, CertificateNotAuthorizedErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `The certificate contains a delegation that does not include the canister ${this.canisterId.toText()} in the canister_ranges field. Subnet ID: ${this.subnetId.toText()}`;
+  }
+}
+class LookupErrorCode extends ErrorCode {
+  constructor(message, lookupStatus) {
+    super();
+    this.message = message;
+    this.lookupStatus = lookupStatus;
+    this.name = "LookupErrorCode";
+    Object.setPrototypeOf(this, LookupErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `${this.message}. Lookup status: ${this.lookupStatus}`;
+  }
+}
+class MalformedLookupFoundValueErrorCode extends ErrorCode {
+  constructor(message) {
+    super();
+    this.message = message;
+    this.name = "MalformedLookupFoundValueErrorCode";
+    Object.setPrototypeOf(this, MalformedLookupFoundValueErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return this.message;
+  }
+}
+class MissingLookupValueErrorCode extends ErrorCode {
+  constructor(message) {
+    super();
+    this.message = message;
+    this.name = "MissingLookupValueErrorCode";
+    Object.setPrototypeOf(this, MissingLookupValueErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return this.message;
+  }
+}
+class DerKeyLengthMismatchErrorCode extends ErrorCode {
+  constructor(expectedLength, actualLength) {
+    super();
+    this.expectedLength = expectedLength;
+    this.actualLength = actualLength;
+    this.name = "DerKeyLengthMismatchErrorCode";
+    Object.setPrototypeOf(this, DerKeyLengthMismatchErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `BLS DER-encoded public key must be ${this.expectedLength} bytes long, but is ${this.actualLength} bytes long`;
+  }
+}
+class DerPrefixMismatchErrorCode extends ErrorCode {
+  constructor(expectedPrefix, actualPrefix) {
+    super();
+    this.expectedPrefix = expectedPrefix;
+    this.actualPrefix = actualPrefix;
+    this.name = "DerPrefixMismatchErrorCode";
+    Object.setPrototypeOf(this, DerPrefixMismatchErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `BLS DER-encoded public key is invalid. Expected the following prefix: ${bytesToHex(this.expectedPrefix)}, but got ${bytesToHex(this.actualPrefix)}`;
   }
 }
 class DerDecodeLengthMismatchErrorCode extends ErrorCode {
@@ -35146,6 +34185,157 @@ class DerEncodeErrorCode extends ErrorCode {
     return `Failed to encode DER: ${this.error}`;
   }
 }
+class CborDecodeErrorCode extends ErrorCode {
+  constructor(error, input) {
+    super();
+    this.error = error;
+    this.input = input;
+    this.name = "CborDecodeErrorCode";
+    Object.setPrototypeOf(this, CborDecodeErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Failed to decode CBOR: ${formatUnknownError(this.error)}, input: ${bytesToHex(this.input)}`;
+  }
+}
+class CborEncodeErrorCode extends ErrorCode {
+  constructor(error, value) {
+    super();
+    this.error = error;
+    this.value = value;
+    this.name = "CborEncodeErrorCode";
+    Object.setPrototypeOf(this, CborEncodeErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Failed to encode CBOR: ${formatUnknownError(this.error)}, input: ${this.value}`;
+  }
+}
+class TimeoutWaitingForResponseErrorCode extends ErrorCode {
+  constructor(message, requestId, status) {
+    super();
+    this.message = message;
+    this.requestId = requestId;
+    this.status = status;
+    this.name = "TimeoutWaitingForResponseErrorCode";
+    Object.setPrototypeOf(this, TimeoutWaitingForResponseErrorCode.prototype);
+  }
+  toErrorMessage() {
+    let errorMessage = `${this.message}
+`;
+    if (this.requestId) {
+      errorMessage += `  Request ID: ${bytesToHex(this.requestId)}
+`;
+    }
+    if (this.status) {
+      errorMessage += `  Request status: ${this.status}
+`;
+    }
+    return errorMessage;
+  }
+}
+class CertificateOutdatedErrorCode extends ErrorCode {
+  constructor(maxIngressExpiryInMinutes, requestId, retryTimes) {
+    super();
+    this.maxIngressExpiryInMinutes = maxIngressExpiryInMinutes;
+    this.requestId = requestId;
+    this.retryTimes = retryTimes;
+    this.name = "CertificateOutdatedErrorCode";
+    Object.setPrototypeOf(this, CertificateOutdatedErrorCode.prototype);
+  }
+  toErrorMessage() {
+    let errorMessage = `Certificate is stale (over ${this.maxIngressExpiryInMinutes} minutes). Is the computer's clock synchronized?
+  Request ID: ${bytesToHex(this.requestId)}
+`;
+    if (this.retryTimes !== void 0) {
+      errorMessage += `  Retried ${this.retryTimes} times.`;
+    }
+    return errorMessage;
+  }
+}
+class CertifiedRejectErrorCode extends ErrorCode {
+  constructor(requestId, rejectCode, rejectMessage, rejectErrorCode) {
+    super(true);
+    this.requestId = requestId;
+    this.rejectCode = rejectCode;
+    this.rejectMessage = rejectMessage;
+    this.rejectErrorCode = rejectErrorCode;
+    this.name = "CertifiedRejectErrorCode";
+    Object.setPrototypeOf(this, CertifiedRejectErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `The replica returned a rejection error:
+  Request ID: ${bytesToHex(this.requestId)}
+  Reject code: ${this.rejectCode}
+  Reject text: ${this.rejectMessage}
+  Error code: ${this.rejectErrorCode}
+`;
+  }
+}
+class UncertifiedRejectErrorCode extends ErrorCode {
+  constructor(requestId, rejectCode, rejectMessage, rejectErrorCode, signatures) {
+    super();
+    this.requestId = requestId;
+    this.rejectCode = rejectCode;
+    this.rejectMessage = rejectMessage;
+    this.rejectErrorCode = rejectErrorCode;
+    this.signatures = signatures;
+    this.name = "UncertifiedRejectErrorCode";
+    Object.setPrototypeOf(this, UncertifiedRejectErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `The replica returned a rejection error:
+  Request ID: ${bytesToHex(this.requestId)}
+  Reject code: ${this.rejectCode}
+  Reject text: ${this.rejectMessage}
+  Error code: ${this.rejectErrorCode}
+`;
+  }
+}
+class UncertifiedRejectUpdateErrorCode extends ErrorCode {
+  constructor(requestId, rejectCode, rejectMessage, rejectErrorCode) {
+    super();
+    this.requestId = requestId;
+    this.rejectCode = rejectCode;
+    this.rejectMessage = rejectMessage;
+    this.rejectErrorCode = rejectErrorCode;
+    this.name = "UncertifiedRejectUpdateErrorCode";
+    Object.setPrototypeOf(this, UncertifiedRejectUpdateErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `The replica returned a rejection error:
+  Request ID: ${bytesToHex(this.requestId)}
+  Reject code: ${this.rejectCode}
+  Reject text: ${this.rejectMessage}
+  Error code: ${this.rejectErrorCode}
+`;
+  }
+}
+class RequestStatusDoneNoReplyErrorCode extends ErrorCode {
+  constructor(requestId) {
+    super();
+    this.requestId = requestId;
+    this.name = "RequestStatusDoneNoReplyErrorCode";
+    Object.setPrototypeOf(this, RequestStatusDoneNoReplyErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Call was marked as done but we never saw the reply:
+  Request ID: ${bytesToHex(this.requestId)}
+`;
+  }
+}
+class MissingRootKeyErrorCode extends ErrorCode {
+  constructor(shouldFetchRootKey) {
+    super();
+    this.shouldFetchRootKey = shouldFetchRootKey;
+    this.name = "MissingRootKeyErrorCode";
+    Object.setPrototypeOf(this, MissingRootKeyErrorCode.prototype);
+  }
+  toErrorMessage() {
+    if (this.shouldFetchRootKey === void 0) {
+      return "Agent is missing root key";
+    }
+    return `Agent is missing root key and the shouldFetchRootKey value is set to ${this.shouldFetchRootKey}. The root key should only be unknown if you are in local development. Otherwise you should avoid fetching and use the default IC Root Key or the known root key of your environment.`;
+  }
+}
 class HashValueErrorCode extends ErrorCode {
   constructor(value) {
     super();
@@ -35157,12 +34347,206 @@ class HashValueErrorCode extends ErrorCode {
     return `Attempt to hash a value of unsupported type: ${this.value}`;
   }
 }
+class HttpDefaultFetchErrorCode extends ErrorCode {
+  constructor(error) {
+    super();
+    this.error = error;
+    this.name = "HttpDefaultFetchErrorCode";
+    Object.setPrototypeOf(this, HttpDefaultFetchErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return this.error;
+  }
+}
+class IdentityInvalidErrorCode extends ErrorCode {
+  constructor() {
+    super();
+    this.name = "IdentityInvalidErrorCode";
+    Object.setPrototypeOf(this, IdentityInvalidErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return "This identity has expired due this application's security policy. Please refresh your authentication.";
+  }
+}
+class IngressExpiryInvalidErrorCode extends ErrorCode {
+  constructor(message, providedIngressExpiryInMinutes) {
+    super();
+    this.message = message;
+    this.providedIngressExpiryInMinutes = providedIngressExpiryInMinutes;
+    this.name = "IngressExpiryInvalidErrorCode";
+    Object.setPrototypeOf(this, IngressExpiryInvalidErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `${this.message}. Provided ingress expiry time is ${this.providedIngressExpiryInMinutes} minutes.`;
+  }
+}
+class CreateHttpAgentErrorCode extends ErrorCode {
+  constructor() {
+    super();
+    this.name = "CreateHttpAgentErrorCode";
+    Object.setPrototypeOf(this, CreateHttpAgentErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return "Failed to create agent from provided agent";
+  }
+}
+class MalformedSignatureErrorCode extends ErrorCode {
+  constructor(error) {
+    super();
+    this.error = error;
+    this.name = "MalformedSignatureErrorCode";
+    Object.setPrototypeOf(this, MalformedSignatureErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Query response contained a malformed signature: ${this.error}`;
+  }
+}
+class MissingSignatureErrorCode extends ErrorCode {
+  constructor() {
+    super();
+    this.name = "MissingSignatureErrorCode";
+    Object.setPrototypeOf(this, MissingSignatureErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return "Query response did not contain any node signatures";
+  }
+}
+class MalformedPublicKeyErrorCode extends ErrorCode {
+  constructor() {
+    super();
+    this.name = "MalformedPublicKeyErrorCode";
+    Object.setPrototypeOf(this, MalformedPublicKeyErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return "Read state response contained a malformed public key";
+  }
+}
+class QuerySignatureVerificationFailedErrorCode extends ErrorCode {
+  constructor(nodeId) {
+    super();
+    this.nodeId = nodeId;
+    this.name = "QuerySignatureVerificationFailedErrorCode";
+    Object.setPrototypeOf(this, QuerySignatureVerificationFailedErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Query signature verification failed. Node ID: ${this.nodeId}`;
+  }
+}
+class UnexpectedErrorCode extends ErrorCode {
+  constructor(error) {
+    super();
+    this.error = error;
+    this.name = "UnexpectedErrorCode";
+    Object.setPrototypeOf(this, UnexpectedErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Unexpected error: ${formatUnknownError(this.error)}`;
+  }
+}
+class HashTreeDecodeErrorCode extends ErrorCode {
+  constructor(error) {
+    super();
+    this.error = error;
+    this.name = "HashTreeDecodeErrorCode";
+    Object.setPrototypeOf(this, HashTreeDecodeErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Failed to decode certificate: ${this.error}`;
+  }
+}
+class HttpErrorCode extends ErrorCode {
+  constructor(status, statusText, headers, bodyText) {
+    super();
+    this.status = status;
+    this.statusText = statusText;
+    this.headers = headers;
+    this.bodyText = bodyText;
+    this.name = "HttpErrorCode";
+    Object.setPrototypeOf(this, HttpErrorCode.prototype);
+  }
+  toErrorMessage() {
+    let errorMessage = `HTTP request failed:
+  Status: ${this.status} (${this.statusText})
+  Headers: ${JSON.stringify(this.headers)}
+`;
+    if (this.bodyText) {
+      errorMessage += `  Body: ${this.bodyText}
+`;
+    }
+    return errorMessage;
+  }
+}
+class HttpV3ApiNotSupportedErrorCode extends ErrorCode {
+  constructor() {
+    super();
+    this.name = "HttpV3ApiNotSupportedErrorCode";
+    Object.setPrototypeOf(this, HttpV3ApiNotSupportedErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return "HTTP request failed: v3 API is not supported";
+  }
+}
+class HttpFetchErrorCode extends ErrorCode {
+  constructor(error) {
+    super();
+    this.error = error;
+    this.name = "HttpFetchErrorCode";
+    Object.setPrototypeOf(this, HttpFetchErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Failed to fetch HTTP request: ${formatUnknownError(this.error)}`;
+  }
+}
+class MissingCanisterIdErrorCode extends ErrorCode {
+  constructor(receivedCanisterId) {
+    super();
+    this.receivedCanisterId = receivedCanisterId;
+    this.name = "MissingCanisterIdErrorCode";
+    Object.setPrototypeOf(this, MissingCanisterIdErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Canister ID is required, but received ${typeof this.receivedCanisterId} instead. If you are using automatically generated declarations, this may be because your application is not setting the canister ID in process.env correctly.`;
+  }
+}
+class InvalidReadStateRequestErrorCode extends ErrorCode {
+  constructor(request2) {
+    super();
+    this.request = request2;
+    this.name = "InvalidReadStateRequestErrorCode";
+    Object.setPrototypeOf(this, InvalidReadStateRequestErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Invalid read state request: ${this.request}`;
+  }
+}
+class ExpiryJsonDeserializeErrorCode extends ErrorCode {
+  constructor(error) {
+    super();
+    this.error = error;
+    this.name = "ExpiryJsonDeserializeErrorCode";
+    Object.setPrototypeOf(this, ExpiryJsonDeserializeErrorCode.prototype);
+  }
+  toErrorMessage() {
+    return `Failed to deserialize expiry: ${this.error}`;
+  }
+}
+function formatUnknownError(error) {
+  if (error instanceof Error) {
+    return error.stack ?? error.message;
+  }
+  try {
+    return JSON.stringify(error);
+  } catch {
+    return String(error);
+  }
+}
+const UNREACHABLE_ERROR = new Error("unreachable");
 function concat(...uint8Arrays) {
   const result = new Uint8Array(uint8Arrays.reduce((acc, curr) => acc + curr.byteLength, 0));
   let index2 = 0;
-  for (const b of uint8Arrays) {
-    result.set(b, index2);
-    index2 += b.byteLength;
+  for (const b2 of uint8Arrays) {
+    result.set(b2, index2);
+    index2 += b2.byteLength;
   }
   return result;
 }
@@ -35258,11 +34642,11 @@ class PipeArrayBuffer {
     if (amount <= 0 || !Number.isInteger(amount)) {
       throw new Error("Amount must be a positive integer");
     }
-    const b = new Uint8Array((this._buffer.byteLength + amount) * 1.2 | 0);
-    const v = new Uint8Array(b.buffer, 0, this._view.byteLength + amount);
-    v.set(this._view);
-    this._buffer = b;
-    this._view = v;
+    const b2 = new Uint8Array((this._buffer.byteLength + amount) * 1.2 | 0);
+    const v2 = new Uint8Array(b2.buffer, 0, this._view.byteLength + amount);
+    v2.set(this._view);
+    this._buffer = b2;
+    this._view = v2;
   }
 }
 function uint8FromBufLike$1(bufLike) {
@@ -35303,14 +34687,14 @@ function uint8ToDataView(uint8) {
   }
   return new DataView(uint8.buffer, uint8.byteOffset, uint8.byteLength);
 }
-function idlHash(s) {
+function idlHash(s2) {
   const utf8encoder = new TextEncoder();
-  const array = utf8encoder.encode(s);
-  let h = 0;
-  for (const c of array) {
-    h = (h * 223 + c) % 2 ** 32;
+  const array = utf8encoder.encode(s2);
+  let h2 = 0;
+  for (const c2 of array) {
+    h2 = (h2 * 223 + c2) % 2 ** 32;
   }
-  return h;
+  return h2;
 }
 function idlLabelToId(label) {
   if (/^_\d+_$/.test(label) || /^_0x[0-9a-fA-F]+_$/.test(label)) {
@@ -35499,9 +34883,139 @@ var IDLTypeIds;
   IDLTypeIds2[IDLTypeIds2["Service"] = -23] = "Service";
   IDLTypeIds2[IDLTypeIds2["Principal"] = -24] = "Principal";
 })(IDLTypeIds || (IDLTypeIds = {}));
+const magicNumber = "DIDL";
 const toReadableString_max = 400;
 function zipWith(xs, ys, f) {
-  return xs.map((x, i) => f(x, ys[i]));
+  return xs.map((x2, i) => f(x2, ys[i]));
+}
+class TypeTable {
+  constructor() {
+    this._typs = [];
+    this._idx = /* @__PURE__ */ new Map();
+    this._idxRefCount = /* @__PURE__ */ new Map();
+  }
+  has(obj) {
+    return this._idx.has(obj.name);
+  }
+  add(type, buf) {
+    const idx = this._typs.length;
+    this._idx.set(type.name, idx);
+    this._idxRefCount.set(idx, 1);
+    this._typs.push(buf);
+  }
+  merge(obj, knot) {
+    const idx = this._idx.get(obj.name);
+    const knotIdx = this._idx.get(knot);
+    if (idx === void 0) {
+      throw new Error("Missing type index for " + obj);
+    }
+    if (knotIdx === void 0) {
+      throw new Error("Missing type index for " + knot);
+    }
+    this._typs[idx] = this._typs[knotIdx];
+    const idxRefCount = this._getIdxRefCount(idx);
+    const knotRefCount = this._getIdxRefCount(knotIdx);
+    this._idxRefCount.set(idx, idxRefCount + knotRefCount);
+    this._idx.set(knot, idx);
+    this._idxRefCount.set(knotIdx, 0);
+    this._compactFromEnd();
+  }
+  _getIdxRefCount(idx) {
+    return this._idxRefCount.get(idx) || 0;
+  }
+  _compactFromEnd() {
+    while (this._typs.length > 0) {
+      const lastIndex = this._typs.length - 1;
+      if (this._getIdxRefCount(lastIndex) > 0) {
+        break;
+      }
+      this._typs.pop();
+      this._idxRefCount.delete(lastIndex);
+    }
+  }
+  encode() {
+    const len = lebEncode(this._typs.length);
+    const buf = concat(...this._typs);
+    return concat(len, buf);
+  }
+  indexOf(typeName) {
+    if (!this._idx.has(typeName)) {
+      throw new Error("Missing type index for " + typeName);
+    }
+    return slebEncode(this._idx.get(typeName) || 0);
+  }
+}
+class Visitor {
+  visitType(_t, _data) {
+    throw new Error("Not implemented");
+  }
+  visitPrimitive(t, data) {
+    return this.visitType(t, data);
+  }
+  visitEmpty(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitBool(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitNull(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitReserved(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitText(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitNumber(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitInt(t, data) {
+    return this.visitNumber(t, data);
+  }
+  visitNat(t, data) {
+    return this.visitNumber(t, data);
+  }
+  visitFloat(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitFixedInt(t, data) {
+    return this.visitNumber(t, data);
+  }
+  visitFixedNat(t, data) {
+    return this.visitNumber(t, data);
+  }
+  visitPrincipal(t, data) {
+    return this.visitPrimitive(t, data);
+  }
+  visitConstruct(t, data) {
+    return this.visitType(t, data);
+  }
+  visitVec(t, _ty, data) {
+    return this.visitConstruct(t, data);
+  }
+  visitOpt(t, _ty, data) {
+    return this.visitConstruct(t, data);
+  }
+  visitRecord(t, _fields, data) {
+    return this.visitConstruct(t, data);
+  }
+  visitTuple(t, components, data) {
+    const fields = components.map((ty, i) => [`_${i}_`, ty]);
+    return this.visitRecord(t, fields, data);
+  }
+  visitVariant(t, _fields, data) {
+    return this.visitConstruct(t, data);
+  }
+  visitRec(_t, ty, data) {
+    return this.visitConstruct(ty, data);
+  }
+  visitFunc(t, data) {
+    return this.visitConstruct(t, data);
+  }
+  visitService(t, data) {
+    return this.visitConstruct(t, data);
+  }
 }
 var IdlTypeName;
 (function(IdlTypeName2) {
@@ -35531,8 +35045,8 @@ class Type {
   display() {
     return this.name;
   }
-  valueToString(x) {
-    return toReadableString(x);
+  valueToString(x2) {
+    return toReadableString(x2);
   }
   /* Implement `T` in the IDL spec, only needed for non-primitive types */
   buildTypeTable(typeTable) {
@@ -35574,11 +35088,11 @@ class EmptyClass extends PrimitiveType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.EmptyClass;
   }
-  accept(v, d) {
-    return v.visitEmpty(this, d);
+  accept(v2, d2) {
+    return v2.visitEmpty(this, d2);
   }
-  covariant(x) {
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+  covariant(x2) {
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
   encodeValue() {
     throw new Error("Empty cannot appear as a function argument");
@@ -35596,6 +35110,93 @@ class EmptyClass extends PrimitiveType {
     return "empty";
   }
 }
+class UnknownClass extends Type {
+  get typeName() {
+    return IdlTypeName.UnknownClass;
+  }
+  static [Symbol.hasInstance](instance) {
+    return instance.typeName === IdlTypeName.UnknownClass;
+  }
+  checkType(_t) {
+    throw new Error("Method not implemented for unknown.");
+  }
+  accept(v2, d2) {
+    throw v2.visitType(this, d2);
+  }
+  covariant(x2) {
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
+  }
+  encodeValue() {
+    throw new Error("Unknown cannot appear as a function argument");
+  }
+  valueToString() {
+    throw new Error("Unknown cannot appear as a value");
+  }
+  encodeType() {
+    throw new Error("Unknown cannot be serialized");
+  }
+  decodeValue(b2, t) {
+    let decodedValue = t.decodeValue(b2, t);
+    if (Object(decodedValue) !== decodedValue) {
+      decodedValue = Object(decodedValue);
+    }
+    let typeFunc;
+    if (t instanceof RecClass) {
+      typeFunc = () => t.getType();
+    } else {
+      typeFunc = () => t;
+    }
+    Object.defineProperty(decodedValue, "type", {
+      value: typeFunc,
+      writable: true,
+      enumerable: false,
+      configurable: true
+    });
+    return decodedValue;
+  }
+  _buildTypeTableImpl() {
+    throw new Error("Unknown cannot be serialized");
+  }
+  get name() {
+    return "Unknown";
+  }
+}
+class BoolClass extends PrimitiveType {
+  get typeName() {
+    return IdlTypeName.BoolClass;
+  }
+  static [Symbol.hasInstance](instance) {
+    return instance.typeName === IdlTypeName.BoolClass;
+  }
+  accept(v2, d2) {
+    return v2.visitBool(this, d2);
+  }
+  covariant(x2) {
+    if (typeof x2 === "boolean")
+      return true;
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
+  }
+  encodeValue(x2) {
+    return new Uint8Array([x2 ? 1 : 0]);
+  }
+  encodeType() {
+    return slebEncode(IDLTypeIds.Bool);
+  }
+  decodeValue(b2, t) {
+    this.checkType(t);
+    switch (safeReadUint8(b2)) {
+      case 0:
+        return false;
+      case 1:
+        return true;
+      default:
+        throw new Error("Boolean value out of range");
+    }
+  }
+  get name() {
+    return "bool";
+  }
+}
 class NullClass extends PrimitiveType {
   get typeName() {
     return IdlTypeName.NullClass;
@@ -35603,13 +35204,13 @@ class NullClass extends PrimitiveType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.NullClass;
   }
-  accept(v, d) {
-    return v.visitNull(this, d);
+  accept(v2, d2) {
+    return v2.visitNull(this, d2);
   }
-  covariant(x) {
-    if (x === null)
+  covariant(x2) {
+    if (x2 === null)
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
   encodeValue() {
     return new Uint8Array(0);
@@ -35617,7 +35218,7 @@ class NullClass extends PrimitiveType {
   encodeType() {
     return slebEncode(IDLTypeIds.Null);
   }
-  decodeValue(_b2, t) {
+  decodeValue(_b3, t) {
     this.checkType(t);
     return null;
   }
@@ -35632,8 +35233,8 @@ class ReservedClass extends PrimitiveType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.ReservedClass;
   }
-  accept(v, d) {
-    return v.visitReserved(this, d);
+  accept(v2, d2) {
+    return v2.visitReserved(this, d2);
   }
   covariant(_x) {
     return true;
@@ -35644,9 +35245,9 @@ class ReservedClass extends PrimitiveType {
   encodeType() {
     return slebEncode(IDLTypeIds.Reserved);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     if (t.name !== this.name) {
-      t.decodeValue(b, t);
+      t.decodeValue(b2, t);
     }
     return null;
   }
@@ -35661,34 +35262,34 @@ class TextClass extends PrimitiveType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.TextClass;
   }
-  accept(v, d) {
-    return v.visitText(this, d);
+  accept(v2, d2) {
+    return v2.visitText(this, d2);
   }
-  covariant(x) {
-    if (typeof x === "string")
+  covariant(x2) {
+    if (typeof x2 === "string")
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    const buf = new TextEncoder().encode(x);
+  encodeValue(x2) {
+    const buf = new TextEncoder().encode(x2);
     const len = lebEncode(buf.byteLength);
     return concat(len, buf);
   }
   encodeType() {
     return slebEncode(IDLTypeIds.Text);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     this.checkType(t);
-    const len = lebDecode(b);
-    const buf = safeRead(b, Number(len));
+    const len = lebDecode(b2);
+    const buf = safeRead(b2, Number(len));
     const decoder = new TextDecoder("utf8", { fatal: true });
     return decoder.decode(buf);
   }
   get name() {
     return "text";
   }
-  valueToString(x) {
-    return '"' + x + '"';
+  valueToString(x2) {
+    return '"' + x2 + '"';
   }
 }
 class IntClass extends PrimitiveType {
@@ -35698,29 +35299,29 @@ class IntClass extends PrimitiveType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.IntClass;
   }
-  accept(v, d) {
-    return v.visitInt(this, d);
+  accept(v2, d2) {
+    return v2.visitInt(this, d2);
   }
-  covariant(x) {
-    if (typeof x === "bigint" || Number.isInteger(x))
+  covariant(x2) {
+    if (typeof x2 === "bigint" || Number.isInteger(x2))
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    return slebEncode(x);
+  encodeValue(x2) {
+    return slebEncode(x2);
   }
   encodeType() {
     return slebEncode(IDLTypeIds.Int);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     this.checkType(t);
-    return slebDecode(b);
+    return slebDecode(b2);
   }
   get name() {
     return "int";
   }
-  valueToString(x) {
-    return x.toString();
+  valueToString(x2) {
+    return x2.toString();
   }
 }
 class NatClass extends PrimitiveType {
@@ -35730,29 +35331,29 @@ class NatClass extends PrimitiveType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.NatClass;
   }
-  accept(v, d) {
-    return v.visitNat(this, d);
+  accept(v2, d2) {
+    return v2.visitNat(this, d2);
   }
-  covariant(x) {
-    if (typeof x === "bigint" && x >= BigInt(0) || Number.isInteger(x) && x >= 0)
+  covariant(x2) {
+    if (typeof x2 === "bigint" && x2 >= BigInt(0) || Number.isInteger(x2) && x2 >= 0)
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    return lebEncode(x);
+  encodeValue(x2) {
+    return lebEncode(x2);
   }
   encodeType() {
     return slebEncode(IDLTypeIds.Nat);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     this.checkType(t);
-    return lebDecode(b);
+    return lebDecode(b2);
   }
   get name() {
     return "nat";
   }
-  valueToString(x) {
-    return x.toString();
+  valueToString(x2) {
+    return x2.toString();
   }
 }
 class FloatClass extends PrimitiveType {
@@ -35769,21 +35370,21 @@ class FloatClass extends PrimitiveType {
       throw new Error("not a valid float type");
     }
   }
-  accept(v, d) {
-    return v.visitFloat(this, d);
+  accept(v2, d2) {
+    return v2.visitFloat(this, d2);
   }
-  covariant(x) {
-    if (typeof x === "number" || x instanceof Number)
+  covariant(x2) {
+    if (typeof x2 === "number" || x2 instanceof Number)
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
+  encodeValue(x2) {
     const buf = new ArrayBuffer(this._bits / 8);
     const view = new DataView(buf);
     if (this._bits === 32) {
-      view.setFloat32(0, x, true);
+      view.setFloat32(0, x2, true);
     } else {
-      view.setFloat64(0, x, true);
+      view.setFloat64(0, x2, true);
     }
     return new Uint8Array(buf);
   }
@@ -35791,9 +35392,9 @@ class FloatClass extends PrimitiveType {
     const opcode = this._bits === 32 ? IDLTypeIds.Float32 : IDLTypeIds.Float64;
     return slebEncode(opcode);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     this.checkType(t);
-    const bytes = safeRead(b, this._bits / 8);
+    const bytes = safeRead(b2, this._bits / 8);
     const view = uint8ToDataView(bytes);
     if (this._bits === 32) {
       return view.getFloat32(0, true);
@@ -35804,8 +35405,8 @@ class FloatClass extends PrimitiveType {
   get name() {
     return "float" + this._bits;
   }
-  valueToString(x) {
-    return x.toString();
+  valueToString(x2) {
+    return x2.toString();
   }
 }
 class FixedIntClass extends PrimitiveType {
@@ -35819,35 +35420,35 @@ class FixedIntClass extends PrimitiveType {
     super();
     this._bits = _bits;
   }
-  accept(v, d) {
-    return v.visitFixedInt(this, d);
+  accept(v2, d2) {
+    return v2.visitFixedInt(this, d2);
   }
-  covariant(x) {
+  covariant(x2) {
     const min = iexp2(this._bits - 1) * BigInt(-1);
     const max = iexp2(this._bits - 1) - BigInt(1);
     let ok = false;
-    if (typeof x === "bigint") {
-      ok = x >= min && x <= max;
-    } else if (Number.isInteger(x)) {
-      const v = BigInt(x);
-      ok = v >= min && v <= max;
+    if (typeof x2 === "bigint") {
+      ok = x2 >= min && x2 <= max;
+    } else if (Number.isInteger(x2)) {
+      const v2 = BigInt(x2);
+      ok = v2 >= min && v2 <= max;
     } else {
       ok = false;
     }
     if (ok)
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    return writeIntLE(x, this._bits / 8);
+  encodeValue(x2) {
+    return writeIntLE(x2, this._bits / 8);
   }
   encodeType() {
     const offset = Math.log2(this._bits) - 3;
     return slebEncode(-9 - offset);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     this.checkType(t);
-    const num = readIntLE(b, this._bits / 8);
+    const num = readIntLE(b2, this._bits / 8);
     if (this._bits <= 32) {
       return Number(num);
     } else {
@@ -35857,8 +35458,8 @@ class FixedIntClass extends PrimitiveType {
   get name() {
     return `int${this._bits}`;
   }
-  valueToString(x) {
-    return x.toString();
+  valueToString(x2) {
+    return x2.toString();
   }
 }
 class FixedNatClass extends PrimitiveType {
@@ -35872,34 +35473,34 @@ class FixedNatClass extends PrimitiveType {
     super();
     this._bits = _bits;
   }
-  accept(v, d) {
-    return v.visitFixedNat(this, d);
+  accept(v2, d2) {
+    return v2.visitFixedNat(this, d2);
   }
-  covariant(x) {
+  covariant(x2) {
     const max = iexp2(this._bits);
     let ok = false;
-    if (typeof x === "bigint" && x >= BigInt(0)) {
-      ok = x < max;
-    } else if (Number.isInteger(x) && x >= 0) {
-      const v = BigInt(x);
-      ok = v < max;
+    if (typeof x2 === "bigint" && x2 >= BigInt(0)) {
+      ok = x2 < max;
+    } else if (Number.isInteger(x2) && x2 >= 0) {
+      const v2 = BigInt(x2);
+      ok = v2 < max;
     } else {
       ok = false;
     }
     if (ok)
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    return writeUIntLE(x, this._bits / 8);
+  encodeValue(x2) {
+    return writeUIntLE(x2, this._bits / 8);
   }
   encodeType() {
     const offset = Math.log2(this._bits) - 3;
     return slebEncode(-5 - offset);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     this.checkType(t);
-    const num = readUIntLE(b, this._bits / 8);
+    const num = readUIntLE(b2, this._bits / 8);
     if (this._bits <= 32) {
       return Number(num);
     } else {
@@ -35909,8 +35510,8 @@ class FixedNatClass extends PrimitiveType {
   get name() {
     return `nat${this._bits}`;
   }
-  valueToString(x) {
-    return x.toString();
+  valueToString(x2) {
+    return x2.toString();
   }
 }
 class VecClass extends ConstructType {
@@ -35928,14 +35529,14 @@ class VecClass extends ConstructType {
       this._blobOptimization = true;
     }
   }
-  accept(v, d) {
-    return v.visitVec(this, this._type, d);
+  accept(v2, d2) {
+    return v2.visitVec(this, this._type, d2);
   }
-  covariant(x) {
+  covariant(x2) {
     const bits = this._type instanceof FixedNatClass ? this._type._bits : this._type instanceof FixedIntClass ? this._type._bits : 0;
-    if (ArrayBuffer.isView(x) && bits == x.BYTES_PER_ELEMENT * 8 || Array.isArray(x) && x.every((v, idx) => {
+    if (ArrayBuffer.isView(x2) && bits == x2.BYTES_PER_ELEMENT * 8 || Array.isArray(x2) && x2.every((v2, idx) => {
       try {
-        return this._type.covariant(v);
+        return this._type.covariant(v2);
       } catch (e) {
         throw new Error(`Invalid ${this.display()} argument: 
 
@@ -35943,52 +35544,52 @@ index ${idx} -> ${e.message}`);
       }
     }))
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    const len = lebEncode(x.length);
+  encodeValue(x2) {
+    const len = lebEncode(x2.length);
     if (this._blobOptimization) {
-      return concat(len, new Uint8Array(x));
+      return concat(len, new Uint8Array(x2));
     }
-    if (ArrayBuffer.isView(x)) {
-      if (x instanceof Int16Array || x instanceof Uint16Array) {
-        const buffer = new DataView(new ArrayBuffer(x.length * 2));
-        for (let i = 0; i < x.length; i++) {
-          if (x instanceof Int16Array) {
-            buffer.setInt16(i * 2, x[i], true);
+    if (ArrayBuffer.isView(x2)) {
+      if (x2 instanceof Int16Array || x2 instanceof Uint16Array) {
+        const buffer = new DataView(new ArrayBuffer(x2.length * 2));
+        for (let i = 0; i < x2.length; i++) {
+          if (x2 instanceof Int16Array) {
+            buffer.setInt16(i * 2, x2[i], true);
           } else {
-            buffer.setUint16(i * 2, x[i], true);
+            buffer.setUint16(i * 2, x2[i], true);
           }
         }
         return concat(len, new Uint8Array(buffer.buffer));
-      } else if (x instanceof Int32Array || x instanceof Uint32Array) {
-        const buffer = new DataView(new ArrayBuffer(x.length * 4));
-        for (let i = 0; i < x.length; i++) {
-          if (x instanceof Int32Array) {
-            buffer.setInt32(i * 4, x[i], true);
+      } else if (x2 instanceof Int32Array || x2 instanceof Uint32Array) {
+        const buffer = new DataView(new ArrayBuffer(x2.length * 4));
+        for (let i = 0; i < x2.length; i++) {
+          if (x2 instanceof Int32Array) {
+            buffer.setInt32(i * 4, x2[i], true);
           } else {
-            buffer.setUint32(i * 4, x[i], true);
+            buffer.setUint32(i * 4, x2[i], true);
           }
         }
         return concat(len, new Uint8Array(buffer.buffer));
-      } else if (x instanceof BigInt64Array || x instanceof BigUint64Array) {
-        const buffer = new DataView(new ArrayBuffer(x.length * 8));
-        for (let i = 0; i < x.length; i++) {
-          if (x instanceof BigInt64Array) {
-            buffer.setBigInt64(i * 8, x[i], true);
+      } else if (x2 instanceof BigInt64Array || x2 instanceof BigUint64Array) {
+        const buffer = new DataView(new ArrayBuffer(x2.length * 8));
+        for (let i = 0; i < x2.length; i++) {
+          if (x2 instanceof BigInt64Array) {
+            buffer.setBigInt64(i * 8, x2[i], true);
           } else {
-            buffer.setBigUint64(i * 8, x[i], true);
+            buffer.setBigUint64(i * 8, x2[i], true);
           }
         }
         return concat(len, new Uint8Array(buffer.buffer));
       } else {
-        return concat(len, new Uint8Array(x.buffer, x.byteOffset, x.byteLength));
+        return concat(len, new Uint8Array(x2.buffer, x2.byteOffset, x2.byteLength));
       }
     }
-    const buf = new PipeArrayBuffer(new Uint8Array(len.byteLength + x.length), 0);
+    const buf = new PipeArrayBuffer(new Uint8Array(len.byteLength + x2.length), 0);
     buf.write(len);
-    for (const d of x) {
-      const encoded = this._type.encodeValue(d);
+    for (const d2 of x2) {
+      const encoded = this._type.encodeValue(d2);
       buf.write(new Uint8Array(encoded));
     }
     return buf.buffer;
@@ -35999,36 +35600,36 @@ index ${idx} -> ${e.message}`);
     const buffer = this._type.encodeType(typeTable);
     typeTable.add(this, concat(opCode, buffer));
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     const vec = this.checkType(t);
     if (!(vec instanceof VecClass)) {
       throw new Error("Not a vector type");
     }
-    const len = Number(lebDecode(b));
+    const len = Number(lebDecode(b2));
     if (this._type instanceof FixedNatClass) {
       if (this._type._bits == 8) {
-        return new Uint8Array(b.read(len));
+        return new Uint8Array(b2.read(len));
       }
       if (this._type._bits == 16) {
-        const bytes = b.read(len * 2);
+        const bytes = b2.read(len * 2);
         const u16 = new Uint16Array(bytes.buffer, bytes.byteOffset, len);
         return u16;
       }
       if (this._type._bits == 32) {
-        const bytes = b.read(len * 4);
+        const bytes = b2.read(len * 4);
         const u32 = new Uint32Array(bytes.buffer, bytes.byteOffset, len);
         return u32;
       }
       if (this._type._bits == 64) {
-        return new BigUint64Array(b.read(len * 8).buffer);
+        return new BigUint64Array(b2.read(len * 8).buffer);
       }
     }
     if (this._type instanceof FixedIntClass) {
       if (this._type._bits == 8) {
-        return new Int8Array(b.read(len));
+        return new Int8Array(b2.read(len));
       }
       if (this._type._bits == 16) {
-        const bytes = b.read(len * 2);
+        const bytes = b2.read(len * 2);
         const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
         const result = new Int16Array(len);
         for (let i = 0; i < len; i++) {
@@ -36037,7 +35638,7 @@ index ${idx} -> ${e.message}`);
         return result;
       }
       if (this._type._bits == 32) {
-        const bytes = b.read(len * 4);
+        const bytes = b2.read(len * 4);
         const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
         const result = new Int32Array(len);
         for (let i = 0; i < len; i++) {
@@ -36046,7 +35647,7 @@ index ${idx} -> ${e.message}`);
         return result;
       }
       if (this._type._bits == 64) {
-        const bytes = b.read(len * 8);
+        const bytes = b2.read(len * 8);
         const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
         const result = new BigInt64Array(len);
         for (let i = 0; i < len; i++) {
@@ -36057,7 +35658,7 @@ index ${idx} -> ${e.message}`);
     }
     const rets = [];
     for (let i = 0; i < len; i++) {
-      rets.push(this._type.decodeValue(b, vec._type));
+      rets.push(this._type.decodeValue(b2, vec._type));
     }
     return rets;
   }
@@ -36067,8 +35668,8 @@ index ${idx} -> ${e.message}`);
   display() {
     return `vec ${this._type.display()}`;
   }
-  valueToString(x) {
-    const elements = x.map((e) => this._type.valueToString(e));
+  valueToString(x2) {
+    const elements = x2.map((e) => this._type.valueToString(e));
     return "vec {" + elements.join("; ") + "}";
   }
 }
@@ -36083,25 +35684,25 @@ class OptClass extends ConstructType {
     super();
     this._type = _type;
   }
-  accept(v, d) {
-    return v.visitOpt(this, this._type, d);
+  accept(v2, d2) {
+    return v2.visitOpt(this, this._type, d2);
   }
-  covariant(x) {
+  covariant(x2) {
     try {
-      if (Array.isArray(x) && (x.length === 0 || x.length === 1 && this._type.covariant(x[0])))
+      if (Array.isArray(x2) && (x2.length === 0 || x2.length === 1 && this._type.covariant(x2[0])))
         return true;
     } catch (e) {
-      throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)} 
+      throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)} 
 
 -> ${e.message}`);
     }
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    if (x.length === 0) {
+  encodeValue(x2) {
+    if (x2.length === 0) {
       return new Uint8Array([0]);
     } else {
-      return concat(new Uint8Array([1]), this._type.encodeValue(x[0]));
+      return concat(new Uint8Array([1]), this._type.encodeValue(x2[0]));
     }
   }
   _buildTypeTableImpl(typeTable) {
@@ -36110,7 +35711,7 @@ class OptClass extends ConstructType {
     const buffer = this._type.encodeType(typeTable);
     typeTable.add(this, concat(opCode, buffer));
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     if (t instanceof NullClass) {
       return [];
     }
@@ -36126,17 +35727,17 @@ class OptClass extends ConstructType {
         wireType = ty;
     }
     if (wireType instanceof OptClass) {
-      switch (safeReadUint8(b)) {
+      switch (safeReadUint8(b2)) {
         case 0:
           return [];
         case 1: {
-          const checkpoint = b.save();
+          const checkpoint = b2.save();
           try {
-            const v = this._type.decodeValue(b, wireType._type);
-            return [v];
+            const v2 = this._type.decodeValue(b2, wireType._type);
+            return [v2];
           } catch (e) {
-            b.restore(checkpoint);
-            wireType._type.decodeValue(b, wireType._type);
+            b2.restore(checkpoint);
+            wireType._type.decodeValue(b2, wireType._type);
             return [];
           }
         }
@@ -36147,16 +35748,16 @@ class OptClass extends ConstructType {
       // this check corresponds to `not (null <: <t>)` in the spec
       this._type instanceof NullClass || this._type instanceof OptClass || this._type instanceof ReservedClass
     ) {
-      wireType.decodeValue(b, wireType);
+      wireType.decodeValue(b2, wireType);
       return [];
     } else {
-      const checkpoint = b.save();
+      const checkpoint = b2.save();
       try {
-        const v = this._type.decodeValue(b, t);
-        return [v];
+        const v2 = this._type.decodeValue(b2, t);
+        return [v2];
       } catch (e) {
-        b.restore(checkpoint);
-        wireType.decodeValue(b, t);
+        b2.restore(checkpoint);
+        wireType.decodeValue(b2, t);
         return [];
       }
     }
@@ -36167,11 +35768,11 @@ class OptClass extends ConstructType {
   display() {
     return `opt ${this._type.display()}`;
   }
-  valueToString(x) {
-    if (x.length === 0) {
+  valueToString(x2) {
+    if (x2.length === 0) {
       return "null";
     } else {
-      return `opt ${this._type.valueToString(x[0])}`;
+      return `opt ${this._type.valueToString(x2[0])}`;
     }
   }
 }
@@ -36184,10 +35785,10 @@ class RecordClass extends ConstructType {
   }
   constructor(fields = {}) {
     super();
-    this._fields = Object.entries(fields).sort((a, b) => idlLabelToId(a[0]) - idlLabelToId(b[0]));
+    this._fields = Object.entries(fields).sort((a2, b2) => idlLabelToId(a2[0]) - idlLabelToId(b2[0]));
   }
-  accept(v, d) {
-    return v.visitRecord(this, this._fields, d);
+  accept(v2, d2) {
+    return v2.visitRecord(this, this._fields, d2);
   }
   tryAsTuple() {
     const res = [];
@@ -36200,46 +35801,46 @@ class RecordClass extends ConstructType {
     }
     return res;
   }
-  covariant(x) {
-    if (typeof x === "object" && this._fields.every(([k, t]) => {
-      if (!x.hasOwnProperty(k)) {
-        throw new Error(`Record is missing key "${k}".`);
+  covariant(x2) {
+    if (typeof x2 === "object" && this._fields.every(([k2, t]) => {
+      if (!x2.hasOwnProperty(k2)) {
+        throw new Error(`Record is missing key "${k2}".`);
       }
       try {
-        return t.covariant(x[k]);
+        return t.covariant(x2[k2]);
       } catch (e) {
         throw new Error(`Invalid ${this.display()} argument: 
 
-field ${k} -> ${e.message}`);
+field ${k2} -> ${e.message}`);
       }
     }))
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    const values = this._fields.map(([key]) => x[key]);
-    const bufs = zipWith(this._fields, values, ([, c], d) => c.encodeValue(d));
+  encodeValue(x2) {
+    const values = this._fields.map(([key]) => x2[key]);
+    const bufs = zipWith(this._fields, values, ([, c2], d2) => c2.encodeValue(d2));
     return concat(...bufs);
   }
-  _buildTypeTableImpl(T) {
-    this._fields.forEach(([_, value]) => value.buildTypeTable(T));
+  _buildTypeTableImpl(T2) {
+    this._fields.forEach(([_2, value]) => value.buildTypeTable(T2));
     const opCode = slebEncode(IDLTypeIds.Record);
     const len = lebEncode(this._fields.length);
-    const fields = this._fields.map(([key, value]) => concat(lebEncode(idlLabelToId(key)), value.encodeType(T)));
-    T.add(this, concat(opCode, len, concat(...fields)));
+    const fields = this._fields.map(([key, value]) => concat(lebEncode(idlLabelToId(key)), value.encodeType(T2)));
+    T2.add(this, concat(opCode, len, concat(...fields)));
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     const record = this.checkType(t);
     if (!(record instanceof RecordClass)) {
       throw new Error("Not a record type");
     }
-    const x = {};
+    const x2 = {};
     let expectedRecordIdx = 0;
     let actualRecordIdx = 0;
     while (actualRecordIdx < record._fields.length) {
       const [hash, type] = record._fields[actualRecordIdx];
       if (expectedRecordIdx >= this._fields.length) {
-        type.decodeValue(b, type);
+        type.decodeValue(b2, type);
         actualRecordIdx++;
         continue;
       }
@@ -36247,29 +35848,29 @@ field ${k} -> ${e.message}`);
       const expectedId = idlLabelToId(this._fields[expectedRecordIdx][0]);
       const actualId = idlLabelToId(hash);
       if (expectedId === actualId) {
-        x[expectKey] = expectType.decodeValue(b, type);
+        x2[expectKey] = expectType.decodeValue(b2, type);
         expectedRecordIdx++;
         actualRecordIdx++;
       } else if (actualId > expectedId) {
         if (expectType instanceof OptClass || expectType instanceof ReservedClass) {
-          x[expectKey] = [];
+          x2[expectKey] = [];
           expectedRecordIdx++;
         } else {
           throw new Error("Cannot find required field " + expectKey);
         }
       } else {
-        type.decodeValue(b, type);
+        type.decodeValue(b2, type);
         actualRecordIdx++;
       }
     }
     for (const [expectKey, expectType] of this._fields.slice(expectedRecordIdx)) {
       if (expectType instanceof OptClass || expectType instanceof ReservedClass) {
-        x[expectKey] = [];
+        x2[expectKey] = [];
       } else {
         throw new Error("Cannot find required field " + expectKey);
       }
     }
-    return x;
+    return x2;
   }
   get fieldsAsObject() {
     const fields = {};
@@ -36286,9 +35887,69 @@ field ${k} -> ${e.message}`);
     const fields = this._fields.map(([key, value]) => key + ":" + value.display());
     return `record {${fields.join("; ")}}`;
   }
-  valueToString(x) {
-    const values = this._fields.map(([key]) => x[key]);
-    const fields = zipWith(this._fields, values, ([k, c], d) => k + "=" + c.valueToString(d));
+  valueToString(x2) {
+    const values = this._fields.map(([key]) => x2[key]);
+    const fields = zipWith(this._fields, values, ([k2, c2], d2) => k2 + "=" + c2.valueToString(d2));
+    return `record {${fields.join("; ")}}`;
+  }
+}
+class TupleClass extends RecordClass {
+  get typeName() {
+    return IdlTypeName.TupleClass;
+  }
+  static [Symbol.hasInstance](instance) {
+    return instance.typeName === IdlTypeName.TupleClass;
+  }
+  constructor(_components) {
+    const x2 = {};
+    _components.forEach((e, i) => x2["_" + i + "_"] = e);
+    super(x2);
+    this._components = _components;
+  }
+  accept(v2, d2) {
+    return v2.visitTuple(this, this._components, d2);
+  }
+  covariant(x2) {
+    if (Array.isArray(x2) && x2.length >= this._fields.length && this._components.every((t, i) => {
+      try {
+        return t.covariant(x2[i]);
+      } catch (e) {
+        throw new Error(`Invalid ${this.display()} argument: 
+
+index ${i} -> ${e.message}`);
+      }
+    }))
+      return true;
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
+  }
+  encodeValue(x2) {
+    const bufs = zipWith(this._components, x2, (c2, d2) => c2.encodeValue(d2));
+    return concat(...bufs);
+  }
+  decodeValue(b2, t) {
+    const tuple = this.checkType(t);
+    if (!(tuple instanceof TupleClass)) {
+      throw new Error("not a tuple type");
+    }
+    if (tuple._components.length < this._components.length) {
+      throw new Error("tuple mismatch");
+    }
+    const res = [];
+    for (const [i, wireType] of tuple._components.entries()) {
+      if (i >= this._components.length) {
+        wireType.decodeValue(b2, wireType);
+      } else {
+        res.push(this._components[i].decodeValue(b2, wireType));
+      }
+    }
+    return res;
+  }
+  display() {
+    const fields = this._components.map((value) => value.display());
+    return `record {${fields.join("; ")}}`;
+  }
+  valueToString(values) {
+    const fields = zipWith(this._components, values, (c2, d2) => c2.valueToString(d2));
     return `record {${fields.join("; ")}}`;
   }
 }
@@ -36301,34 +35962,34 @@ class VariantClass extends ConstructType {
   }
   constructor(fields = {}) {
     super();
-    this._fields = Object.entries(fields).sort((a, b) => idlLabelToId(a[0]) - idlLabelToId(b[0]));
+    this._fields = Object.entries(fields).sort((a2, b2) => idlLabelToId(a2[0]) - idlLabelToId(b2[0]));
   }
-  accept(v, d) {
-    return v.visitVariant(this, this._fields, d);
+  accept(v2, d2) {
+    return v2.visitVariant(this, this._fields, d2);
   }
-  covariant(x) {
-    if (typeof x === "object" && Object.entries(x).length === 1 && this._fields.every(([k, v]) => {
+  covariant(x2) {
+    if (typeof x2 === "object" && Object.entries(x2).length === 1 && this._fields.every(([k2, v2]) => {
       try {
-        return !x.hasOwnProperty(k) || v.covariant(x[k]);
+        return !x2.hasOwnProperty(k2) || v2.covariant(x2[k2]);
       } catch (e) {
         throw new Error(`Invalid ${this.display()} argument: 
 
-variant ${k} -> ${e.message}`);
+variant ${k2} -> ${e.message}`);
       }
     }))
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
+  encodeValue(x2) {
     for (let i = 0; i < this._fields.length; i++) {
       const [name, type] = this._fields[i];
-      if (x.hasOwnProperty(name)) {
+      if (x2.hasOwnProperty(name)) {
         const idx = lebEncode(i);
-        const buf = type.encodeValue(x[name]);
+        const buf = type.encodeValue(x2[name]);
         return concat(idx, buf);
       }
     }
-    throw Error("Variant has no data: " + x);
+    throw Error("Variant has no data: " + x2);
   }
   _buildTypeTableImpl(typeTable) {
     this._fields.forEach(([, type]) => {
@@ -36339,19 +36000,19 @@ variant ${k} -> ${e.message}`);
     const fields = this._fields.map(([key, value]) => concat(lebEncode(idlLabelToId(key)), value.encodeType(typeTable)));
     typeTable.add(this, concat(opCode, len, ...fields));
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     const variant = this.checkType(t);
     if (!(variant instanceof VariantClass)) {
       throw new Error("Not a variant type");
     }
-    const idx = Number(lebDecode(b));
+    const idx = Number(lebDecode(b2));
     if (idx >= variant._fields.length) {
       throw Error("Invalid variant index: " + idx);
     }
     const [wireHash, wireType] = variant._fields[idx];
     for (const [key, expectType] of this._fields) {
       if (idlLabelToId(wireHash) === idlLabelToId(key)) {
-        const value = expectType.decodeValue(b, wireType);
+        const value = expectType.decodeValue(b2, wireType);
         return { [key]: value };
       }
     }
@@ -36365,10 +36026,10 @@ variant ${k} -> ${e.message}`);
     const fields = this._fields.map(([key, type]) => key + (type.name === "null" ? "" : `:${type.display()}`));
     return `variant {${fields.join("; ")}}`;
   }
-  valueToString(x) {
+  valueToString(x2) {
     for (const [name, type] of this._fields) {
-      if (x.hasOwnProperty(name)) {
-        const value = type.valueToString(x[name]);
+      if (x2.hasOwnProperty(name)) {
+        const value = type.valueToString(x2[name]);
         if (value === "null") {
           return `variant {${name}}`;
         } else {
@@ -36376,7 +36037,7 @@ variant ${k} -> ${e.message}`);
         }
       }
     }
-    throw new Error("Variant has no data: " + x);
+    throw new Error("Variant has no data: " + x2);
   }
   get alternativesAsObject() {
     const alternatives = {};
@@ -36397,11 +36058,11 @@ const _RecClass = class _RecClass extends ConstructType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.RecClass;
   }
-  accept(v, d) {
+  accept(v2, d2) {
     if (!this._type) {
       throw Error("Recursive type uninitialized.");
     }
-    return v.visitRec(this, this._type, d);
+    return v2.visitRec(this, this._type, d2);
   }
   fill(t) {
     this._type = t;
@@ -36409,16 +36070,16 @@ const _RecClass = class _RecClass extends ConstructType {
   getType() {
     return this._type;
   }
-  covariant(x) {
-    if (this._type ? this._type.covariant(x) : false)
+  covariant(x2) {
+    if (this._type ? this._type.covariant(x2) : false)
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
+  encodeValue(x2) {
     if (!this._type) {
       throw Error("Recursive type uninitialized.");
     }
-    return this._type.encodeValue(x);
+    return this._type.encodeValue(x2);
   }
   _buildTypeTableImpl(typeTable) {
     if (!this._type) {
@@ -36428,11 +36089,11 @@ const _RecClass = class _RecClass extends ConstructType {
     this._type.buildTypeTable(typeTable);
     typeTable.merge(this, this._type.name);
   }
-  decodeValue(b, t) {
+  decodeValue(b2, t) {
     if (!this._type) {
       throw Error("Recursive type uninitialized.");
     }
-    return this._type.decodeValue(b, t);
+    return this._type.decodeValue(b2, t);
   }
   get name() {
     return `rec_${this._id}`;
@@ -36443,22 +36104,56 @@ const _RecClass = class _RecClass extends ConstructType {
     }
     return `μ${this.name}.${this._type.name}`;
   }
-  valueToString(x) {
+  valueToString(x2) {
     if (!this._type) {
       throw Error("Recursive type uninitialized.");
     }
-    return this._type.valueToString(x);
+    return this._type.valueToString(x2);
   }
 };
 _RecClass._counter = 0;
 let RecClass = _RecClass;
-function decodePrincipalId(b) {
-  const x = safeReadUint8(b);
-  if (x !== 1) {
+function decodePrincipalId(b2) {
+  const x2 = safeReadUint8(b2);
+  if (x2 !== 1) {
     throw new Error("Cannot decode principal");
   }
-  const len = Number(lebDecode(b));
-  return Principal.fromUint8Array(new Uint8Array(safeRead(b, len)));
+  const len = Number(lebDecode(b2));
+  return Principal$1.fromUint8Array(new Uint8Array(safeRead(b2, len)));
+}
+class PrincipalClass extends PrimitiveType {
+  get typeName() {
+    return IdlTypeName.PrincipalClass;
+  }
+  static [Symbol.hasInstance](instance) {
+    return instance.typeName === IdlTypeName.PrincipalClass;
+  }
+  accept(v2, d2) {
+    return v2.visitPrincipal(this, d2);
+  }
+  covariant(x2) {
+    if (x2 && x2._isPrincipal)
+      return true;
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
+  }
+  encodeValue(x2) {
+    const buf = x2.toUint8Array();
+    const len = lebEncode(buf.byteLength);
+    return concat(new Uint8Array([1]), len, buf);
+  }
+  encodeType() {
+    return slebEncode(IDLTypeIds.Principal);
+  }
+  decodeValue(b2, t) {
+    this.checkType(t);
+    return decodePrincipalId(b2);
+  }
+  get name() {
+    return "principal";
+  }
+  valueToString(x2) {
+    return `${this.name} "${x2.toText()}"`;
+  }
 }
 class FuncClass extends ConstructType {
   get typeName() {
@@ -36467,11 +36162,11 @@ class FuncClass extends ConstructType {
   static [Symbol.hasInstance](instance) {
     return instance.typeName === IdlTypeName.FuncClass;
   }
-  static argsToString(types, v) {
-    if (types.length !== v.length) {
+  static argsToString(types, v2) {
+    if (types.length !== v2.length) {
       throw new Error("arity mismatch");
     }
-    return "(" + types.map((t, i) => t.valueToString(v[i])).join(", ") + ")";
+    return "(" + types.map((t, i) => t.valueToString(v2[i])).join(", ") + ")";
   }
   constructor(argTypes, retTypes, annotations = []) {
     super();
@@ -36479,13 +36174,13 @@ class FuncClass extends ConstructType {
     this.retTypes = retTypes;
     this.annotations = annotations;
   }
-  accept(v, d) {
-    return v.visitFunc(this, d);
+  accept(v2, d2) {
+    return v2.visitFunc(this, d2);
   }
-  covariant(x) {
-    if (Array.isArray(x) && x.length === 2 && x[0] && x[0]._isPrincipal && typeof x[1] === "string")
+  covariant(x2) {
+    if (Array.isArray(x2) && x2.length === 2 && x2[0] && x2[0]._isPrincipal && typeof x2[1] === "string")
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
   encodeValue([principal, methodName]) {
     const buf = principal.toUint8Array();
@@ -36495,30 +36190,30 @@ class FuncClass extends ConstructType {
     const methodLen = lebEncode(method.byteLength);
     return concat(new Uint8Array([1]), canister, methodLen, method);
   }
-  _buildTypeTableImpl(T) {
-    this.argTypes.forEach((arg) => arg.buildTypeTable(T));
-    this.retTypes.forEach((arg) => arg.buildTypeTable(T));
+  _buildTypeTableImpl(T2) {
+    this.argTypes.forEach((arg) => arg.buildTypeTable(T2));
+    this.retTypes.forEach((arg) => arg.buildTypeTable(T2));
     const opCode = slebEncode(IDLTypeIds.Func);
     const argLen = lebEncode(this.argTypes.length);
-    const args = concat(...this.argTypes.map((arg) => arg.encodeType(T)));
+    const args = concat(...this.argTypes.map((arg) => arg.encodeType(T2)));
     const retLen = lebEncode(this.retTypes.length);
-    const rets = concat(...this.retTypes.map((arg) => arg.encodeType(T)));
+    const rets = concat(...this.retTypes.map((arg) => arg.encodeType(T2)));
     const annLen = lebEncode(this.annotations.length);
-    const anns = concat(...this.annotations.map((a) => this.encodeAnnotation(a)));
-    T.add(this, concat(opCode, argLen, args, retLen, rets, annLen, anns));
+    const anns = concat(...this.annotations.map((a2) => this.encodeAnnotation(a2)));
+    T2.add(this, concat(opCode, argLen, args, retLen, rets, annLen, anns));
   }
-  decodeValue(b, t) {
-    const tt = t instanceof RecClass ? t.getType() ?? t : t;
-    if (!subtype(tt, this)) {
-      throw new Error(`Cannot decode function reference at type ${this.display()} from wire type ${tt.display()}`);
+  decodeValue(b2, t) {
+    const tt2 = t instanceof RecClass ? t.getType() ?? t : t;
+    if (!subtype(tt2, this)) {
+      throw new Error(`Cannot decode function reference at type ${this.display()} from wire type ${tt2.display()}`);
     }
-    const x = safeReadUint8(b);
-    if (x !== 1) {
+    const x2 = safeReadUint8(b2);
+    if (x2 !== 1) {
       throw new Error("Cannot decode function reference");
     }
-    const canister = decodePrincipalId(b);
-    const mLen = Number(lebDecode(b));
-    const buf = safeRead(b, mLen);
+    const canister = decodePrincipalId(b2);
+    const mLen = Number(lebDecode(b2));
+    const buf = safeRead(b2, mLen);
     const decoder = new TextDecoder("utf8", { fatal: true });
     const method = decoder.decode(buf);
     return [canister, method];
@@ -36559,53 +36254,53 @@ class ServiceClass extends ConstructType {
   }
   constructor(fields) {
     super();
-    this._fields = Object.entries(fields).sort((a, b) => {
-      if (a[0] < b[0]) {
+    this._fields = Object.entries(fields).sort((a2, b2) => {
+      if (a2[0] < b2[0]) {
         return -1;
       }
-      if (a[0] > b[0]) {
+      if (a2[0] > b2[0]) {
         return 1;
       }
       return 0;
     });
   }
-  accept(v, d) {
-    return v.visitService(this, d);
+  accept(v2, d2) {
+    return v2.visitService(this, d2);
   }
-  covariant(x) {
-    if (x && x._isPrincipal)
+  covariant(x2) {
+    if (x2 && x2._isPrincipal)
       return true;
-    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x)}`);
+    throw new Error(`Invalid ${this.display()} argument: ${toReadableString(x2)}`);
   }
-  encodeValue(x) {
-    const buf = x.toUint8Array();
+  encodeValue(x2) {
+    const buf = x2.toUint8Array();
     const len = lebEncode(buf.length);
     return concat(new Uint8Array([1]), len, buf);
   }
-  _buildTypeTableImpl(T) {
-    this._fields.forEach(([_, func]) => func.buildTypeTable(T));
+  _buildTypeTableImpl(T2) {
+    this._fields.forEach(([_2, func]) => func.buildTypeTable(T2));
     const opCode = slebEncode(IDLTypeIds.Service);
     const len = lebEncode(this._fields.length);
     const meths = this._fields.map(([label, func]) => {
       const labelBuf = new TextEncoder().encode(label);
       const labelLen = lebEncode(labelBuf.length);
-      return concat(labelLen, labelBuf, func.encodeType(T));
+      return concat(labelLen, labelBuf, func.encodeType(T2));
     });
-    T.add(this, concat(opCode, len, ...meths));
+    T2.add(this, concat(opCode, len, ...meths));
   }
-  decodeValue(b, t) {
-    const tt = t instanceof RecClass ? t.getType() ?? t : t;
-    if (!subtype(tt, this)) {
-      throw new Error(`Cannot decode service reference at type ${this.display()} from wire type ${tt.display()}`);
+  decodeValue(b2, t) {
+    const tt2 = t instanceof RecClass ? t.getType() ?? t : t;
+    if (!subtype(tt2, this)) {
+      throw new Error(`Cannot decode service reference at type ${this.display()} from wire type ${tt2.display()}`);
     }
-    return decodePrincipalId(b);
+    return decodePrincipalId(b2);
   }
   get name() {
     const fields = this._fields.map(([key, value]) => key + ":" + value.name);
     return `service {${fields.join("; ")}}`;
   }
-  valueToString(x) {
-    return `service "${x.toText()}"`;
+  valueToString(x2) {
+    return `service "${x2.toText()}"`;
   }
   fieldsAsObject() {
     const fields = {};
@@ -36615,21 +36310,308 @@ class ServiceClass extends ConstructType {
     return fields;
   }
 }
-function toReadableString(x) {
-  const str = JSON.stringify(x, (_key, value) => typeof value === "bigint" ? `BigInt(${value})` : value);
+function toReadableString(x2) {
+  const str = JSON.stringify(x2, (_key, value) => typeof value === "bigint" ? `BigInt(${value})` : value);
   return str && str.length > toReadableString_max ? str.substring(0, toReadableString_max - 3) + "..." : str;
 }
+function encode$1(argTypes, args) {
+  if (args.length < argTypes.length) {
+    throw Error("Wrong number of message arguments");
+  }
+  const typeTable = new TypeTable();
+  argTypes.forEach((t) => t.buildTypeTable(typeTable));
+  const magic = new TextEncoder().encode(magicNumber);
+  const table = typeTable.encode();
+  const len = lebEncode(args.length);
+  const typs = concat(...argTypes.map((t) => t.encodeType(typeTable)));
+  const vals = concat(...zipWith(argTypes, args, (t, x2) => {
+    try {
+      t.covariant(x2);
+    } catch (e) {
+      const err = new Error(e.message + "\n\n");
+      throw err;
+    }
+    return t.encodeValue(x2);
+  }));
+  return concat(magic, table, len, typs, vals);
+}
+function decode$1(retTypes, bytes) {
+  const b2 = new PipeArrayBuffer(bytes);
+  if (bytes.byteLength < magicNumber.length) {
+    throw new Error("Message length smaller than magic number");
+  }
+  const magicBuffer = safeRead(b2, magicNumber.length);
+  const magic = new TextDecoder().decode(magicBuffer);
+  if (magic !== magicNumber) {
+    throw new Error("Wrong magic number: " + JSON.stringify(magic));
+  }
+  function readTypeTable(pipe2) {
+    const typeTable = [];
+    const len = Number(lebDecode(pipe2));
+    for (let i = 0; i < len; i++) {
+      const ty = Number(slebDecode(pipe2));
+      switch (ty) {
+        case IDLTypeIds.Opt:
+        case IDLTypeIds.Vector: {
+          const t = Number(slebDecode(pipe2));
+          typeTable.push([ty, t]);
+          break;
+        }
+        case IDLTypeIds.Record:
+        case IDLTypeIds.Variant: {
+          const fields = [];
+          let objectLength = Number(lebDecode(pipe2));
+          let prevHash;
+          while (objectLength--) {
+            const hash = Number(lebDecode(pipe2));
+            if (hash >= Math.pow(2, 32)) {
+              throw new Error("field id out of 32-bit range");
+            }
+            if (typeof prevHash === "number" && prevHash >= hash) {
+              throw new Error("field id collision or not sorted");
+            }
+            prevHash = hash;
+            const t = Number(slebDecode(pipe2));
+            fields.push([hash, t]);
+          }
+          typeTable.push([ty, fields]);
+          break;
+        }
+        case IDLTypeIds.Func: {
+          const args = [];
+          let argLength = Number(lebDecode(pipe2));
+          while (argLength--) {
+            args.push(Number(slebDecode(pipe2)));
+          }
+          const returnValues = [];
+          let returnValuesLength = Number(lebDecode(pipe2));
+          while (returnValuesLength--) {
+            returnValues.push(Number(slebDecode(pipe2)));
+          }
+          const annotations = [];
+          let annotationLength = Number(lebDecode(pipe2));
+          while (annotationLength--) {
+            const annotation = Number(lebDecode(pipe2));
+            switch (annotation) {
+              case 1: {
+                annotations.push("query");
+                break;
+              }
+              case 2: {
+                annotations.push("oneway");
+                break;
+              }
+              case 3: {
+                annotations.push("composite_query");
+                break;
+              }
+              default:
+                throw new Error("unknown annotation");
+            }
+          }
+          typeTable.push([ty, [args, returnValues, annotations]]);
+          break;
+        }
+        case IDLTypeIds.Service: {
+          let servLength = Number(lebDecode(pipe2));
+          const methods = [];
+          while (servLength--) {
+            const nameLength = Number(lebDecode(pipe2));
+            const funcName = new TextDecoder().decode(safeRead(pipe2, nameLength));
+            const funcType = slebDecode(pipe2);
+            methods.push([funcName, funcType]);
+          }
+          typeTable.push([ty, methods]);
+          break;
+        }
+        default:
+          throw new Error("Illegal op_code: " + ty);
+      }
+    }
+    const rawList = [];
+    const length = Number(lebDecode(pipe2));
+    for (let i = 0; i < length; i++) {
+      rawList.push(Number(slebDecode(pipe2)));
+    }
+    return [typeTable, rawList];
+  }
+  const [rawTable, rawTypes] = readTypeTable(b2);
+  if (rawTypes.length < retTypes.length) {
+    throw new Error("Wrong number of return values");
+  }
+  const table = rawTable.map((_2) => Rec());
+  function getType(t) {
+    if (t < -24) {
+      throw new Error("future value not supported");
+    }
+    if (t < 0) {
+      switch (t) {
+        case -1:
+          return Null;
+        case -2:
+          return Bool;
+        case -3:
+          return Nat;
+        case -4:
+          return Int;
+        case -5:
+          return Nat8;
+        case -6:
+          return Nat16;
+        case -7:
+          return Nat32;
+        case -8:
+          return Nat64;
+        case -9:
+          return Int8;
+        case -10:
+          return Int16;
+        case -11:
+          return Int32;
+        case -12:
+          return Int64;
+        case -13:
+          return Float32;
+        case -14:
+          return Float64;
+        case -15:
+          return Text;
+        case -16:
+          return Reserved;
+        case -17:
+          return Empty;
+        case -24:
+          return Principal2;
+        default:
+          throw new Error("Illegal op_code: " + t);
+      }
+    }
+    if (t >= rawTable.length) {
+      throw new Error("type index out of range");
+    }
+    return table[t];
+  }
+  function buildType(entry) {
+    switch (entry[0]) {
+      case IDLTypeIds.Vector: {
+        const ty = getType(entry[1]);
+        return Vec(ty);
+      }
+      case IDLTypeIds.Opt: {
+        const ty = getType(entry[1]);
+        return Opt(ty);
+      }
+      case IDLTypeIds.Record: {
+        const fields = {};
+        for (const [hash, ty] of entry[1]) {
+          const name = `_${hash}_`;
+          fields[name] = getType(ty);
+        }
+        const record = Record(fields);
+        const tuple = record.tryAsTuple();
+        if (Array.isArray(tuple)) {
+          return Tuple(...tuple);
+        } else {
+          return record;
+        }
+      }
+      case IDLTypeIds.Variant: {
+        const fields = {};
+        for (const [hash, ty] of entry[1]) {
+          const name = `_${hash}_`;
+          fields[name] = getType(ty);
+        }
+        return Variant(fields);
+      }
+      case IDLTypeIds.Func: {
+        const [args, returnValues, annotations] = entry[1];
+        return Func(args.map((t) => getType(t)), returnValues.map((t) => getType(t)), annotations);
+      }
+      case IDLTypeIds.Service: {
+        const rec = {};
+        const methods = entry[1];
+        for (const [name, typeRef] of methods) {
+          let type = getType(typeRef);
+          if (type instanceof RecClass) {
+            type = type.getType();
+          }
+          if (!(type instanceof FuncClass)) {
+            throw new Error("Illegal service definition: services can only contain functions");
+          }
+          rec[name] = type;
+        }
+        return Service(rec);
+      }
+      default:
+        throw new Error("Illegal op_code: " + entry[0]);
+    }
+  }
+  rawTable.forEach((entry, i) => {
+    if (entry[0] === IDLTypeIds.Func) {
+      const t = buildType(entry);
+      table[i].fill(t);
+    }
+  });
+  rawTable.forEach((entry, i) => {
+    if (entry[0] !== IDLTypeIds.Func) {
+      const t = buildType(entry);
+      table[i].fill(t);
+    }
+  });
+  resetSubtypeCache();
+  const types = rawTypes.map((t) => getType(t));
+  try {
+    const output = retTypes.map((t, i) => {
+      return t.decodeValue(b2, types[i]);
+    });
+    for (let ind = retTypes.length; ind < types.length; ind++) {
+      types[ind].decodeValue(b2, types[ind]);
+    }
+    if (b2.byteLength > 0) {
+      throw new Error("decode: Left-over bytes");
+    }
+    return output;
+  } finally {
+    resetSubtypeCache();
+  }
+}
+const Empty = new EmptyClass();
+const Reserved = new ReservedClass();
+const Unknown = new UnknownClass();
+const Bool = new BoolClass();
+const Null = new NullClass();
 const Text = new TextClass();
-new FloatClass(32);
-new FloatClass(64);
-new FixedIntClass(8);
-new FixedIntClass(16);
-new FixedIntClass(32);
-new FixedIntClass(64);
-new FixedNatClass(8);
-new FixedNatClass(16);
-new FixedNatClass(32);
-new FixedNatClass(64);
+const Int = new IntClass();
+const Nat = new NatClass();
+const Float32 = new FloatClass(32);
+const Float64 = new FloatClass(64);
+const Int8 = new FixedIntClass(8);
+const Int16 = new FixedIntClass(16);
+const Int32 = new FixedIntClass(32);
+const Int64 = new FixedIntClass(64);
+const Nat8 = new FixedNatClass(8);
+const Nat16 = new FixedNatClass(16);
+const Nat32 = new FixedNatClass(32);
+const Nat64 = new FixedNatClass(64);
+const Principal2 = new PrincipalClass();
+function Tuple(...types) {
+  return new TupleClass(types);
+}
+function Vec(t) {
+  return new VecClass(t);
+}
+function Opt(t) {
+  return new OptClass(t);
+}
+function Record(t) {
+  return new RecordClass(t);
+}
+function Variant(fields) {
+  return new VariantClass(fields);
+}
+function Rec() {
+  return new RecClass();
+}
 function Func(args, ret, annotations = []) {
   return new FuncClass(args, ret, annotations);
 }
@@ -36651,8 +36633,8 @@ class Relations {
   /// Returns whether we know for sure that a relation holds or doesn't (`true` or `false`), or
   /// if we don't know yet (`undefined`)
   known(t1, t2) {
-    var _a2;
-    return (_a2 = this.rels.get(t1.name)) == null ? void 0 : _a2.get(t2.name);
+    var _a3;
+    return (_a3 = this.rels.get(t1.name)) == null ? void 0 : _a3.get(t2.name);
   }
   addNegative(t1, t2) {
     this.addNames(t1.name, t2.name, false);
@@ -36662,8 +36644,8 @@ class Relations {
   }
   display() {
     let result = "";
-    for (const [t1, v] of this.rels) {
-      for (const [t2, known] of v) {
+    for (const [t1, v2] of this.rels) {
+      for (const [t2, known] of v2) {
         const subty = known ? ":<" : "!<:";
         result += `${t1} ${subty} ${t2}
 `;
@@ -36683,14 +36665,17 @@ class Relations {
   }
 }
 let subtypeCache = new Relations();
+function resetSubtypeCache() {
+  subtypeCache = new Relations();
+}
 function eqFunctionAnnotations(t1, t2) {
   const t1Annotations = new Set(t1.annotations);
   const t2Annotations = new Set(t2.annotations);
   if (t1Annotations.size !== t2Annotations.size) {
     return false;
   }
-  for (const a of t1Annotations) {
-    if (!t2Annotations.has(a))
+  for (const a2 of t1Annotations) {
+    if (!t2Annotations.has(a2))
       return false;
   }
   return true;
@@ -36794,6 +36779,64 @@ function subtype_(relations, t1, t2) {
   }
   return false;
 }
+const IDL = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  Bool,
+  BoolClass,
+  ConstructType,
+  Empty,
+  EmptyClass,
+  FixedIntClass,
+  FixedNatClass,
+  Float32,
+  Float64,
+  FloatClass,
+  Func,
+  FuncClass,
+  Int,
+  Int16,
+  Int32,
+  Int64,
+  Int8,
+  IntClass,
+  Nat,
+  Nat16,
+  Nat32,
+  Nat64,
+  Nat8,
+  NatClass,
+  Null,
+  NullClass,
+  Opt,
+  OptClass,
+  PrimitiveType,
+  Principal: Principal2,
+  PrincipalClass,
+  Rec,
+  RecClass,
+  Record,
+  RecordClass,
+  Reserved,
+  ReservedClass,
+  Service,
+  ServiceClass,
+  Text,
+  TextClass,
+  Tuple,
+  TupleClass,
+  Type,
+  Unknown,
+  UnknownClass,
+  Variant,
+  VariantClass,
+  Vec,
+  VecClass,
+  Visitor,
+  decode: decode$1,
+  encode: encode$1,
+  resetSubtypeCache,
+  subtype
+}, Symbol.toStringTag, { value: "Module" }));
 function uint8FromBufLike(bufLike) {
   if (!bufLike) {
     throw new Error("Input cannot be null or undefined");
@@ -36812,11 +36855,11 @@ function uint8FromBufLike(bufLike) {
   }
   return new Uint8Array(bufLike);
 }
-function uint8Equals(a, b) {
-  if (a.length !== b.length)
+function uint8Equals(a2, b2) {
+  if (a2.length !== b2.length)
     return false;
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] !== b[i])
+  for (let i = 0; i < a2.length; i++) {
+    if (a2[i] !== b2[i])
       return false;
   }
   return true;
@@ -36846,8 +36889,8 @@ const hashString = (value) => {
   const encoded = new TextEncoder().encode(value);
   return sha256(encoded);
 };
-function requestIdOf(request) {
-  return hashOfMap(request);
+function requestIdOf(request2) {
+  return hashOfMap(request2);
 }
 function hashOfMap(map) {
   const hashed = Object.entries(map).filter(([, value]) => value !== void 0).map(([key, value]) => {
@@ -36859,12 +36902,12 @@ function hashOfMap(map) {
   const sorted = traversed.sort(([k1], [k2]) => {
     return compare(k1, k2);
   });
-  const concatenated = concatBytes(...sorted.map((x) => concatBytes(...x)));
+  const concatenated = concatBytes(...sorted.map((x2) => concatBytes(...x2)));
   const result = sha256(concatenated);
   return result;
 }
 const IC_REQUEST_DOMAIN_SEPARATOR = new TextEncoder().encode("\nic-request");
-new TextEncoder().encode("\vic-response");
+const IC_RESPONSE_DOMAIN_SEPARATOR = new TextEncoder().encode("\vic-response");
 const IC_REQUEST_AUTH_DELEGATION_DOMAIN_SEPARATOR = new TextEncoder().encode("ic-request-auth-delegation");
 class SignIdentity {
   /**
@@ -36873,7 +36916,7 @@ class SignIdentity {
    */
   getPrincipal() {
     if (!this._principal) {
-      this._principal = Principal.selfAuthenticating(new Uint8Array(this.getPublicKey().toDer()));
+      this._principal = Principal$1.selfAuthenticating(new Uint8Array(this.getPublicKey().toDer()));
     }
     return this._principal;
   }
@@ -36883,8 +36926,8 @@ class SignIdentity {
    * anything, but must be serializable to CBOR.
    * @param request - internet computer request to transform
    */
-  async transformRequest(request) {
-    const { body, ...fields } = request;
+  async transformRequest(request2) {
+    const { body, ...fields } = request2;
     const requestId = requestIdOf(body);
     return {
       ...fields,
@@ -36898,18 +36941,462 @@ class SignIdentity {
 }
 class AnonymousIdentity {
   getPrincipal() {
-    return Principal.anonymous();
+    return Principal$1.anonymous();
   }
-  async transformRequest(request) {
+  async transformRequest(request2) {
     return {
-      ...request,
-      body: { content: request.body }
+      ...request2,
+      body: { content: request2.body }
     };
   }
 }
+class w extends Error {
+  constructor(n) {
+    super(n), this.name = "DecodingError";
+  }
+}
+const m = 55799, L = Symbol("CBOR_STOP_CODE");
+var g = /* @__PURE__ */ ((t) => (t[t.False = 20] = "False", t[t.True = 21] = "True", t[t.Null = 22] = "Null", t[t.Undefined = 23] = "Undefined", t[t.Break = 31] = "Break", t))(g || {}), c = /* @__PURE__ */ ((t) => (t[t.UnsignedInteger = 0] = "UnsignedInteger", t[t.NegativeInteger = 1] = "NegativeInteger", t[t.ByteString = 2] = "ByteString", t[t.TextString = 3] = "TextString", t[t.Array = 4] = "Array", t[t.Map = 5] = "Map", t[t.Tag = 6] = "Tag", t[t.Simple = 7] = "Simple", t))(c || {});
+const z = 23, Y = 255, G = 65535, P = 4294967295, H = BigInt("0xffffffffffffffff");
+var d = /* @__PURE__ */ ((t) => (t[t.Value = 23] = "Value", t[t.OneByte = 24] = "OneByte", t[t.TwoBytes = 25] = "TwoBytes", t[t.FourBytes = 26] = "FourBytes", t[t.EightBytes = 27] = "EightBytes", t[t.Indefinite = 31] = "Indefinite", t))(d || {});
+const h = false;
+function W(t) {
+  return t == null;
+}
+function R(t, n) {
+  const e = new Uint8Array(n);
+  return e.set(t), e;
+}
+const K = new TextDecoder();
+function Z(t) {
+  return (t & 224) >> 5;
+}
+function q(t) {
+  return t & 31;
+}
+let A = new Uint8Array(), y, a = 0;
+function ut(t, n) {
+  A = t, a = 0;
+  const e = B();
+  return (n == null ? void 0 : n(e)) ?? e;
+}
+function B(t) {
+  const [n, e] = N();
+  switch (n) {
+    case c.UnsignedInteger:
+      return E(e);
+    case c.NegativeInteger:
+      return j(e);
+    case c.ByteString:
+      return $(e);
+    case c.TextString:
+      return F(e);
+    case c.Array:
+      return J(e);
+    case c.Map:
+      return b(e);
+    case c.Tag:
+      return M(e);
+    case c.Simple:
+      return Q(e);
+  }
+  throw new w(`Unsupported major type: ${n}`);
+}
+function N() {
+  const t = A.at(a);
+  if (W(t))
+    throw new w("Provided CBOR data is empty");
+  const n = Z(t), e = q(t);
+  return a++, [n, e];
+}
+function J(t, n) {
+  const e = E(t);
+  if (e === 1 / 0) {
+    const u = [];
+    let f = B();
+    for (; f !== L; )
+      u.push(f), f = B();
+    return u;
+  }
+  const i = new Array(e);
+  for (let u = 0; u < e; u++) {
+    const f = B();
+    i[u] = f;
+  }
+  return i;
+}
+function Q(t) {
+  switch (t) {
+    case g.False:
+      return false;
+    case g.True:
+      return true;
+    case g.Null:
+      return null;
+    case g.Undefined:
+      return;
+    case g.Break:
+      return L;
+  }
+  throw new w(`Unrecognized simple type: ${t.toString(2)}`);
+}
+function b(t, n) {
+  const e = E(t), i = {};
+  if (e === 1 / 0) {
+    let [u, f] = N();
+    for (; u !== c.Simple && f !== g.Break; ) {
+      const l = F(f), U = B();
+      i[l] = U, [u, f] = N();
+    }
+    return i;
+  }
+  for (let u = 0; u < e; u++) {
+    const [f, l] = N();
+    if (f !== c.TextString)
+      throw new w("Map keys must be text strings");
+    const U = F(l), D = B();
+    i[U] = D;
+  }
+  return i;
+}
+function E(t) {
+  if (t <= d.Value)
+    return t;
+  switch (y = new DataView(A.buffer, A.byteOffset + a), t) {
+    case d.OneByte:
+      return a++, y.getUint8(0);
+    case d.TwoBytes:
+      return a += 2, y.getUint16(0, h);
+    case d.FourBytes:
+      return a += 4, y.getUint32(0, h);
+    case d.EightBytes:
+      return a += 8, y.getBigUint64(0, h);
+    case d.Indefinite:
+      return 1 / 0;
+    default:
+      throw new w(`Unsupported integer info: ${t.toString(2)}`);
+  }
+}
+function j(t) {
+  const n = E(t);
+  return typeof n == "number" ? -1 - n : -1n - n;
+}
+function $(t) {
+  const n = E(t);
+  if (n > Number.MAX_SAFE_INTEGER)
+    throw new w("Byte length is too large");
+  const e = Number(n);
+  return a += e, A.slice(a - e, a);
+}
+function F(t) {
+  const n = $(t);
+  return K.decode(n);
+}
+function M(t, n) {
+  const e = E(t);
+  if (e === m)
+    return B();
+  throw new w(`Unsupported tag: ${e}.`);
+}
+class x extends Error {
+  constructor(n) {
+    super(n), this.name = "SerializationError";
+  }
+}
+const p = 2 * 1024, C = 100, v = new TextEncoder();
+function S(t) {
+  return t << 5;
+}
+let o = new Uint8Array(p), r = new DataView(o.buffer), s = 0, O = [];
+function dt(t, n) {
+  s = 0;
+  const e = (n == null ? void 0 : n(t)) ?? t;
+  return it(m, e, n), o.slice(0, s);
+}
+function _(t, n) {
+  if (s > o.length - C && (o = R(o, o.length * 2), r = new DataView(o.buffer)), t === false || t === true || t === null || t === void 0) {
+    et(t);
+    return;
+  }
+  if (typeof t == "number" || typeof t == "bigint") {
+    ft(t);
+    return;
+  }
+  if (typeof t == "string") {
+    X(t);
+    return;
+  }
+  if (t instanceof Uint8Array) {
+    V(t);
+    return;
+  }
+  if (t instanceof ArrayBuffer) {
+    V(new Uint8Array(t));
+    return;
+  }
+  if (Array.isArray(t)) {
+    tt(t, n);
+    return;
+  }
+  if (typeof t == "object") {
+    nt(t, n);
+    return;
+  }
+  throw new x(`Unsupported type: ${typeof t}`);
+}
+function tt(t, n) {
+  I(c.Array, t.length), t.forEach((e, i) => {
+    _((n == null ? void 0 : n(e, i.toString())) ?? e, n);
+  });
+}
+function nt(t, n) {
+  O = Object.entries(t), I(c.Map, O.length), O.forEach(([e, i]) => {
+    X(e), _((n == null ? void 0 : n(i, e)) ?? i, n);
+  });
+}
+function I(t, n) {
+  if (n <= z) {
+    r.setUint8(
+      s++,
+      S(t) | Number(n)
+    );
+    return;
+  }
+  if (n <= Y) {
+    r.setUint8(
+      s++,
+      S(t) | d.OneByte
+    ), r.setUint8(s, Number(n)), s += 1;
+    return;
+  }
+  if (n <= G) {
+    r.setUint8(
+      s++,
+      S(t) | d.TwoBytes
+    ), r.setUint16(s, Number(n), h), s += 2;
+    return;
+  }
+  if (n <= P) {
+    r.setUint8(
+      s++,
+      S(t) | d.FourBytes
+    ), r.setUint32(s, Number(n), h), s += 4;
+    return;
+  }
+  if (n <= H) {
+    r.setUint8(
+      s++,
+      S(t) | d.EightBytes
+    ), r.setBigUint64(s, BigInt(n), h), s += 8;
+    return;
+  }
+  throw new x(`Value too large to encode: ${n}`);
+}
+function et(t) {
+  I(c.Simple, st(t));
+}
+function st(t) {
+  if (t === false)
+    return g.False;
+  if (t === true)
+    return g.True;
+  if (t === null)
+    return g.Null;
+  if (t === void 0)
+    return g.Undefined;
+  throw new x(`Unrecognized simple value: ${t.toString()}`);
+}
+function k(t, n) {
+  I(t, n.length), s > o.length - n.length && (o = R(o, o.length + n.length), r = new DataView(o.buffer)), o.set(n, s), s += n.length;
+}
+function T(t, n) {
+  I(t, n);
+}
+function ct(t) {
+  T(c.UnsignedInteger, t);
+}
+function ot(t) {
+  T(
+    c.NegativeInteger,
+    typeof t == "bigint" ? -1n - t : -1 - t
+  );
+}
+function ft(t) {
+  t >= 0 ? ct(t) : ot(t);
+}
+function X(t) {
+  k(c.TextString, v.encode(t));
+}
+function V(t) {
+  k(c.ByteString, t);
+}
+function it(t, n, e) {
+  I(c.Tag, t), _(n, e);
+}
+function hasCborValueMethod(value) {
+  return typeof value === "object" && value !== null && "toCborValue" in value;
+}
+function encode(value) {
+  try {
+    return dt(value, (value2) => {
+      if (Principal$1.isPrincipal(value2)) {
+        return value2.toUint8Array();
+      }
+      if (Expiry.isExpiry(value2)) {
+        return value2.toBigInt();
+      }
+      if (hasCborValueMethod(value2)) {
+        return value2.toCborValue();
+      }
+      return value2;
+    });
+  } catch (error) {
+    throw InputError.fromCode(new CborEncodeErrorCode(error, value));
+  }
+}
+function decode(input) {
+  try {
+    return ut(input);
+  } catch (error) {
+    throw InputError.fromCode(new CborDecodeErrorCode(error, input));
+  }
+}
+const randomNumber = () => {
+  if (typeof window !== "undefined" && !!window.crypto && !!window.crypto.getRandomValues) {
+    const array = new Uint32Array(1);
+    window.crypto.getRandomValues(array);
+    return array[0];
+  }
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    const array = new Uint32Array(1);
+    crypto.getRandomValues(array);
+    return array[0];
+  }
+  if (typeof crypto !== "undefined" && crypto.randomInt) {
+    return crypto.randomInt(0, 4294967295);
+  }
+  return Math.floor(Math.random() * 4294967295);
+};
+var Endpoint;
+(function(Endpoint2) {
+  Endpoint2["Query"] = "read";
+  Endpoint2["ReadState"] = "read_state";
+  Endpoint2["Call"] = "call";
+})(Endpoint || (Endpoint = {}));
+var SubmitRequestType;
+(function(SubmitRequestType2) {
+  SubmitRequestType2["Call"] = "call";
+})(SubmitRequestType || (SubmitRequestType = {}));
+var ReadRequestType;
+(function(ReadRequestType2) {
+  ReadRequestType2["Query"] = "query";
+  ReadRequestType2["ReadState"] = "read_state";
+})(ReadRequestType || (ReadRequestType = {}));
+function makeNonce() {
+  const buffer = new ArrayBuffer(16);
+  const view = new DataView(buffer);
+  const rand1 = randomNumber();
+  const rand2 = randomNumber();
+  const rand3 = randomNumber();
+  const rand4 = randomNumber();
+  view.setUint32(0, rand1);
+  view.setUint32(4, rand2);
+  view.setUint32(8, rand3);
+  view.setUint32(12, rand4);
+  return Object.assign(new Uint8Array(buffer), { __nonce__: void 0 });
+}
+const JSON_KEY_EXPIRY = "__expiry__";
+const SECONDS_TO_MILLISECONDS = BigInt(1e3);
+const MILLISECONDS_TO_NANOSECONDS = BigInt(1e6);
+const MINUTES_TO_SECONDS = BigInt(60);
+const EXPIRY_DELTA_THRESHOLD_MILLISECONDS = BigInt(90) * SECONDS_TO_MILLISECONDS;
+function roundMillisToSeconds(millis) {
+  return millis / SECONDS_TO_MILLISECONDS;
+}
+function roundMillisToMinutes(millis) {
+  return roundMillisToSeconds(millis) / MINUTES_TO_SECONDS;
+}
+class Expiry {
+  constructor(__expiry__) {
+    this.__expiry__ = __expiry__;
+    this._isExpiry = true;
+  }
+  /**
+   * Creates an Expiry object from a delta in milliseconds.
+   * If the delta is less than 90 seconds, the expiry is rounded down to the nearest second.
+   * Otherwise, the expiry is rounded down to the nearest minute.
+   * @param deltaInMs The milliseconds to add to the current time.
+   * @param clockDriftMs The milliseconds to add to the current time, typically the clock drift between IC network clock and the client's clock. Defaults to `0` if not provided.
+   * @returns {Expiry} The constructed Expiry object.
+   */
+  static fromDeltaInMilliseconds(deltaInMs, clockDriftMs = 0) {
+    const deltaMs = BigInt(deltaInMs);
+    const expiryMs = BigInt(Date.now()) + deltaMs + BigInt(clockDriftMs);
+    let roundedExpirySeconds;
+    if (deltaMs < EXPIRY_DELTA_THRESHOLD_MILLISECONDS) {
+      roundedExpirySeconds = roundMillisToSeconds(expiryMs);
+    } else {
+      const roundedExpiryMinutes = roundMillisToMinutes(expiryMs);
+      roundedExpirySeconds = roundedExpiryMinutes * MINUTES_TO_SECONDS;
+    }
+    return new Expiry(roundedExpirySeconds * SECONDS_TO_MILLISECONDS * MILLISECONDS_TO_NANOSECONDS);
+  }
+  toBigInt() {
+    return this.__expiry__;
+  }
+  toHash() {
+    return lebEncode(this.__expiry__);
+  }
+  toString() {
+    return this.__expiry__.toString();
+  }
+  /**
+   * Serializes to JSON
+   * @returns {JsonnableExpiry} a JSON object with a single key, {@link JSON_KEY_EXPIRY}, whose value is the expiry as a string
+   */
+  toJSON() {
+    return { [JSON_KEY_EXPIRY]: this.toString() };
+  }
+  /**
+   * Deserializes a {@link JsonnableExpiry} object from a JSON string.
+   * @param input The JSON string to deserialize.
+   * @returns {Expiry} The deserialized Expiry object.
+   */
+  static fromJSON(input) {
+    const obj = JSON.parse(input);
+    if (obj[JSON_KEY_EXPIRY]) {
+      try {
+        const expiry = BigInt(obj[JSON_KEY_EXPIRY]);
+        return new Expiry(expiry);
+      } catch (error) {
+        throw new InputError(new ExpiryJsonDeserializeErrorCode(`Not a valid BigInt: ${error}`));
+      }
+    }
+    throw new InputError(new ExpiryJsonDeserializeErrorCode(`The input does not contain the key ${JSON_KEY_EXPIRY}`));
+  }
+  static isExpiry(other) {
+    return other instanceof Expiry || typeof other === "object" && other !== null && "_isExpiry" in other && other["_isExpiry"] === true && "__expiry__" in other && typeof other["__expiry__"] === "bigint";
+  }
+}
+function makeNonceTransform(nonceFn = makeNonce) {
+  return async (request2) => {
+    const headers = request2.request.headers;
+    request2.request.headers = headers;
+    if (request2.endpoint === Endpoint.Call) {
+      request2.body.nonce = nonceFn();
+    }
+  };
+}
+function httpHeadersTransform(headers) {
+  const headerFields = [];
+  headers.forEach((value, key) => {
+    headerFields.push([key, value]);
+  });
+  return headerFields;
+}
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-const _0n$3 = /* @__PURE__ */ BigInt(0);
-const _1n$4 = /* @__PURE__ */ BigInt(1);
+const _0n$7 = /* @__PURE__ */ BigInt(0);
+const _1n$8 = /* @__PURE__ */ BigInt(1);
 function _abool2(value, title = "") {
   if (typeof value !== "boolean") {
     const prefix2 = title && `"${title}"`;
@@ -36932,7 +37419,7 @@ function _abytes2(value, length, title = "") {
 function hexToNumber(hex2) {
   if (typeof hex2 !== "string")
     throw new Error("hex string expected, got " + typeof hex2);
-  return hex2 === "" ? _0n$3 : BigInt("0x" + hex2);
+  return hex2 === "" ? _0n$7 : BigInt("0x" + hex2);
 }
 function bytesToNumberBE(bytes) {
   return hexToNumber(bytesToHex(bytes));
@@ -36968,7 +37455,7 @@ function ensureBytes(title, hex2, expectedLength) {
 function copyBytes(bytes) {
   return Uint8Array.from(bytes);
 }
-const isPosBig = (n) => typeof n === "bigint" && _0n$3 <= n;
+const isPosBig = (n) => typeof n === "bigint" && _0n$7 <= n;
 function inRange(n, min, max) {
   return isPosBig(n) && isPosBig(min) && isPosBig(max) && min <= n && n < max;
 }
@@ -36978,11 +37465,17 @@ function aInRange(title, n, min, max) {
 }
 function bitLen(n) {
   let len;
-  for (len = 0; n > _0n$3; n >>= _1n$4, len += 1)
+  for (len = 0; n > _0n$7; n >>= _1n$8, len += 1)
     ;
   return len;
 }
-const bitMask = (n) => (_1n$4 << BigInt(n)) - _1n$4;
+function bitGet(n, pos) {
+  return n >> BigInt(pos) & _1n$8;
+}
+const bitMask = (n) => (_1n$8 << BigInt(n)) - _1n$8;
+function isHash(val) {
+  return typeof val === "function" && Number.isSafeInteger(val.outputLen);
+}
 function _validateObject(object, fields, optFields = {}) {
   if (!object || typeof object !== "object")
     throw new Error("expected valid options object");
@@ -36994,9 +37487,12 @@ function _validateObject(object, fields, optFields = {}) {
     if (current !== expectedType || val === null)
       throw new Error(`param "${fieldName}" is invalid: expected ${expectedType}, got ${current}`);
   }
-  Object.entries(fields).forEach(([k, v]) => checkField(k, v, false));
-  Object.entries(optFields).forEach(([k, v]) => checkField(k, v, true));
+  Object.entries(fields).forEach(([k2, v2]) => checkField(k2, v2, false));
+  Object.entries(optFields).forEach(([k2, v2]) => checkField(k2, v2, true));
 }
+const notImplemented = () => {
+  throw new Error("not implemented");
+};
 function memoized(fn) {
   const map = /* @__PURE__ */ new WeakMap();
   return (arg, ...args) => {
@@ -37009,141 +37505,141 @@ function memoized(fn) {
   };
 }
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-const _0n$2 = BigInt(0), _1n$3 = BigInt(1), _2n$2 = /* @__PURE__ */ BigInt(2), _3n = /* @__PURE__ */ BigInt(3);
-const _4n = /* @__PURE__ */ BigInt(4), _5n$1 = /* @__PURE__ */ BigInt(5), _7n = /* @__PURE__ */ BigInt(7);
+const _0n$6 = BigInt(0), _1n$7 = BigInt(1), _2n$6 = /* @__PURE__ */ BigInt(2), _3n$4 = /* @__PURE__ */ BigInt(3);
+const _4n$2 = /* @__PURE__ */ BigInt(4), _5n$1 = /* @__PURE__ */ BigInt(5), _7n = /* @__PURE__ */ BigInt(7);
 const _8n$2 = /* @__PURE__ */ BigInt(8), _9n = /* @__PURE__ */ BigInt(9), _16n = /* @__PURE__ */ BigInt(16);
-function mod(a, b) {
-  const result = a % b;
-  return result >= _0n$2 ? result : b + result;
+function mod(a2, b2) {
+  const result = a2 % b2;
+  return result >= _0n$6 ? result : b2 + result;
 }
-function pow2(x, power, modulo) {
-  let res = x;
-  while (power-- > _0n$2) {
+function pow2(x2, power, modulo) {
+  let res = x2;
+  while (power-- > _0n$6) {
     res *= res;
     res %= modulo;
   }
   return res;
 }
 function invert(number2, modulo) {
-  if (number2 === _0n$2)
+  if (number2 === _0n$6)
     throw new Error("invert: expected non-zero number");
-  if (modulo <= _0n$2)
+  if (modulo <= _0n$6)
     throw new Error("invert: expected positive modulus, got " + modulo);
-  let a = mod(number2, modulo);
-  let b = modulo;
-  let x = _0n$2, u = _1n$3;
-  while (a !== _0n$2) {
-    const q = b / a;
-    const r2 = b % a;
-    const m = x - u * q;
-    b = a, a = r2, x = u, u = m;
+  let a2 = mod(number2, modulo);
+  let b2 = modulo;
+  let x2 = _0n$6, u = _1n$7;
+  while (a2 !== _0n$6) {
+    const q2 = b2 / a2;
+    const r2 = b2 % a2;
+    const m2 = x2 - u * q2;
+    b2 = a2, a2 = r2, x2 = u, u = m2;
   }
-  const gcd = b;
-  if (gcd !== _1n$3)
+  const gcd = b2;
+  if (gcd !== _1n$7)
     throw new Error("invert: does not exist");
-  return mod(x, modulo);
+  return mod(x2, modulo);
 }
-function assertIsSquare(Fp2, root2, n) {
-  if (!Fp2.eql(Fp2.sqr(root2), n))
+function assertIsSquare(Fp3, root2, n) {
+  if (!Fp3.eql(Fp3.sqr(root2), n))
     throw new Error("Cannot find square root");
 }
-function sqrt3mod4(Fp2, n) {
-  const p1div4 = (Fp2.ORDER + _1n$3) / _4n;
-  const root2 = Fp2.pow(n, p1div4);
-  assertIsSquare(Fp2, root2, n);
+function sqrt3mod4(Fp3, n) {
+  const p1div4 = (Fp3.ORDER + _1n$7) / _4n$2;
+  const root2 = Fp3.pow(n, p1div4);
+  assertIsSquare(Fp3, root2, n);
   return root2;
 }
-function sqrt5mod8(Fp2, n) {
-  const p5div8 = (Fp2.ORDER - _5n$1) / _8n$2;
-  const n2 = Fp2.mul(n, _2n$2);
-  const v = Fp2.pow(n2, p5div8);
-  const nv = Fp2.mul(n, v);
-  const i = Fp2.mul(Fp2.mul(nv, _2n$2), v);
-  const root2 = Fp2.mul(nv, Fp2.sub(i, Fp2.ONE));
-  assertIsSquare(Fp2, root2, n);
+function sqrt5mod8(Fp3, n) {
+  const p5div8 = (Fp3.ORDER - _5n$1) / _8n$2;
+  const n2 = Fp3.mul(n, _2n$6);
+  const v2 = Fp3.pow(n2, p5div8);
+  const nv = Fp3.mul(n, v2);
+  const i = Fp3.mul(Fp3.mul(nv, _2n$6), v2);
+  const root2 = Fp3.mul(nv, Fp3.sub(i, Fp3.ONE));
+  assertIsSquare(Fp3, root2, n);
   return root2;
 }
-function sqrt9mod16(P) {
-  const Fp_ = Field(P);
-  const tn = tonelliShanks(P);
+function sqrt9mod16(P2) {
+  const Fp_ = Field(P2);
+  const tn = tonelliShanks(P2);
   const c1 = tn(Fp_, Fp_.neg(Fp_.ONE));
   const c2 = tn(Fp_, c1);
   const c3 = tn(Fp_, Fp_.neg(c1));
-  const c4 = (P + _7n) / _16n;
-  return (Fp2, n) => {
-    let tv1 = Fp2.pow(n, c4);
-    let tv2 = Fp2.mul(tv1, c1);
-    const tv3 = Fp2.mul(tv1, c2);
-    const tv4 = Fp2.mul(tv1, c3);
-    const e1 = Fp2.eql(Fp2.sqr(tv2), n);
-    const e2 = Fp2.eql(Fp2.sqr(tv3), n);
-    tv1 = Fp2.cmov(tv1, tv2, e1);
-    tv2 = Fp2.cmov(tv4, tv3, e2);
-    const e3 = Fp2.eql(Fp2.sqr(tv2), n);
-    const root2 = Fp2.cmov(tv1, tv2, e3);
-    assertIsSquare(Fp2, root2, n);
+  const c4 = (P2 + _7n) / _16n;
+  return (Fp3, n) => {
+    let tv1 = Fp3.pow(n, c4);
+    let tv2 = Fp3.mul(tv1, c1);
+    const tv3 = Fp3.mul(tv1, c2);
+    const tv4 = Fp3.mul(tv1, c3);
+    const e1 = Fp3.eql(Fp3.sqr(tv2), n);
+    const e2 = Fp3.eql(Fp3.sqr(tv3), n);
+    tv1 = Fp3.cmov(tv1, tv2, e1);
+    tv2 = Fp3.cmov(tv4, tv3, e2);
+    const e3 = Fp3.eql(Fp3.sqr(tv2), n);
+    const root2 = Fp3.cmov(tv1, tv2, e3);
+    assertIsSquare(Fp3, root2, n);
     return root2;
   };
 }
-function tonelliShanks(P) {
-  if (P < _3n)
+function tonelliShanks(P2) {
+  if (P2 < _3n$4)
     throw new Error("sqrt is not defined for small field");
-  let Q = P - _1n$3;
-  let S = 0;
-  while (Q % _2n$2 === _0n$2) {
-    Q /= _2n$2;
-    S++;
+  let Q2 = P2 - _1n$7;
+  let S2 = 0;
+  while (Q2 % _2n$6 === _0n$6) {
+    Q2 /= _2n$6;
+    S2++;
   }
-  let Z = _2n$2;
-  const _Fp = Field(P);
-  while (FpLegendre(_Fp, Z) === 1) {
-    if (Z++ > 1e3)
+  let Z2 = _2n$6;
+  const _Fp = Field(P2);
+  while (FpLegendre(_Fp, Z2) === 1) {
+    if (Z2++ > 1e3)
       throw new Error("Cannot find square root: probably non-prime P");
   }
-  if (S === 1)
+  if (S2 === 1)
     return sqrt3mod4;
-  let cc = _Fp.pow(Z, Q);
-  const Q1div2 = (Q + _1n$3) / _2n$2;
-  return function tonelliSlow(Fp2, n) {
-    if (Fp2.is0(n))
+  let cc = _Fp.pow(Z2, Q2);
+  const Q1div2 = (Q2 + _1n$7) / _2n$6;
+  return function tonelliSlow(Fp3, n) {
+    if (Fp3.is0(n))
       return n;
-    if (FpLegendre(Fp2, n) !== 1)
+    if (FpLegendre(Fp3, n) !== 1)
       throw new Error("Cannot find square root");
-    let M = S;
-    let c = Fp2.mul(Fp2.ONE, cc);
-    let t = Fp2.pow(n, Q);
-    let R = Fp2.pow(n, Q1div2);
-    while (!Fp2.eql(t, Fp2.ONE)) {
-      if (Fp2.is0(t))
-        return Fp2.ZERO;
+    let M2 = S2;
+    let c2 = Fp3.mul(Fp3.ONE, cc);
+    let t = Fp3.pow(n, Q2);
+    let R2 = Fp3.pow(n, Q1div2);
+    while (!Fp3.eql(t, Fp3.ONE)) {
+      if (Fp3.is0(t))
+        return Fp3.ZERO;
       let i = 1;
-      let t_tmp = Fp2.sqr(t);
-      while (!Fp2.eql(t_tmp, Fp2.ONE)) {
+      let t_tmp = Fp3.sqr(t);
+      while (!Fp3.eql(t_tmp, Fp3.ONE)) {
         i++;
-        t_tmp = Fp2.sqr(t_tmp);
-        if (i === M)
+        t_tmp = Fp3.sqr(t_tmp);
+        if (i === M2)
           throw new Error("Cannot find square root");
       }
-      const exponent = _1n$3 << BigInt(M - i - 1);
-      const b = Fp2.pow(c, exponent);
-      M = i;
-      c = Fp2.sqr(b);
-      t = Fp2.mul(t, c);
-      R = Fp2.mul(R, b);
+      const exponent = _1n$7 << BigInt(M2 - i - 1);
+      const b2 = Fp3.pow(c2, exponent);
+      M2 = i;
+      c2 = Fp3.sqr(b2);
+      t = Fp3.mul(t, c2);
+      R2 = Fp3.mul(R2, b2);
     }
-    return R;
+    return R2;
   };
 }
-function FpSqrt(P) {
-  if (P % _4n === _3n)
+function FpSqrt(P2) {
+  if (P2 % _4n$2 === _3n$4)
     return sqrt3mod4;
-  if (P % _8n$2 === _5n$1)
+  if (P2 % _8n$2 === _5n$1)
     return sqrt5mod8;
-  if (P % _16n === _9n)
-    return sqrt9mod16(P);
-  return tonelliShanks(P);
+  if (P2 % _16n === _9n)
+    return sqrt9mod16(P2);
+  return tonelliShanks(P2);
 }
-const isNegativeLE = (num, modulo) => (mod(num, modulo) & _1n$3) === _1n$3;
+const isNegativeLE = (num, modulo) => (mod(num, modulo) & _1n$7) === _1n$7;
 const FIELD_FIELDS = [
   "create",
   "isValid",
@@ -37177,46 +37673,46 @@ function validateField(field) {
   _validateObject(field, opts);
   return field;
 }
-function FpPow(Fp2, num, power) {
-  if (power < _0n$2)
+function FpPow(Fp3, num, power) {
+  if (power < _0n$6)
     throw new Error("invalid exponent, negatives unsupported");
-  if (power === _0n$2)
-    return Fp2.ONE;
-  if (power === _1n$3)
+  if (power === _0n$6)
+    return Fp3.ONE;
+  if (power === _1n$7)
     return num;
-  let p = Fp2.ONE;
-  let d = num;
-  while (power > _0n$2) {
-    if (power & _1n$3)
-      p = Fp2.mul(p, d);
-    d = Fp2.sqr(d);
-    power >>= _1n$3;
+  let p2 = Fp3.ONE;
+  let d2 = num;
+  while (power > _0n$6) {
+    if (power & _1n$7)
+      p2 = Fp3.mul(p2, d2);
+    d2 = Fp3.sqr(d2);
+    power >>= _1n$7;
   }
-  return p;
+  return p2;
 }
-function FpInvertBatch(Fp2, nums, passZero = false) {
-  const inverted = new Array(nums.length).fill(passZero ? Fp2.ZERO : void 0);
+function FpInvertBatch(Fp3, nums, passZero = false) {
+  const inverted = new Array(nums.length).fill(passZero ? Fp3.ZERO : void 0);
   const multipliedAcc = nums.reduce((acc, num, i) => {
-    if (Fp2.is0(num))
+    if (Fp3.is0(num))
       return acc;
     inverted[i] = acc;
-    return Fp2.mul(acc, num);
-  }, Fp2.ONE);
-  const invertedAcc = Fp2.inv(multipliedAcc);
+    return Fp3.mul(acc, num);
+  }, Fp3.ONE);
+  const invertedAcc = Fp3.inv(multipliedAcc);
   nums.reduceRight((acc, num, i) => {
-    if (Fp2.is0(num))
+    if (Fp3.is0(num))
       return acc;
-    inverted[i] = Fp2.mul(acc, inverted[i]);
-    return Fp2.mul(acc, num);
+    inverted[i] = Fp3.mul(acc, inverted[i]);
+    return Fp3.mul(acc, num);
   }, invertedAcc);
   return inverted;
 }
-function FpLegendre(Fp2, n) {
-  const p1mod2 = (Fp2.ORDER - _1n$3) / _2n$2;
-  const powered = Fp2.pow(n, p1mod2);
-  const yes = Fp2.eql(powered, Fp2.ONE);
-  const zero = Fp2.eql(powered, Fp2.ZERO);
-  const no = Fp2.eql(powered, Fp2.neg(Fp2.ONE));
+function FpLegendre(Fp3, n) {
+  const p1mod2 = (Fp3.ORDER - _1n$7) / _2n$6;
+  const powered = Fp3.pow(n, p1mod2);
+  const yes = Fp3.eql(powered, Fp3.ONE);
+  const zero = Fp3.eql(powered, Fp3.ZERO);
+  const no = Fp3.eql(powered, Fp3.neg(Fp3.ONE));
   if (!yes && !zero && !no)
     throw new Error("invalid Legendre symbol result");
   return yes ? 1 : zero ? 0 : -1;
@@ -37229,7 +37725,7 @@ function nLength(n, nBitLength) {
   return { nBitLength: _nBitLength, nByteLength };
 }
 function Field(ORDER, bitLenOrOpts, isLE = false, opts = {}) {
-  if (ORDER <= _0n$2)
+  if (ORDER <= _0n$6)
     throw new Error("invalid field: expected ORDER > 0, got " + ORDER);
   let _nbitLength = void 0;
   let _sqrt = void 0;
@@ -37264,19 +37760,19 @@ function Field(ORDER, bitLenOrOpts, isLE = false, opts = {}) {
     BITS,
     BYTES,
     MASK: bitMask(BITS),
-    ZERO: _0n$2,
-    ONE: _1n$3,
+    ZERO: _0n$6,
+    ONE: _1n$7,
     allowedLengths,
     create: (num) => mod(num, ORDER),
     isValid: (num) => {
       if (typeof num !== "bigint")
         throw new Error("invalid field element: expected bigint, got " + typeof num);
-      return _0n$2 <= num && num < ORDER;
+      return _0n$6 <= num && num < ORDER;
     },
-    is0: (num) => num === _0n$2,
+    is0: (num) => num === _0n$6,
     // is valid and invertible
     isValidNot0: (num) => !f.is0(num) && f.isValid(num),
-    isOdd: (num) => (num & _1n$3) === _1n$3,
+    isOdd: (num) => (num & _1n$7) === _1n$7,
     neg: (num) => mod(-num, ORDER),
     eql: (lhs, rhs) => lhs === rhs,
     sqr: (num) => mod(num * num, ORDER),
@@ -37321,32 +37817,52 @@ function Field(ORDER, bitLenOrOpts, isLE = false, opts = {}) {
     invertBatch: (lst) => FpInvertBatch(f, lst),
     // We can't move this out because Fp6, Fp12 implement it
     // and it's unclear what to return in there.
-    cmov: (a, b, c) => c ? b : a
+    cmov: (a2, b2, c2) => c2 ? b2 : a2
   });
   return Object.freeze(f);
 }
+function getFieldBytesLength(fieldOrder) {
+  if (typeof fieldOrder !== "bigint")
+    throw new Error("field order must be bigint");
+  const bitLength = fieldOrder.toString(2).length;
+  return Math.ceil(bitLength / 8);
+}
+function getMinHashLength(fieldOrder) {
+  const length = getFieldBytesLength(fieldOrder);
+  return length + Math.ceil(length / 2);
+}
+function mapHashToField(key, fieldOrder, isLE = false) {
+  const len = key.length;
+  const fieldLen = getFieldBytesLength(fieldOrder);
+  const minLen = getMinHashLength(fieldOrder);
+  if (len < 16 || len < minLen || len > 1024)
+    throw new Error("expected " + minLen + "-1024 bytes of input, got " + len);
+  const num = isLE ? bytesToNumberLE(key) : bytesToNumberBE(key);
+  const reduced = mod(num, fieldOrder - _1n$7) + _1n$7;
+  return isLE ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
+}
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-const _0n$1 = BigInt(0);
-const _1n$2 = BigInt(1);
+const _0n$5 = BigInt(0);
+const _1n$6 = BigInt(1);
 function negateCt(condition, item) {
   const neg = item.negate();
   return condition ? neg : item;
 }
-function normalizeZ(c, points) {
-  const invertedZs = FpInvertBatch(c.Fp, points.map((p) => p.Z));
-  return points.map((p, i) => c.fromAffine(p.toAffine(invertedZs[i])));
+function normalizeZ(c2, points) {
+  const invertedZs = FpInvertBatch(c2.Fp, points.map((p2) => p2.Z));
+  return points.map((p2, i) => c2.fromAffine(p2.toAffine(invertedZs[i])));
 }
-function validateW(W, bits) {
-  if (!Number.isSafeInteger(W) || W <= 0 || W > bits)
-    throw new Error("invalid window size, expected [1.." + bits + "], got W=" + W);
+function validateW(W2, bits) {
+  if (!Number.isSafeInteger(W2) || W2 <= 0 || W2 > bits)
+    throw new Error("invalid window size, expected [1.." + bits + "], got W=" + W2);
 }
-function calcWOpts(W, scalarBits) {
-  validateW(W, scalarBits);
-  const windows = Math.ceil(scalarBits / W) + 1;
-  const windowSize = 2 ** (W - 1);
-  const maxNumber = 2 ** W;
-  const mask2 = bitMask(W);
-  const shiftBy = BigInt(W);
+function calcWOpts(W2, scalarBits) {
+  validateW(W2, scalarBits);
+  const windows = Math.ceil(scalarBits / W2) + 1;
+  const windowSize = 2 ** (W2 - 1);
+  const maxNumber = 2 ** W2;
+  const mask2 = bitMask(W2);
+  const shiftBy = BigInt(W2);
   return { windows, windowSize, mask: mask2, maxNumber, shiftBy };
 }
 function calcOffsets(n, window2, wOpts) {
@@ -37355,7 +37871,7 @@ function calcOffsets(n, window2, wOpts) {
   let nextN = n >> shiftBy;
   if (wbits > windowSize) {
     wbits -= maxNumber;
-    nextN += _1n$2;
+    nextN += _1n$6;
   }
   const offsetStart = window2 * windowSize;
   const offset = offsetStart + Math.abs(wbits) - 1;
@@ -37365,29 +37881,29 @@ function calcOffsets(n, window2, wOpts) {
   const offsetF = offsetStart;
   return { nextN, offset, isZero, isNeg, isNegF, offsetF };
 }
-function validateMSMPoints(points, c) {
+function validateMSMPoints(points, c2) {
   if (!Array.isArray(points))
     throw new Error("array expected");
-  points.forEach((p, i) => {
-    if (!(p instanceof c))
+  points.forEach((p2, i) => {
+    if (!(p2 instanceof c2))
       throw new Error("invalid point at index " + i);
   });
 }
 function validateMSMScalars(scalars, field) {
   if (!Array.isArray(scalars))
     throw new Error("array of scalars expected");
-  scalars.forEach((s, i) => {
-    if (!field.isValid(s))
+  scalars.forEach((s2, i) => {
+    if (!field.isValid(s2))
       throw new Error("invalid scalar at index " + i);
   });
 }
 const pointPrecomputes = /* @__PURE__ */ new WeakMap();
 const pointWindowSizes = /* @__PURE__ */ new WeakMap();
-function getW(P) {
-  return pointWindowSizes.get(P) || 1;
+function getW(P2) {
+  return pointWindowSizes.get(P2) || 1;
 }
 function assert0(n) {
-  if (n !== _0n$1)
+  if (n !== _0n$5)
     throw new Error("invalid wNAF");
 }
 class wNAF {
@@ -37399,15 +37915,15 @@ class wNAF {
     this.bits = bits;
   }
   // non-const time multiplication ladder
-  _unsafeLadder(elm, n, p = this.ZERO) {
-    let d = elm;
-    while (n > _0n$1) {
-      if (n & _1n$2)
-        p = p.add(d);
-      d = d.double();
-      n >>= _1n$2;
+  _unsafeLadder(elm, n, p2 = this.ZERO) {
+    let d2 = elm;
+    while (n > _0n$5) {
+      if (n & _1n$6)
+        p2 = p2.add(d2);
+      d2 = d2.double();
+      n >>= _1n$6;
     }
-    return p;
+    return p2;
   }
   /**
    * Creates a wNAF precomputation window. Used for caching.
@@ -37421,19 +37937,19 @@ class wNAF {
    * @param W window size
    * @returns precomputed point tables flattened to a single array
    */
-  precomputeWindow(point, W) {
-    const { windows, windowSize } = calcWOpts(W, this.bits);
+  precomputeWindow(point, W2) {
+    const { windows, windowSize } = calcWOpts(W2, this.bits);
     const points = [];
-    let p = point;
-    let base = p;
+    let p2 = point;
+    let base = p2;
     for (let window2 = 0; window2 < windows; window2++) {
-      base = p;
+      base = p2;
       points.push(base);
       for (let i = 1; i < windowSize; i++) {
-        base = base.add(p);
+        base = base.add(p2);
         points.push(base);
       }
-      p = base.double();
+      p2 = base.double();
     }
     return points;
   }
@@ -37443,33 +37959,33 @@ class wNAF {
    * https://github.com/paulmillr/noble-secp256k1/blob/47cb1669b6e506ad66b35fe7d76132ae97465da2/index.ts#L502-L541
    * @returns real and fake (for const-time) points
    */
-  wNAF(W, precomputes, n) {
+  wNAF(W2, precomputes, n) {
     if (!this.Fn.isValid(n))
       throw new Error("invalid scalar");
-    let p = this.ZERO;
+    let p2 = this.ZERO;
     let f = this.BASE;
-    const wo = calcWOpts(W, this.bits);
+    const wo = calcWOpts(W2, this.bits);
     for (let window2 = 0; window2 < wo.windows; window2++) {
       const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets(n, window2, wo);
       n = nextN;
       if (isZero) {
         f = f.add(negateCt(isNegF, precomputes[offsetF]));
       } else {
-        p = p.add(negateCt(isNeg, precomputes[offset]));
+        p2 = p2.add(negateCt(isNeg, precomputes[offset]));
       }
     }
     assert0(n);
-    return { p, f };
+    return { p: p2, f };
   }
   /**
    * Implements ec unsafe (non const-time) multiplication using precomputed tables and w-ary non-adjacent form.
    * @param acc accumulator point to add result of multiplication
    * @returns point
    */
-  wNAFUnsafe(W, precomputes, n, acc = this.ZERO) {
-    const wo = calcWOpts(W, this.bits);
+  wNAFUnsafe(W2, precomputes, n, acc = this.ZERO) {
+    const wo = calcWOpts(W2, this.bits);
     for (let window2 = 0; window2 < wo.windows; window2++) {
-      if (n === _0n$1)
+      if (n === _0n$5)
         break;
       const { nextN, offset, isZero, isNeg } = calcOffsets(n, window2, wo);
       n = nextN;
@@ -37483,11 +37999,11 @@ class wNAF {
     assert0(n);
     return acc;
   }
-  getPrecomputes(W, point, transform) {
+  getPrecomputes(W2, point, transform) {
     let comp = pointPrecomputes.get(point);
     if (!comp) {
-      comp = this.precomputeWindow(point, W);
-      if (W !== 1) {
+      comp = this.precomputeWindow(point, W2);
+      if (W2 !== 1) {
         if (typeof transform === "function")
           comp = transform(comp);
         pointPrecomputes.set(point, comp);
@@ -37496,35 +38012,50 @@ class wNAF {
     return comp;
   }
   cached(point, scalar, transform) {
-    const W = getW(point);
-    return this.wNAF(W, this.getPrecomputes(W, point, transform), scalar);
+    const W2 = getW(point);
+    return this.wNAF(W2, this.getPrecomputes(W2, point, transform), scalar);
   }
   unsafe(point, scalar, transform, prev) {
-    const W = getW(point);
-    if (W === 1)
+    const W2 = getW(point);
+    if (W2 === 1)
       return this._unsafeLadder(point, scalar, prev);
-    return this.wNAFUnsafe(W, this.getPrecomputes(W, point, transform), scalar, prev);
+    return this.wNAFUnsafe(W2, this.getPrecomputes(W2, point, transform), scalar, prev);
   }
   // We calculate precomputes for elliptic curve point multiplication
   // using windowed method. This specifies window size and
   // stores precomputed values. Usually only base point would be precomputed.
-  createCache(P, W) {
-    validateW(W, this.bits);
-    pointWindowSizes.set(P, W);
-    pointPrecomputes.delete(P);
+  createCache(P2, W2) {
+    validateW(W2, this.bits);
+    pointWindowSizes.set(P2, W2);
+    pointPrecomputes.delete(P2);
   }
   hasCache(elm) {
     return getW(elm) !== 1;
   }
 }
-function pippenger(c, fieldN, points, scalars) {
-  validateMSMPoints(points, c);
+function mulEndoUnsafe(Point, point, k1, k2) {
+  let acc = point;
+  let p1 = Point.ZERO;
+  let p2 = Point.ZERO;
+  while (k1 > _0n$5 || k2 > _0n$5) {
+    if (k1 & _1n$6)
+      p1 = p1.add(acc);
+    if (k2 & _1n$6)
+      p2 = p2.add(acc);
+    acc = acc.double();
+    k1 >>= _1n$6;
+    k2 >>= _1n$6;
+  }
+  return { p1, p2 };
+}
+function pippenger(c2, fieldN, points, scalars) {
+  validateMSMPoints(points, c2);
   validateMSMScalars(scalars, fieldN);
   const plength = points.length;
   const slength = scalars.length;
   if (plength !== slength)
     throw new Error("arrays of points and scalars must have equal length");
-  const zero = c.ZERO;
+  const zero = c2.ZERO;
   const wbits = bitLen(BigInt(plength));
   let windowSize = 1;
   if (wbits > 12)
@@ -37539,19 +38070,19 @@ function pippenger(c, fieldN, points, scalars) {
   let sum = zero;
   for (let i = lastBits; i >= 0; i -= windowSize) {
     buckets.fill(zero);
-    for (let j = 0; j < slength; j++) {
-      const scalar = scalars[j];
+    for (let j2 = 0; j2 < slength; j2++) {
+      const scalar = scalars[j2];
       const wbits2 = Number(scalar >> BigInt(i) & MASK);
-      buckets[wbits2] = buckets[wbits2].add(points[j]);
+      buckets[wbits2] = buckets[wbits2].add(points[j2]);
     }
     let resI = zero;
-    for (let j = buckets.length - 1, sumI = zero; j > 0; j--) {
-      sumI = sumI.add(buckets[j]);
+    for (let j2 = buckets.length - 1, sumI = zero; j2 > 0; j2--) {
+      sumI = sumI.add(buckets[j2]);
       resI = resI.add(sumI);
     }
     sum = sum.add(resI);
     if (i !== 0)
-      for (let j = 0; j < windowSize; j++)
+      for (let j2 = 0; j2 < windowSize; j2++)
         sum = sum.double();
   }
   return sum;
@@ -37571,47 +38102,3032 @@ function _createCurveFields(type, CURVE, curveOpts = {}, FpFnLE) {
     FpFnLE = type === "edwards";
   if (!CURVE || typeof CURVE !== "object")
     throw new Error(`expected valid ${type} CURVE object`);
-  for (const p of ["p", "n", "h"]) {
-    const val = CURVE[p];
-    if (!(typeof val === "bigint" && val > _0n$1))
-      throw new Error(`CURVE.${p} must be positive bigint`);
+  for (const p2 of ["p", "n", "h"]) {
+    const val = CURVE[p2];
+    if (!(typeof val === "bigint" && val > _0n$5))
+      throw new Error(`CURVE.${p2} must be positive bigint`);
   }
-  const Fp2 = createField(CURVE.p, curveOpts.Fp, FpFnLE);
+  const Fp3 = createField(CURVE.p, curveOpts.Fp, FpFnLE);
   const Fn = createField(CURVE.n, curveOpts.Fn, FpFnLE);
-  const _b2 = "d";
-  const params = ["Gx", "Gy", "a", _b2];
-  for (const p of params) {
-    if (!Fp2.isValid(CURVE[p]))
-      throw new Error(`CURVE.${p} must be valid field element of CURVE.Fp`);
+  const _b3 = type === "weierstrass" ? "b" : "d";
+  const params = ["Gx", "Gy", "a", _b3];
+  for (const p2 of params) {
+    if (!Fp3.isValid(CURVE[p2]))
+      throw new Error(`CURVE.${p2} must be valid field element of CURVE.Fp`);
   }
   CURVE = Object.freeze(Object.assign({}, CURVE));
-  return { CURVE, Fp: Fp2, Fn };
+  return { CURVE, Fp: Fp3, Fn };
+}
+const os2ip = bytesToNumberBE;
+function i2osp(value, length) {
+  anum(value);
+  anum(length);
+  if (value < 0 || value >= 1 << 8 * length)
+    throw new Error("invalid I2OSP input: " + value);
+  const res = Array.from({ length }).fill(0);
+  for (let i = length - 1; i >= 0; i--) {
+    res[i] = value & 255;
+    value >>>= 8;
+  }
+  return new Uint8Array(res);
+}
+function strxor(a2, b2) {
+  const arr = new Uint8Array(a2.length);
+  for (let i = 0; i < a2.length; i++) {
+    arr[i] = a2[i] ^ b2[i];
+  }
+  return arr;
+}
+function anum(item) {
+  if (!Number.isSafeInteger(item))
+    throw new Error("number expected");
+}
+function normDST(DST) {
+  if (!isBytes(DST) && typeof DST !== "string")
+    throw new Error("DST must be Uint8Array or string");
+  return typeof DST === "string" ? utf8ToBytes(DST) : DST;
+}
+function expand_message_xmd(msg, DST, lenInBytes, H2) {
+  abytes(msg);
+  anum(lenInBytes);
+  DST = normDST(DST);
+  if (DST.length > 255)
+    DST = H2(concatBytes(utf8ToBytes("H2C-OVERSIZE-DST-"), DST));
+  const { outputLen: b_in_bytes, blockLen: r_in_bytes } = H2;
+  const ell = Math.ceil(lenInBytes / b_in_bytes);
+  if (lenInBytes > 65535 || ell > 255)
+    throw new Error("expand_message_xmd: invalid lenInBytes");
+  const DST_prime = concatBytes(DST, i2osp(DST.length, 1));
+  const Z_pad = i2osp(0, r_in_bytes);
+  const l_i_b_str = i2osp(lenInBytes, 2);
+  const b2 = new Array(ell);
+  const b_0 = H2(concatBytes(Z_pad, msg, l_i_b_str, i2osp(0, 1), DST_prime));
+  b2[0] = H2(concatBytes(b_0, i2osp(1, 1), DST_prime));
+  for (let i = 1; i <= ell; i++) {
+    const args = [strxor(b_0, b2[i - 1]), i2osp(i + 1, 1), DST_prime];
+    b2[i] = H2(concatBytes(...args));
+  }
+  const pseudo_random_bytes = concatBytes(...b2);
+  return pseudo_random_bytes.slice(0, lenInBytes);
+}
+function expand_message_xof(msg, DST, lenInBytes, k2, H2) {
+  abytes(msg);
+  anum(lenInBytes);
+  DST = normDST(DST);
+  if (DST.length > 255) {
+    const dkLen = Math.ceil(2 * k2 / 8);
+    DST = H2.create({ dkLen }).update(utf8ToBytes("H2C-OVERSIZE-DST-")).update(DST).digest();
+  }
+  if (lenInBytes > 65535 || DST.length > 255)
+    throw new Error("expand_message_xof: invalid lenInBytes");
+  return H2.create({ dkLen: lenInBytes }).update(msg).update(i2osp(lenInBytes, 2)).update(DST).update(i2osp(DST.length, 1)).digest();
+}
+function hash_to_field(msg, count2, options) {
+  _validateObject(options, {
+    p: "bigint",
+    m: "number",
+    k: "number",
+    hash: "function"
+  });
+  const { p: p2, k: k2, m: m2, hash, expand, DST } = options;
+  if (!isHash(options.hash))
+    throw new Error("expected valid hash");
+  abytes(msg);
+  anum(count2);
+  const log2p = p2.toString(2).length;
+  const L2 = Math.ceil((log2p + k2) / 8);
+  const len_in_bytes = count2 * m2 * L2;
+  let prb;
+  if (expand === "xmd") {
+    prb = expand_message_xmd(msg, DST, len_in_bytes, hash);
+  } else if (expand === "xof") {
+    prb = expand_message_xof(msg, DST, len_in_bytes, k2, hash);
+  } else if (expand === "_internal_pass") {
+    prb = msg;
+  } else {
+    throw new Error('expand must be "xmd" or "xof"');
+  }
+  const u = new Array(count2);
+  for (let i = 0; i < count2; i++) {
+    const e = new Array(m2);
+    for (let j2 = 0; j2 < m2; j2++) {
+      const elm_offset = L2 * (j2 + i * m2);
+      const tv = prb.subarray(elm_offset, elm_offset + L2);
+      e[j2] = mod(os2ip(tv), p2);
+    }
+    u[i] = e;
+  }
+  return u;
+}
+function isogenyMap(field, map) {
+  const coeff = map.map((i) => Array.from(i).reverse());
+  return (x2, y2) => {
+    const [xn, xd, yn, yd] = coeff.map((val) => val.reduce((acc, i) => field.add(field.mul(acc, x2), i)));
+    const [xd_inv, yd_inv] = FpInvertBatch(field, [xd, yd], true);
+    x2 = field.mul(xn, xd_inv);
+    y2 = field.mul(y2, field.mul(yn, yd_inv));
+    return { x: x2, y: y2 };
+  };
+}
+const _DST_scalar = utf8ToBytes("HashToScalar-");
+function createHasher(Point, mapToCurve, defaults) {
+  if (typeof mapToCurve !== "function")
+    throw new Error("mapToCurve() must be defined");
+  function map(num) {
+    return Point.fromAffine(mapToCurve(num));
+  }
+  function clear(initial) {
+    const P2 = initial.clearCofactor();
+    if (P2.equals(Point.ZERO))
+      return Point.ZERO;
+    P2.assertValidity();
+    return P2;
+  }
+  return {
+    defaults,
+    hashToCurve(msg, options) {
+      const opts = Object.assign({}, defaults, options);
+      const u = hash_to_field(msg, 2, opts);
+      const u0 = map(u[0]);
+      const u1 = map(u[1]);
+      return clear(u0.add(u1));
+    },
+    encodeToCurve(msg, options) {
+      const optsDst = defaults.encodeDST ? { DST: defaults.encodeDST } : {};
+      const opts = Object.assign({}, defaults, optsDst, options);
+      const u = hash_to_field(msg, 1, opts);
+      const u0 = map(u[0]);
+      return clear(u0);
+    },
+    /** See {@link H2CHasher} */
+    mapToCurve(scalars) {
+      if (!Array.isArray(scalars))
+        throw new Error("expected array of bigints");
+      for (const i of scalars)
+        if (typeof i !== "bigint")
+          throw new Error("expected array of bigints");
+      return clear(map(scalars));
+    },
+    // hash_to_scalar can produce 0: https://www.rfc-editor.org/errata/eid8393
+    // RFC 9380, draft-irtf-cfrg-bbs-signatures-08
+    hashToScalar(msg, options) {
+      const N2 = Point.Fn.ORDER;
+      const opts = Object.assign({}, defaults, { p: N2, m: 1, DST: _DST_scalar }, options);
+      return hash_to_field(msg, 1, opts)[0][0];
+    }
+  };
 }
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+const divNearest = (num, den) => (num + (num >= 0 ? den : -den) / _2n$5) / den;
+function _splitEndoScalar(k2, basis, n) {
+  const [[a1, b1], [a2, b2]] = basis;
+  const c1 = divNearest(b2 * k2, n);
+  const c2 = divNearest(-b1 * k2, n);
+  let k1 = k2 - c1 * a1 - c2 * a2;
+  let k22 = -c1 * b1 - c2 * b2;
+  const k1neg = k1 < _0n$4;
+  const k2neg = k22 < _0n$4;
+  if (k1neg)
+    k1 = -k1;
+  if (k2neg)
+    k22 = -k22;
+  const MAX_NUM = bitMask(Math.ceil(bitLen(n) / 2)) + _1n$5;
+  if (k1 < _0n$4 || k1 >= MAX_NUM || k22 < _0n$4 || k22 >= MAX_NUM) {
+    throw new Error("splitScalar (endomorphism): failed, k=" + k2);
+  }
+  return { k1neg, k1, k2neg, k2: k22 };
+}
+const _0n$4 = BigInt(0), _1n$5 = BigInt(1), _2n$5 = BigInt(2), _3n$3 = BigInt(3), _4n$1 = BigInt(4);
+function _normFnElement(Fn, key) {
+  const { BYTES: expected } = Fn;
+  let num;
+  if (typeof key === "bigint") {
+    num = key;
+  } else {
+    let bytes = ensureBytes("private key", key);
+    try {
+      num = Fn.fromBytes(bytes);
+    } catch (error) {
+      throw new Error(`invalid private key: expected ui8a of size ${expected}, got ${typeof key}`);
+    }
+  }
+  if (!Fn.isValidNot0(num))
+    throw new Error("invalid private key: out of range [1..N-1]");
+  return num;
+}
+function weierstrassN(params, extraOpts = {}) {
+  const validated = _createCurveFields("weierstrass", params, extraOpts);
+  const { Fp: Fp3, Fn } = validated;
+  let CURVE = validated.CURVE;
+  const { h: cofactor, n: CURVE_ORDER } = CURVE;
+  _validateObject(extraOpts, {}, {
+    allowInfinityPoint: "boolean",
+    clearCofactor: "function",
+    isTorsionFree: "function",
+    fromBytes: "function",
+    toBytes: "function",
+    endo: "object",
+    wrapPrivateKey: "boolean"
+  });
+  const { endo } = extraOpts;
+  if (endo) {
+    if (!Fp3.is0(CURVE.a) || typeof endo.beta !== "bigint" || !Array.isArray(endo.basises)) {
+      throw new Error('invalid endo: expected "beta": bigint and "basises": array');
+    }
+  }
+  const lengths = getWLengths(Fp3, Fn);
+  function assertCompressionIsSupported() {
+    if (!Fp3.isOdd)
+      throw new Error("compression is not supported: Field does not have .isOdd()");
+  }
+  function pointToBytes(_c2, point, isCompressed) {
+    const { x: x2, y: y2 } = point.toAffine();
+    const bx = Fp3.toBytes(x2);
+    _abool2(isCompressed, "isCompressed");
+    if (isCompressed) {
+      assertCompressionIsSupported();
+      const hasEvenY = !Fp3.isOdd(y2);
+      return concatBytes(pprefix(hasEvenY), bx);
+    } else {
+      return concatBytes(Uint8Array.of(4), bx, Fp3.toBytes(y2));
+    }
+  }
+  function pointFromBytes(bytes) {
+    _abytes2(bytes, void 0, "Point");
+    const { publicKey: comp, publicKeyUncompressed: uncomp } = lengths;
+    const length = bytes.length;
+    const head = bytes[0];
+    const tail = bytes.subarray(1);
+    if (length === comp && (head === 2 || head === 3)) {
+      const x2 = Fp3.fromBytes(tail);
+      if (!Fp3.isValid(x2))
+        throw new Error("bad point: is not on curve, wrong x");
+      const y2 = weierstrassEquation(x2);
+      let y3;
+      try {
+        y3 = Fp3.sqrt(y2);
+      } catch (sqrtError) {
+        const err = sqrtError instanceof Error ? ": " + sqrtError.message : "";
+        throw new Error("bad point: is not on curve, sqrt error" + err);
+      }
+      assertCompressionIsSupported();
+      const isYOdd = Fp3.isOdd(y3);
+      const isHeadOdd = (head & 1) === 1;
+      if (isHeadOdd !== isYOdd)
+        y3 = Fp3.neg(y3);
+      return { x: x2, y: y3 };
+    } else if (length === uncomp && head === 4) {
+      const L2 = Fp3.BYTES;
+      const x2 = Fp3.fromBytes(tail.subarray(0, L2));
+      const y2 = Fp3.fromBytes(tail.subarray(L2, L2 * 2));
+      if (!isValidXY(x2, y2))
+        throw new Error("bad point: is not on curve");
+      return { x: x2, y: y2 };
+    } else {
+      throw new Error(`bad point: got length ${length}, expected compressed=${comp} or uncompressed=${uncomp}`);
+    }
+  }
+  const encodePoint = extraOpts.toBytes || pointToBytes;
+  const decodePoint = extraOpts.fromBytes || pointFromBytes;
+  function weierstrassEquation(x2) {
+    const x22 = Fp3.sqr(x2);
+    const x3 = Fp3.mul(x22, x2);
+    return Fp3.add(Fp3.add(x3, Fp3.mul(x2, CURVE.a)), CURVE.b);
+  }
+  function isValidXY(x2, y2) {
+    const left = Fp3.sqr(y2);
+    const right = weierstrassEquation(x2);
+    return Fp3.eql(left, right);
+  }
+  if (!isValidXY(CURVE.Gx, CURVE.Gy))
+    throw new Error("bad curve params: generator point");
+  const _4a3 = Fp3.mul(Fp3.pow(CURVE.a, _3n$3), _4n$1);
+  const _27b2 = Fp3.mul(Fp3.sqr(CURVE.b), BigInt(27));
+  if (Fp3.is0(Fp3.add(_4a3, _27b2)))
+    throw new Error("bad curve params: a or b");
+  function acoord(title, n, banZero = false) {
+    if (!Fp3.isValid(n) || banZero && Fp3.is0(n))
+      throw new Error(`bad point coordinate ${title}`);
+    return n;
+  }
+  function aprjpoint(other) {
+    if (!(other instanceof Point))
+      throw new Error("ProjectivePoint expected");
+  }
+  function splitEndoScalarN(k2) {
+    if (!endo || !endo.basises)
+      throw new Error("no endo");
+    return _splitEndoScalar(k2, endo.basises, Fn.ORDER);
+  }
+  const toAffineMemo = memoized((p2, iz) => {
+    const { X: X2, Y: Y2, Z: Z2 } = p2;
+    if (Fp3.eql(Z2, Fp3.ONE))
+      return { x: X2, y: Y2 };
+    const is0 = p2.is0();
+    if (iz == null)
+      iz = is0 ? Fp3.ONE : Fp3.inv(Z2);
+    const x2 = Fp3.mul(X2, iz);
+    const y2 = Fp3.mul(Y2, iz);
+    const zz = Fp3.mul(Z2, iz);
+    if (is0)
+      return { x: Fp3.ZERO, y: Fp3.ZERO };
+    if (!Fp3.eql(zz, Fp3.ONE))
+      throw new Error("invZ was invalid");
+    return { x: x2, y: y2 };
+  });
+  const assertValidMemo = memoized((p2) => {
+    if (p2.is0()) {
+      if (extraOpts.allowInfinityPoint && !Fp3.is0(p2.Y))
+        return;
+      throw new Error("bad point: ZERO");
+    }
+    const { x: x2, y: y2 } = p2.toAffine();
+    if (!Fp3.isValid(x2) || !Fp3.isValid(y2))
+      throw new Error("bad point: x or y not field elements");
+    if (!isValidXY(x2, y2))
+      throw new Error("bad point: equation left != right");
+    if (!p2.isTorsionFree())
+      throw new Error("bad point: not in prime-order subgroup");
+    return true;
+  });
+  function finishEndo(endoBeta, k1p, k2p, k1neg, k2neg) {
+    k2p = new Point(Fp3.mul(k2p.X, endoBeta), k2p.Y, k2p.Z);
+    k1p = negateCt(k1neg, k1p);
+    k2p = negateCt(k2neg, k2p);
+    return k1p.add(k2p);
+  }
+  class Point {
+    /** Does NOT validate if the point is valid. Use `.assertValidity()`. */
+    constructor(X2, Y2, Z2) {
+      this.X = acoord("x", X2);
+      this.Y = acoord("y", Y2, true);
+      this.Z = acoord("z", Z2);
+      Object.freeze(this);
+    }
+    static CURVE() {
+      return CURVE;
+    }
+    /** Does NOT validate if the point is valid. Use `.assertValidity()`. */
+    static fromAffine(p2) {
+      const { x: x2, y: y2 } = p2 || {};
+      if (!p2 || !Fp3.isValid(x2) || !Fp3.isValid(y2))
+        throw new Error("invalid affine point");
+      if (p2 instanceof Point)
+        throw new Error("projective point not allowed");
+      if (Fp3.is0(x2) && Fp3.is0(y2))
+        return Point.ZERO;
+      return new Point(x2, y2, Fp3.ONE);
+    }
+    static fromBytes(bytes) {
+      const P2 = Point.fromAffine(decodePoint(_abytes2(bytes, void 0, "point")));
+      P2.assertValidity();
+      return P2;
+    }
+    static fromHex(hex2) {
+      return Point.fromBytes(ensureBytes("pointHex", hex2));
+    }
+    get x() {
+      return this.toAffine().x;
+    }
+    get y() {
+      return this.toAffine().y;
+    }
+    /**
+     *
+     * @param windowSize
+     * @param isLazy true will defer table computation until the first multiplication
+     * @returns
+     */
+    precompute(windowSize = 8, isLazy = true) {
+      wnaf.createCache(this, windowSize);
+      if (!isLazy)
+        this.multiply(_3n$3);
+      return this;
+    }
+    // TODO: return `this`
+    /** A point on curve is valid if it conforms to equation. */
+    assertValidity() {
+      assertValidMemo(this);
+    }
+    hasEvenY() {
+      const { y: y2 } = this.toAffine();
+      if (!Fp3.isOdd)
+        throw new Error("Field doesn't support isOdd");
+      return !Fp3.isOdd(y2);
+    }
+    /** Compare one point to another. */
+    equals(other) {
+      aprjpoint(other);
+      const { X: X1, Y: Y1, Z: Z1 } = this;
+      const { X: X2, Y: Y2, Z: Z2 } = other;
+      const U1 = Fp3.eql(Fp3.mul(X1, Z2), Fp3.mul(X2, Z1));
+      const U2 = Fp3.eql(Fp3.mul(Y1, Z2), Fp3.mul(Y2, Z1));
+      return U1 && U2;
+    }
+    /** Flips point to one corresponding to (x, -y) in Affine coordinates. */
+    negate() {
+      return new Point(this.X, Fp3.neg(this.Y), this.Z);
+    }
+    // Renes-Costello-Batina exception-free doubling formula.
+    // There is 30% faster Jacobian formula, but it is not complete.
+    // https://eprint.iacr.org/2015/1060, algorithm 3
+    // Cost: 8M + 3S + 3*a + 2*b3 + 15add.
+    double() {
+      const { a: a2, b: b2 } = CURVE;
+      const b3 = Fp3.mul(b2, _3n$3);
+      const { X: X1, Y: Y1, Z: Z1 } = this;
+      let X3 = Fp3.ZERO, Y3 = Fp3.ZERO, Z3 = Fp3.ZERO;
+      let t0 = Fp3.mul(X1, X1);
+      let t1 = Fp3.mul(Y1, Y1);
+      let t2 = Fp3.mul(Z1, Z1);
+      let t3 = Fp3.mul(X1, Y1);
+      t3 = Fp3.add(t3, t3);
+      Z3 = Fp3.mul(X1, Z1);
+      Z3 = Fp3.add(Z3, Z3);
+      X3 = Fp3.mul(a2, Z3);
+      Y3 = Fp3.mul(b3, t2);
+      Y3 = Fp3.add(X3, Y3);
+      X3 = Fp3.sub(t1, Y3);
+      Y3 = Fp3.add(t1, Y3);
+      Y3 = Fp3.mul(X3, Y3);
+      X3 = Fp3.mul(t3, X3);
+      Z3 = Fp3.mul(b3, Z3);
+      t2 = Fp3.mul(a2, t2);
+      t3 = Fp3.sub(t0, t2);
+      t3 = Fp3.mul(a2, t3);
+      t3 = Fp3.add(t3, Z3);
+      Z3 = Fp3.add(t0, t0);
+      t0 = Fp3.add(Z3, t0);
+      t0 = Fp3.add(t0, t2);
+      t0 = Fp3.mul(t0, t3);
+      Y3 = Fp3.add(Y3, t0);
+      t2 = Fp3.mul(Y1, Z1);
+      t2 = Fp3.add(t2, t2);
+      t0 = Fp3.mul(t2, t3);
+      X3 = Fp3.sub(X3, t0);
+      Z3 = Fp3.mul(t2, t1);
+      Z3 = Fp3.add(Z3, Z3);
+      Z3 = Fp3.add(Z3, Z3);
+      return new Point(X3, Y3, Z3);
+    }
+    // Renes-Costello-Batina exception-free addition formula.
+    // There is 30% faster Jacobian formula, but it is not complete.
+    // https://eprint.iacr.org/2015/1060, algorithm 1
+    // Cost: 12M + 0S + 3*a + 3*b3 + 23add.
+    add(other) {
+      aprjpoint(other);
+      const { X: X1, Y: Y1, Z: Z1 } = this;
+      const { X: X2, Y: Y2, Z: Z2 } = other;
+      let X3 = Fp3.ZERO, Y3 = Fp3.ZERO, Z3 = Fp3.ZERO;
+      const a2 = CURVE.a;
+      const b3 = Fp3.mul(CURVE.b, _3n$3);
+      let t0 = Fp3.mul(X1, X2);
+      let t1 = Fp3.mul(Y1, Y2);
+      let t2 = Fp3.mul(Z1, Z2);
+      let t3 = Fp3.add(X1, Y1);
+      let t4 = Fp3.add(X2, Y2);
+      t3 = Fp3.mul(t3, t4);
+      t4 = Fp3.add(t0, t1);
+      t3 = Fp3.sub(t3, t4);
+      t4 = Fp3.add(X1, Z1);
+      let t5 = Fp3.add(X2, Z2);
+      t4 = Fp3.mul(t4, t5);
+      t5 = Fp3.add(t0, t2);
+      t4 = Fp3.sub(t4, t5);
+      t5 = Fp3.add(Y1, Z1);
+      X3 = Fp3.add(Y2, Z2);
+      t5 = Fp3.mul(t5, X3);
+      X3 = Fp3.add(t1, t2);
+      t5 = Fp3.sub(t5, X3);
+      Z3 = Fp3.mul(a2, t4);
+      X3 = Fp3.mul(b3, t2);
+      Z3 = Fp3.add(X3, Z3);
+      X3 = Fp3.sub(t1, Z3);
+      Z3 = Fp3.add(t1, Z3);
+      Y3 = Fp3.mul(X3, Z3);
+      t1 = Fp3.add(t0, t0);
+      t1 = Fp3.add(t1, t0);
+      t2 = Fp3.mul(a2, t2);
+      t4 = Fp3.mul(b3, t4);
+      t1 = Fp3.add(t1, t2);
+      t2 = Fp3.sub(t0, t2);
+      t2 = Fp3.mul(a2, t2);
+      t4 = Fp3.add(t4, t2);
+      t0 = Fp3.mul(t1, t4);
+      Y3 = Fp3.add(Y3, t0);
+      t0 = Fp3.mul(t5, t4);
+      X3 = Fp3.mul(t3, X3);
+      X3 = Fp3.sub(X3, t0);
+      t0 = Fp3.mul(t3, t1);
+      Z3 = Fp3.mul(t5, Z3);
+      Z3 = Fp3.add(Z3, t0);
+      return new Point(X3, Y3, Z3);
+    }
+    subtract(other) {
+      return this.add(other.negate());
+    }
+    is0() {
+      return this.equals(Point.ZERO);
+    }
+    /**
+     * Constant time multiplication.
+     * Uses wNAF method. Windowed method may be 10% faster,
+     * but takes 2x longer to generate and consumes 2x memory.
+     * Uses precomputes when available.
+     * Uses endomorphism for Koblitz curves.
+     * @param scalar by which the point would be multiplied
+     * @returns New point
+     */
+    multiply(scalar) {
+      const { endo: endo2 } = extraOpts;
+      if (!Fn.isValidNot0(scalar))
+        throw new Error("invalid scalar: out of range");
+      let point, fake;
+      const mul = (n) => wnaf.cached(this, n, (p2) => normalizeZ(Point, p2));
+      if (endo2) {
+        const { k1neg, k1, k2neg, k2 } = splitEndoScalarN(scalar);
+        const { p: k1p, f: k1f } = mul(k1);
+        const { p: k2p, f: k2f } = mul(k2);
+        fake = k1f.add(k2f);
+        point = finishEndo(endo2.beta, k1p, k2p, k1neg, k2neg);
+      } else {
+        const { p: p2, f } = mul(scalar);
+        point = p2;
+        fake = f;
+      }
+      return normalizeZ(Point, [point, fake])[0];
+    }
+    /**
+     * Non-constant-time multiplication. Uses double-and-add algorithm.
+     * It's faster, but should only be used when you don't care about
+     * an exposed secret key e.g. sig verification, which works over *public* keys.
+     */
+    multiplyUnsafe(sc) {
+      const { endo: endo2 } = extraOpts;
+      const p2 = this;
+      if (!Fn.isValid(sc))
+        throw new Error("invalid scalar: out of range");
+      if (sc === _0n$4 || p2.is0())
+        return Point.ZERO;
+      if (sc === _1n$5)
+        return p2;
+      if (wnaf.hasCache(this))
+        return this.multiply(sc);
+      if (endo2) {
+        const { k1neg, k1, k2neg, k2 } = splitEndoScalarN(sc);
+        const { p1, p2: p22 } = mulEndoUnsafe(Point, p2, k1, k2);
+        return finishEndo(endo2.beta, p1, p22, k1neg, k2neg);
+      } else {
+        return wnaf.unsafe(p2, sc);
+      }
+    }
+    multiplyAndAddUnsafe(Q2, a2, b2) {
+      const sum = this.multiplyUnsafe(a2).add(Q2.multiplyUnsafe(b2));
+      return sum.is0() ? void 0 : sum;
+    }
+    /**
+     * Converts Projective point to affine (x, y) coordinates.
+     * @param invertedZ Z^-1 (inverted zero) - optional, precomputation is useful for invertBatch
+     */
+    toAffine(invertedZ) {
+      return toAffineMemo(this, invertedZ);
+    }
+    /**
+     * Checks whether Point is free of torsion elements (is in prime subgroup).
+     * Always torsion-free for cofactor=1 curves.
+     */
+    isTorsionFree() {
+      const { isTorsionFree } = extraOpts;
+      if (cofactor === _1n$5)
+        return true;
+      if (isTorsionFree)
+        return isTorsionFree(Point, this);
+      return wnaf.unsafe(this, CURVE_ORDER).is0();
+    }
+    clearCofactor() {
+      const { clearCofactor } = extraOpts;
+      if (cofactor === _1n$5)
+        return this;
+      if (clearCofactor)
+        return clearCofactor(Point, this);
+      return this.multiplyUnsafe(cofactor);
+    }
+    isSmallOrder() {
+      return this.multiplyUnsafe(cofactor).is0();
+    }
+    toBytes(isCompressed = true) {
+      _abool2(isCompressed, "isCompressed");
+      this.assertValidity();
+      return encodePoint(Point, this, isCompressed);
+    }
+    toHex(isCompressed = true) {
+      return bytesToHex(this.toBytes(isCompressed));
+    }
+    toString() {
+      return `<Point ${this.is0() ? "ZERO" : this.toHex()}>`;
+    }
+    // TODO: remove
+    get px() {
+      return this.X;
+    }
+    get py() {
+      return this.X;
+    }
+    get pz() {
+      return this.Z;
+    }
+    toRawBytes(isCompressed = true) {
+      return this.toBytes(isCompressed);
+    }
+    _setWindowSize(windowSize) {
+      this.precompute(windowSize);
+    }
+    static normalizeZ(points) {
+      return normalizeZ(Point, points);
+    }
+    static msm(points, scalars) {
+      return pippenger(Point, Fn, points, scalars);
+    }
+    static fromPrivateKey(privateKey) {
+      return Point.BASE.multiply(_normFnElement(Fn, privateKey));
+    }
+  }
+  Point.BASE = new Point(CURVE.Gx, CURVE.Gy, Fp3.ONE);
+  Point.ZERO = new Point(Fp3.ZERO, Fp3.ONE, Fp3.ZERO);
+  Point.Fp = Fp3;
+  Point.Fn = Fn;
+  const bits = Fn.BITS;
+  const wnaf = new wNAF(Point, extraOpts.endo ? Math.ceil(bits / 2) : bits);
+  Point.BASE.precompute(8);
+  return Point;
+}
+function pprefix(hasEvenY) {
+  return Uint8Array.of(hasEvenY ? 2 : 3);
+}
+function SWUFpSqrtRatio(Fp3, Z2) {
+  const q2 = Fp3.ORDER;
+  let l = _0n$4;
+  for (let o2 = q2 - _1n$5; o2 % _2n$5 === _0n$4; o2 /= _2n$5)
+    l += _1n$5;
+  const c1 = l;
+  const _2n_pow_c1_1 = _2n$5 << c1 - _1n$5 - _1n$5;
+  const _2n_pow_c1 = _2n_pow_c1_1 * _2n$5;
+  const c2 = (q2 - _1n$5) / _2n_pow_c1;
+  const c3 = (c2 - _1n$5) / _2n$5;
+  const c4 = _2n_pow_c1 - _1n$5;
+  const c5 = _2n_pow_c1_1;
+  const c6 = Fp3.pow(Z2, c2);
+  const c7 = Fp3.pow(Z2, (c2 + _1n$5) / _2n$5);
+  let sqrtRatio = (u, v2) => {
+    let tv1 = c6;
+    let tv2 = Fp3.pow(v2, c4);
+    let tv3 = Fp3.sqr(tv2);
+    tv3 = Fp3.mul(tv3, v2);
+    let tv5 = Fp3.mul(u, tv3);
+    tv5 = Fp3.pow(tv5, c3);
+    tv5 = Fp3.mul(tv5, tv2);
+    tv2 = Fp3.mul(tv5, v2);
+    tv3 = Fp3.mul(tv5, u);
+    let tv4 = Fp3.mul(tv3, tv2);
+    tv5 = Fp3.pow(tv4, c5);
+    let isQR = Fp3.eql(tv5, Fp3.ONE);
+    tv2 = Fp3.mul(tv3, c7);
+    tv5 = Fp3.mul(tv4, tv1);
+    tv3 = Fp3.cmov(tv2, tv3, isQR);
+    tv4 = Fp3.cmov(tv5, tv4, isQR);
+    for (let i = c1; i > _1n$5; i--) {
+      let tv52 = i - _2n$5;
+      tv52 = _2n$5 << tv52 - _1n$5;
+      let tvv5 = Fp3.pow(tv4, tv52);
+      const e1 = Fp3.eql(tvv5, Fp3.ONE);
+      tv2 = Fp3.mul(tv3, tv1);
+      tv1 = Fp3.mul(tv1, tv1);
+      tvv5 = Fp3.mul(tv4, tv1);
+      tv3 = Fp3.cmov(tv2, tv3, e1);
+      tv4 = Fp3.cmov(tvv5, tv4, e1);
+    }
+    return { isValid: isQR, value: tv3 };
+  };
+  if (Fp3.ORDER % _4n$1 === _3n$3) {
+    const c12 = (Fp3.ORDER - _3n$3) / _4n$1;
+    const c22 = Fp3.sqrt(Fp3.neg(Z2));
+    sqrtRatio = (u, v2) => {
+      let tv1 = Fp3.sqr(v2);
+      const tv2 = Fp3.mul(u, v2);
+      tv1 = Fp3.mul(tv1, tv2);
+      let y1 = Fp3.pow(tv1, c12);
+      y1 = Fp3.mul(y1, tv2);
+      const y2 = Fp3.mul(y1, c22);
+      const tv3 = Fp3.mul(Fp3.sqr(y1), v2);
+      const isQR = Fp3.eql(tv3, u);
+      let y3 = Fp3.cmov(y2, y1, isQR);
+      return { isValid: isQR, value: y3 };
+    };
+  }
+  return sqrtRatio;
+}
+function mapToCurveSimpleSWU(Fp3, opts) {
+  validateField(Fp3);
+  const { A: A2, B: B2, Z: Z2 } = opts;
+  if (!Fp3.isValid(A2) || !Fp3.isValid(B2) || !Fp3.isValid(Z2))
+    throw new Error("mapToCurveSimpleSWU: invalid opts");
+  const sqrtRatio = SWUFpSqrtRatio(Fp3, Z2);
+  if (!Fp3.isOdd)
+    throw new Error("Field does not have .isOdd()");
+  return (u) => {
+    let tv1, tv2, tv3, tv4, tv5, tv6, x2, y2;
+    tv1 = Fp3.sqr(u);
+    tv1 = Fp3.mul(tv1, Z2);
+    tv2 = Fp3.sqr(tv1);
+    tv2 = Fp3.add(tv2, tv1);
+    tv3 = Fp3.add(tv2, Fp3.ONE);
+    tv3 = Fp3.mul(tv3, B2);
+    tv4 = Fp3.cmov(Z2, Fp3.neg(tv2), !Fp3.eql(tv2, Fp3.ZERO));
+    tv4 = Fp3.mul(tv4, A2);
+    tv2 = Fp3.sqr(tv3);
+    tv6 = Fp3.sqr(tv4);
+    tv5 = Fp3.mul(tv6, A2);
+    tv2 = Fp3.add(tv2, tv5);
+    tv2 = Fp3.mul(tv2, tv3);
+    tv6 = Fp3.mul(tv6, tv4);
+    tv5 = Fp3.mul(tv6, B2);
+    tv2 = Fp3.add(tv2, tv5);
+    x2 = Fp3.mul(tv1, tv3);
+    const { isValid, value } = sqrtRatio(tv2, tv6);
+    y2 = Fp3.mul(tv1, u);
+    y2 = Fp3.mul(y2, value);
+    x2 = Fp3.cmov(x2, tv3, isValid);
+    y2 = Fp3.cmov(y2, value, isValid);
+    const e1 = Fp3.isOdd(u) === Fp3.isOdd(y2);
+    y2 = Fp3.cmov(Fp3.neg(y2), y2, e1);
+    const tv4_inv = FpInvertBatch(Fp3, [tv4], true)[0];
+    x2 = Fp3.mul(x2, tv4_inv);
+    return { x: x2, y: y2 };
+  };
+}
+function getWLengths(Fp3, Fn) {
+  return {
+    secretKey: Fn.BYTES,
+    publicKey: 1 + Fp3.BYTES,
+    publicKeyUncompressed: 1 + 2 * Fp3.BYTES,
+    publicKeyHasPrefix: true,
+    signature: 2 * Fn.BYTES
+  };
+}
+function weierstrassPoints(c2) {
+  const { CURVE, curveOpts } = _weierstrass_legacy_opts_to_new(c2);
+  const Point = weierstrassN(CURVE, curveOpts);
+  return _weierstrass_new_output_to_legacy(c2, Point);
+}
+function _weierstrass_legacy_opts_to_new(c2) {
+  const CURVE = {
+    a: c2.a,
+    b: c2.b,
+    p: c2.Fp.ORDER,
+    n: c2.n,
+    h: c2.h,
+    Gx: c2.Gx,
+    Gy: c2.Gy
+  };
+  const Fp3 = c2.Fp;
+  let allowedLengths = c2.allowedPrivateKeyLengths ? Array.from(new Set(c2.allowedPrivateKeyLengths.map((l) => Math.ceil(l / 2)))) : void 0;
+  const Fn = Field(CURVE.n, {
+    BITS: c2.nBitLength,
+    allowedLengths,
+    modFromBytes: c2.wrapPrivateKey
+  });
+  const curveOpts = {
+    Fp: Fp3,
+    Fn,
+    allowInfinityPoint: c2.allowInfinityPoint,
+    endo: c2.endo,
+    isTorsionFree: c2.isTorsionFree,
+    clearCofactor: c2.clearCofactor,
+    fromBytes: c2.fromBytes,
+    toBytes: c2.toBytes
+  };
+  return { CURVE, curveOpts };
+}
+function _legacyHelperEquat(Fp3, a2, b2) {
+  function weierstrassEquation(x2) {
+    const x22 = Fp3.sqr(x2);
+    const x3 = Fp3.mul(x22, x2);
+    return Fp3.add(Fp3.add(x3, Fp3.mul(x2, a2)), b2);
+  }
+  return weierstrassEquation;
+}
+function _weierstrass_new_output_to_legacy(c2, Point) {
+  const { Fp: Fp3, Fn } = Point;
+  function isWithinCurveOrder(num) {
+    return inRange(num, _1n$5, Fn.ORDER);
+  }
+  const weierstrassEquation = _legacyHelperEquat(Fp3, c2.a, c2.b);
+  return Object.assign({}, {
+    CURVE: c2,
+    Point,
+    ProjectivePoint: Point,
+    normPrivateKeyToScalar: (key) => _normFnElement(Fn, key),
+    weierstrassEquation,
+    isWithinCurveOrder
+  });
+}
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+const _0n$3 = BigInt(0), _1n$4 = BigInt(1), _2n$4 = BigInt(2), _3n$2 = BigInt(3);
+function NAfDecomposition(a2) {
+  const res = [];
+  for (; a2 > _1n$4; a2 >>= _1n$4) {
+    if ((a2 & _1n$4) === _0n$3)
+      res.unshift(0);
+    else if ((a2 & _3n$2) === _3n$2) {
+      res.unshift(-1);
+      a2 += _1n$4;
+    } else
+      res.unshift(1);
+  }
+  return res;
+}
+function aNonEmpty(arr) {
+  if (!Array.isArray(arr) || arr.length === 0)
+    throw new Error("expected non-empty array");
+}
+function createBlsPairing(fields, G1, G2, params) {
+  const { Fp2: Fp22, Fp12: Fp122 } = fields;
+  const { twistType, ateLoopSize, xNegative, postPrecompute } = params;
+  let lineFunction;
+  if (twistType === "multiplicative") {
+    lineFunction = (c0, c1, c2, f, Px, Py) => Fp122.mul014(f, c0, Fp22.mul(c1, Px), Fp22.mul(c2, Py));
+  } else if (twistType === "divisive") {
+    lineFunction = (c0, c1, c2, f, Px, Py) => Fp122.mul034(f, Fp22.mul(c2, Py), Fp22.mul(c1, Px), c0);
+  } else
+    throw new Error("bls: unknown twist type");
+  const Fp2div2 = Fp22.div(Fp22.ONE, Fp22.mul(Fp22.ONE, _2n$4));
+  function pointDouble(ell, Rx, Ry, Rz) {
+    const t0 = Fp22.sqr(Ry);
+    const t1 = Fp22.sqr(Rz);
+    const t2 = Fp22.mulByB(Fp22.mul(t1, _3n$2));
+    const t3 = Fp22.mul(t2, _3n$2);
+    const t4 = Fp22.sub(Fp22.sub(Fp22.sqr(Fp22.add(Ry, Rz)), t1), t0);
+    const c0 = Fp22.sub(t2, t0);
+    const c1 = Fp22.mul(Fp22.sqr(Rx), _3n$2);
+    const c2 = Fp22.neg(t4);
+    ell.push([c0, c1, c2]);
+    Rx = Fp22.mul(Fp22.mul(Fp22.mul(Fp22.sub(t0, t3), Rx), Ry), Fp2div2);
+    Ry = Fp22.sub(Fp22.sqr(Fp22.mul(Fp22.add(t0, t3), Fp2div2)), Fp22.mul(Fp22.sqr(t2), _3n$2));
+    Rz = Fp22.mul(t0, t4);
+    return { Rx, Ry, Rz };
+  }
+  function pointAdd(ell, Rx, Ry, Rz, Qx, Qy) {
+    const t0 = Fp22.sub(Ry, Fp22.mul(Qy, Rz));
+    const t1 = Fp22.sub(Rx, Fp22.mul(Qx, Rz));
+    const c0 = Fp22.sub(Fp22.mul(t0, Qx), Fp22.mul(t1, Qy));
+    const c1 = Fp22.neg(t0);
+    const c2 = t1;
+    ell.push([c0, c1, c2]);
+    const t2 = Fp22.sqr(t1);
+    const t3 = Fp22.mul(t2, t1);
+    const t4 = Fp22.mul(t2, Rx);
+    const t5 = Fp22.add(Fp22.sub(t3, Fp22.mul(t4, _2n$4)), Fp22.mul(Fp22.sqr(t0), Rz));
+    Rx = Fp22.mul(t1, t5);
+    Ry = Fp22.sub(Fp22.mul(Fp22.sub(t4, t5), t0), Fp22.mul(t3, Ry));
+    Rz = Fp22.mul(Rz, t3);
+    return { Rx, Ry, Rz };
+  }
+  const ATE_NAF = NAfDecomposition(ateLoopSize);
+  const calcPairingPrecomputes = memoized((point) => {
+    const p2 = point;
+    const { x: x2, y: y2 } = p2.toAffine();
+    const Qx = x2, Qy = y2, negQy = Fp22.neg(y2);
+    let Rx = Qx, Ry = Qy, Rz = Fp22.ONE;
+    const ell = [];
+    for (const bit of ATE_NAF) {
+      const cur = [];
+      ({ Rx, Ry, Rz } = pointDouble(cur, Rx, Ry, Rz));
+      if (bit)
+        ({ Rx, Ry, Rz } = pointAdd(cur, Rx, Ry, Rz, Qx, bit === -1 ? negQy : Qy));
+      ell.push(cur);
+    }
+    if (postPrecompute) {
+      const last2 = ell[ell.length - 1];
+      postPrecompute(Rx, Ry, Rz, Qx, Qy, pointAdd.bind(null, last2));
+    }
+    return ell;
+  });
+  function millerLoopBatch(pairs, withFinalExponent = false) {
+    let f12 = Fp122.ONE;
+    if (pairs.length) {
+      const ellLen = pairs[0][0].length;
+      for (let i = 0; i < ellLen; i++) {
+        f12 = Fp122.sqr(f12);
+        for (const [ell, Px, Py] of pairs) {
+          for (const [c0, c1, c2] of ell[i])
+            f12 = lineFunction(c0, c1, c2, f12, Px, Py);
+        }
+      }
+    }
+    if (xNegative)
+      f12 = Fp122.conjugate(f12);
+    return withFinalExponent ? Fp122.finalExponentiate(f12) : f12;
+  }
+  function pairingBatch(pairs, withFinalExponent = true) {
+    const res = [];
+    normalizeZ(G1, pairs.map(({ g1 }) => g1));
+    normalizeZ(G2, pairs.map(({ g2 }) => g2));
+    for (const { g1, g2 } of pairs) {
+      if (g1.is0() || g2.is0())
+        throw new Error("pairing is not available for ZERO point");
+      g1.assertValidity();
+      g2.assertValidity();
+      const Qa = g1.toAffine();
+      res.push([calcPairingPrecomputes(g2), Qa.x, Qa.y]);
+    }
+    return millerLoopBatch(res, withFinalExponent);
+  }
+  function pairing(Q2, P2, withFinalExponent = true) {
+    return pairingBatch([{ g1: Q2, g2: P2 }], withFinalExponent);
+  }
+  return {
+    Fp12: Fp122,
+    // NOTE: we re-export Fp12 here because pairing results are Fp12!
+    millerLoopBatch,
+    pairing,
+    pairingBatch,
+    calcPairingPrecomputes
+  };
+}
+function createBlsSig(blsPairing, PubCurve, SigCurve, SignatureCoder, isSigG1) {
+  const { Fp12: Fp122, pairingBatch } = blsPairing;
+  function normPub(point) {
+    return point instanceof PubCurve.Point ? point : PubCurve.Point.fromHex(point);
+  }
+  function normSig(point) {
+    return point instanceof SigCurve.Point ? point : SigCurve.Point.fromHex(point);
+  }
+  function amsg(m2) {
+    if (!(m2 instanceof SigCurve.Point))
+      throw new Error(`expected valid message hashed to ${!isSigG1 ? "G2" : "G1"} curve`);
+    return m2;
+  }
+  const pair = !isSigG1 ? (a2, b2) => ({ g1: a2, g2: b2 }) : (a2, b2) => ({ g1: b2, g2: a2 });
+  return {
+    // P = pk x G
+    getPublicKey(secretKey) {
+      const sec = _normFnElement(PubCurve.Point.Fn, secretKey);
+      return PubCurve.Point.BASE.multiply(sec);
+    },
+    // S = pk x H(m)
+    sign(message, secretKey, unusedArg) {
+      if (unusedArg != null)
+        throw new Error("sign() expects 2 arguments");
+      const sec = _normFnElement(PubCurve.Point.Fn, secretKey);
+      amsg(message).assertValidity();
+      return message.multiply(sec);
+    },
+    // Checks if pairing of public key & hash is equal to pairing of generator & signature.
+    // e(P, H(m)) == e(G, S)
+    // e(S, G) == e(H(m), P)
+    verify(signature, message, publicKey, unusedArg) {
+      if (unusedArg != null)
+        throw new Error("verify() expects 3 arguments");
+      signature = normSig(signature);
+      publicKey = normPub(publicKey);
+      const P2 = publicKey.negate();
+      const G2 = PubCurve.Point.BASE;
+      const Hm = amsg(message);
+      const S2 = signature;
+      const exp = pairingBatch([pair(P2, Hm), pair(G2, S2)]);
+      return Fp122.eql(exp, Fp122.ONE);
+    },
+    // https://ethresear.ch/t/fast-verification-of-multiple-bls-signatures/5407
+    // e(G, S) = e(G, SUM(n)(Si)) = MUL(n)(e(G, Si))
+    // TODO: maybe `{message: G2Hex, publicKey: G1Hex}[]` instead?
+    verifyBatch(signature, messages, publicKeys) {
+      aNonEmpty(messages);
+      if (publicKeys.length !== messages.length)
+        throw new Error("amount of public keys and messages should be equal");
+      const sig = normSig(signature);
+      const nMessages = messages;
+      const nPublicKeys = publicKeys.map(normPub);
+      const messagePubKeyMap = /* @__PURE__ */ new Map();
+      for (let i = 0; i < nPublicKeys.length; i++) {
+        const pub = nPublicKeys[i];
+        const msg = nMessages[i];
+        let keys = messagePubKeyMap.get(msg);
+        if (keys === void 0) {
+          keys = [];
+          messagePubKeyMap.set(msg, keys);
+        }
+        keys.push(pub);
+      }
+      const paired = [];
+      const G2 = PubCurve.Point.BASE;
+      try {
+        for (const [msg, keys] of messagePubKeyMap) {
+          const groupPublicKey = keys.reduce((acc, msg2) => acc.add(msg2));
+          paired.push(pair(groupPublicKey, msg));
+        }
+        paired.push(pair(G2.negate(), sig));
+        return Fp122.eql(pairingBatch(paired), Fp122.ONE);
+      } catch {
+        return false;
+      }
+    },
+    // Adds a bunch of public key points together.
+    // pk1 + pk2 + pk3 = pkA
+    aggregatePublicKeys(publicKeys) {
+      aNonEmpty(publicKeys);
+      publicKeys = publicKeys.map((pub) => normPub(pub));
+      const agg = publicKeys.reduce((sum, p2) => sum.add(p2), PubCurve.Point.ZERO);
+      agg.assertValidity();
+      return agg;
+    },
+    // Adds a bunch of signature points together.
+    // pk1 + pk2 + pk3 = pkA
+    aggregateSignatures(signatures) {
+      aNonEmpty(signatures);
+      signatures = signatures.map((sig) => normSig(sig));
+      const agg = signatures.reduce((sum, s2) => sum.add(s2), SigCurve.Point.ZERO);
+      agg.assertValidity();
+      return agg;
+    },
+    hash(messageBytes, DST) {
+      abytes(messageBytes);
+      const opts = DST ? { DST } : void 0;
+      return SigCurve.hashToCurve(messageBytes, opts);
+    },
+    Signature: SignatureCoder
+  };
+}
+function bls(CURVE) {
+  const { Fp: Fp3, Fr, Fp2: Fp22, Fp6: Fp62, Fp12: Fp122 } = CURVE.fields;
+  const G1_ = weierstrassPoints(CURVE.G1);
+  const G1 = Object.assign(G1_, createHasher(G1_.Point, CURVE.G1.mapToCurve, {
+    ...CURVE.htfDefaults,
+    ...CURVE.G1.htfDefaults
+  }));
+  const G2_ = weierstrassPoints(CURVE.G2);
+  const G2 = Object.assign(G2_, createHasher(G2_.Point, CURVE.G2.mapToCurve, {
+    ...CURVE.htfDefaults,
+    ...CURVE.G2.htfDefaults
+  }));
+  const pairingRes = createBlsPairing(CURVE.fields, G1.Point, G2.Point, {
+    ...CURVE.params,
+    postPrecompute: CURVE.postPrecompute
+  });
+  const { millerLoopBatch, pairing, pairingBatch, calcPairingPrecomputes } = pairingRes;
+  const longSignatures = createBlsSig(pairingRes, G1, G2, CURVE.G2.Signature, false);
+  const shortSignatures = createBlsSig(pairingRes, G2, G1, CURVE.G1.ShortSignature, true);
+  const rand = CURVE.randomBytes || randomBytes;
+  const randomSecretKey = () => {
+    const length = getMinHashLength(Fr.ORDER);
+    return mapHashToField(rand(length), Fr.ORDER);
+  };
+  const utils = {
+    randomSecretKey,
+    randomPrivateKey: randomSecretKey,
+    calcPairingPrecomputes
+  };
+  const { ShortSignature } = CURVE.G1;
+  const { Signature } = CURVE.G2;
+  function normP1Hash(point, htfOpts) {
+    return point instanceof G1.Point ? point : shortSignatures.hash(ensureBytes("point", point), htfOpts == null ? void 0 : htfOpts.DST);
+  }
+  function normP2Hash(point, htfOpts) {
+    return point instanceof G2.Point ? point : longSignatures.hash(ensureBytes("point", point), htfOpts == null ? void 0 : htfOpts.DST);
+  }
+  function getPublicKey(privateKey) {
+    return longSignatures.getPublicKey(privateKey).toBytes(true);
+  }
+  function getPublicKeyForShortSignatures(privateKey) {
+    return shortSignatures.getPublicKey(privateKey).toBytes(true);
+  }
+  function sign(message, privateKey, htfOpts) {
+    const Hm = normP2Hash(message, htfOpts);
+    const S2 = longSignatures.sign(Hm, privateKey);
+    return message instanceof G2.Point ? S2 : Signature.toBytes(S2);
+  }
+  function signShortSignature(message, privateKey, htfOpts) {
+    const Hm = normP1Hash(message, htfOpts);
+    const S2 = shortSignatures.sign(Hm, privateKey);
+    return message instanceof G1.Point ? S2 : ShortSignature.toBytes(S2);
+  }
+  function verify(signature, message, publicKey, htfOpts) {
+    const Hm = normP2Hash(message, htfOpts);
+    return longSignatures.verify(signature, Hm, publicKey);
+  }
+  function verifyShortSignature(signature, message, publicKey, htfOpts) {
+    const Hm = normP1Hash(message, htfOpts);
+    return shortSignatures.verify(signature, Hm, publicKey);
+  }
+  function aggregatePublicKeys(publicKeys) {
+    const agg = longSignatures.aggregatePublicKeys(publicKeys);
+    return publicKeys[0] instanceof G1.Point ? agg : agg.toBytes(true);
+  }
+  function aggregateSignatures(signatures) {
+    const agg = longSignatures.aggregateSignatures(signatures);
+    return signatures[0] instanceof G2.Point ? agg : Signature.toBytes(agg);
+  }
+  function aggregateShortSignatures(signatures) {
+    const agg = shortSignatures.aggregateSignatures(signatures);
+    return signatures[0] instanceof G1.Point ? agg : ShortSignature.toBytes(agg);
+  }
+  function verifyBatch(signature, messages, publicKeys, htfOpts) {
+    const Hm = messages.map((m2) => normP2Hash(m2, htfOpts));
+    return longSignatures.verifyBatch(signature, Hm, publicKeys);
+  }
+  G1.Point.BASE.precompute(4);
+  return {
+    longSignatures,
+    shortSignatures,
+    millerLoopBatch,
+    pairing,
+    pairingBatch,
+    verifyBatch,
+    fields: {
+      Fr,
+      Fp: Fp3,
+      Fp2: Fp22,
+      Fp6: Fp62,
+      Fp12: Fp122
+    },
+    params: {
+      ateLoopSize: CURVE.params.ateLoopSize,
+      twistType: CURVE.params.twistType,
+      // deprecated
+      r: CURVE.params.r,
+      G1b: CURVE.G1.b,
+      G2b: CURVE.G2.b
+    },
+    utils,
+    // deprecated
+    getPublicKey,
+    getPublicKeyForShortSignatures,
+    sign,
+    signShortSignature,
+    verify,
+    verifyShortSignature,
+    aggregatePublicKeys,
+    aggregateSignatures,
+    aggregateShortSignatures,
+    G1,
+    G2,
+    Signature,
+    ShortSignature
+  };
+}
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+const _0n$2 = BigInt(0), _1n$3 = BigInt(1), _2n$3 = BigInt(2), _3n$1 = BigInt(3);
+function calcFrobeniusCoefficients(Fp3, nonResidue, modulus, degree, num = 1, divisor) {
+  const _divisor = BigInt(divisor === void 0 ? degree : divisor);
+  const towerModulus = modulus ** BigInt(degree);
+  const res = [];
+  for (let i = 0; i < num; i++) {
+    const a2 = BigInt(i + 1);
+    const powers = [];
+    for (let j2 = 0, qPower = _1n$3; j2 < degree; j2++) {
+      const power = (a2 * qPower - a2) / _divisor % towerModulus;
+      powers.push(Fp3.pow(nonResidue, power));
+      qPower *= modulus;
+    }
+    res.push(powers);
+  }
+  return res;
+}
+function psiFrobenius(Fp3, Fp22, base) {
+  const PSI_X = Fp22.pow(base, (Fp3.ORDER - _1n$3) / _3n$1);
+  const PSI_Y = Fp22.pow(base, (Fp3.ORDER - _1n$3) / _2n$3);
+  function psi(x2, y2) {
+    const x22 = Fp22.mul(Fp22.frobeniusMap(x2, 1), PSI_X);
+    const y22 = Fp22.mul(Fp22.frobeniusMap(y2, 1), PSI_Y);
+    return [x22, y22];
+  }
+  const PSI2_X = Fp22.pow(base, (Fp3.ORDER ** _2n$3 - _1n$3) / _3n$1);
+  const PSI2_Y = Fp22.pow(base, (Fp3.ORDER ** _2n$3 - _1n$3) / _2n$3);
+  if (!Fp22.eql(PSI2_Y, Fp22.neg(Fp22.ONE)))
+    throw new Error("psiFrobenius: PSI2_Y!==-1");
+  function psi2(x2, y2) {
+    return [Fp22.mul(x2, PSI2_X), Fp22.neg(y2)];
+  }
+  const mapAffine = (fn) => (c2, P2) => {
+    const affine = P2.toAffine();
+    const p2 = fn(affine.x, affine.y);
+    return c2.fromAffine({ x: p2[0], y: p2[1] });
+  };
+  const G2psi3 = mapAffine(psi);
+  const G2psi22 = mapAffine(psi2);
+  return { psi, psi2, G2psi: G2psi3, G2psi2: G2psi22, PSI_X, PSI_Y, PSI2_X, PSI2_Y };
+}
+const Fp2fromBigTuple = (Fp3, tuple) => {
+  if (tuple.length !== 2)
+    throw new Error("invalid tuple");
+  const fps = tuple.map((n) => Fp3.create(n));
+  return { c0: fps[0], c1: fps[1] };
+};
+class _Field2 {
+  constructor(Fp3, opts = {}) {
+    this.MASK = _1n$3;
+    const ORDER = Fp3.ORDER;
+    const FP2_ORDER = ORDER * ORDER;
+    this.Fp = Fp3;
+    this.ORDER = FP2_ORDER;
+    this.BITS = bitLen(FP2_ORDER);
+    this.BYTES = Math.ceil(bitLen(FP2_ORDER) / 8);
+    this.isLE = Fp3.isLE;
+    this.ZERO = { c0: Fp3.ZERO, c1: Fp3.ZERO };
+    this.ONE = { c0: Fp3.ONE, c1: Fp3.ZERO };
+    this.Fp_NONRESIDUE = Fp3.create(opts.NONRESIDUE || BigInt(-1));
+    this.Fp_div2 = Fp3.div(Fp3.ONE, _2n$3);
+    this.NONRESIDUE = Fp2fromBigTuple(Fp3, opts.FP2_NONRESIDUE);
+    this.FROBENIUS_COEFFICIENTS = calcFrobeniusCoefficients(Fp3, this.Fp_NONRESIDUE, Fp3.ORDER, 2)[0];
+    this.mulByB = opts.Fp2mulByB;
+    Object.seal(this);
+  }
+  fromBigTuple(tuple) {
+    return Fp2fromBigTuple(this.Fp, tuple);
+  }
+  create(num) {
+    return num;
+  }
+  isValid({ c0, c1 }) {
+    function isValidC(num, ORDER) {
+      return typeof num === "bigint" && _0n$2 <= num && num < ORDER;
+    }
+    return isValidC(c0, this.ORDER) && isValidC(c1, this.ORDER);
+  }
+  is0({ c0, c1 }) {
+    return this.Fp.is0(c0) && this.Fp.is0(c1);
+  }
+  isValidNot0(num) {
+    return !this.is0(num) && this.isValid(num);
+  }
+  eql({ c0, c1 }, { c0: r0, c1: r1 }) {
+    return this.Fp.eql(c0, r0) && this.Fp.eql(c1, r1);
+  }
+  neg({ c0, c1 }) {
+    return { c0: this.Fp.neg(c0), c1: this.Fp.neg(c1) };
+  }
+  pow(num, power) {
+    return FpPow(this, num, power);
+  }
+  invertBatch(nums) {
+    return FpInvertBatch(this, nums);
+  }
+  // Normalized
+  add(f1, f2) {
+    const { c0, c1 } = f1;
+    const { c0: r0, c1: r1 } = f2;
+    return {
+      c0: this.Fp.add(c0, r0),
+      c1: this.Fp.add(c1, r1)
+    };
+  }
+  sub({ c0, c1 }, { c0: r0, c1: r1 }) {
+    return {
+      c0: this.Fp.sub(c0, r0),
+      c1: this.Fp.sub(c1, r1)
+    };
+  }
+  mul({ c0, c1 }, rhs) {
+    const { Fp: Fp3 } = this;
+    if (typeof rhs === "bigint")
+      return { c0: Fp3.mul(c0, rhs), c1: Fp3.mul(c1, rhs) };
+    const { c0: r0, c1: r1 } = rhs;
+    let t1 = Fp3.mul(c0, r0);
+    let t2 = Fp3.mul(c1, r1);
+    const o0 = Fp3.sub(t1, t2);
+    const o1 = Fp3.sub(Fp3.mul(Fp3.add(c0, c1), Fp3.add(r0, r1)), Fp3.add(t1, t2));
+    return { c0: o0, c1: o1 };
+  }
+  sqr({ c0, c1 }) {
+    const { Fp: Fp3 } = this;
+    const a2 = Fp3.add(c0, c1);
+    const b2 = Fp3.sub(c0, c1);
+    const c2 = Fp3.add(c0, c0);
+    return { c0: Fp3.mul(a2, b2), c1: Fp3.mul(c2, c1) };
+  }
+  // NonNormalized stuff
+  addN(a2, b2) {
+    return this.add(a2, b2);
+  }
+  subN(a2, b2) {
+    return this.sub(a2, b2);
+  }
+  mulN(a2, b2) {
+    return this.mul(a2, b2);
+  }
+  sqrN(a2) {
+    return this.sqr(a2);
+  }
+  // Why inversion for bigint inside Fp instead of Fp2? it is even used in that context?
+  div(lhs, rhs) {
+    const { Fp: Fp3 } = this;
+    return this.mul(lhs, typeof rhs === "bigint" ? Fp3.inv(Fp3.create(rhs)) : this.inv(rhs));
+  }
+  inv({ c0: a2, c1: b2 }) {
+    const { Fp: Fp3 } = this;
+    const factor = Fp3.inv(Fp3.create(a2 * a2 + b2 * b2));
+    return { c0: Fp3.mul(factor, Fp3.create(a2)), c1: Fp3.mul(factor, Fp3.create(-b2)) };
+  }
+  sqrt(num) {
+    const { Fp: Fp3 } = this;
+    const Fp22 = this;
+    const { c0, c1 } = num;
+    if (Fp3.is0(c1)) {
+      if (FpLegendre(Fp3, c0) === 1)
+        return Fp22.create({ c0: Fp3.sqrt(c0), c1: Fp3.ZERO });
+      else
+        return Fp22.create({ c0: Fp3.ZERO, c1: Fp3.sqrt(Fp3.div(c0, this.Fp_NONRESIDUE)) });
+    }
+    const a2 = Fp3.sqrt(Fp3.sub(Fp3.sqr(c0), Fp3.mul(Fp3.sqr(c1), this.Fp_NONRESIDUE)));
+    let d2 = Fp3.mul(Fp3.add(a2, c0), this.Fp_div2);
+    const legendre = FpLegendre(Fp3, d2);
+    if (legendre === -1)
+      d2 = Fp3.sub(d2, a2);
+    const a0 = Fp3.sqrt(d2);
+    const candidateSqrt = Fp22.create({ c0: a0, c1: Fp3.div(Fp3.mul(c1, this.Fp_div2), a0) });
+    if (!Fp22.eql(Fp22.sqr(candidateSqrt), num))
+      throw new Error("Cannot find square root");
+    const x1 = candidateSqrt;
+    const x2 = Fp22.neg(x1);
+    const { re: re1, im: im1 } = Fp22.reim(x1);
+    const { re: re2, im: im2 } = Fp22.reim(x2);
+    if (im1 > im2 || im1 === im2 && re1 > re2)
+      return x1;
+    return x2;
+  }
+  // Same as sgn0_m_eq_2 in RFC 9380
+  isOdd(x2) {
+    const { re: x0, im: x1 } = this.reim(x2);
+    const sign_0 = x0 % _2n$3;
+    const zero_0 = x0 === _0n$2;
+    const sign_1 = x1 % _2n$3;
+    return BigInt(sign_0 || zero_0 && sign_1) == _1n$3;
+  }
+  // Bytes util
+  fromBytes(b2) {
+    const { Fp: Fp3 } = this;
+    if (b2.length !== this.BYTES)
+      throw new Error("fromBytes invalid length=" + b2.length);
+    return { c0: Fp3.fromBytes(b2.subarray(0, Fp3.BYTES)), c1: Fp3.fromBytes(b2.subarray(Fp3.BYTES)) };
+  }
+  toBytes({ c0, c1 }) {
+    return concatBytes(this.Fp.toBytes(c0), this.Fp.toBytes(c1));
+  }
+  cmov({ c0, c1 }, { c0: r0, c1: r1 }, c2) {
+    return {
+      c0: this.Fp.cmov(c0, r0, c2),
+      c1: this.Fp.cmov(c1, r1, c2)
+    };
+  }
+  reim({ c0, c1 }) {
+    return { re: c0, im: c1 };
+  }
+  Fp4Square(a2, b2) {
+    const Fp22 = this;
+    const a22 = Fp22.sqr(a2);
+    const b22 = Fp22.sqr(b2);
+    return {
+      first: Fp22.add(Fp22.mulByNonresidue(b22), a22),
+      // b² * Nonresidue + a²
+      second: Fp22.sub(Fp22.sub(Fp22.sqr(Fp22.add(a2, b2)), a22), b22)
+      // (a + b)² - a² - b²
+    };
+  }
+  // multiply by u + 1
+  mulByNonresidue({ c0, c1 }) {
+    return this.mul({ c0, c1 }, this.NONRESIDUE);
+  }
+  frobeniusMap({ c0, c1 }, power) {
+    return {
+      c0,
+      c1: this.Fp.mul(c1, this.FROBENIUS_COEFFICIENTS[power % 2])
+    };
+  }
+}
+class _Field6 {
+  constructor(Fp22) {
+    this.MASK = _1n$3;
+    this.Fp2 = Fp22;
+    this.ORDER = Fp22.ORDER;
+    this.BITS = 3 * Fp22.BITS;
+    this.BYTES = 3 * Fp22.BYTES;
+    this.isLE = Fp22.isLE;
+    this.ZERO = { c0: Fp22.ZERO, c1: Fp22.ZERO, c2: Fp22.ZERO };
+    this.ONE = { c0: Fp22.ONE, c1: Fp22.ZERO, c2: Fp22.ZERO };
+    const { Fp: Fp3 } = Fp22;
+    const frob = calcFrobeniusCoefficients(Fp22, Fp22.NONRESIDUE, Fp3.ORDER, 6, 2, 3);
+    this.FROBENIUS_COEFFICIENTS_1 = frob[0];
+    this.FROBENIUS_COEFFICIENTS_2 = frob[1];
+    Object.seal(this);
+  }
+  add({ c0, c1, c2 }, { c0: r0, c1: r1, c2: r2 }) {
+    const { Fp2: Fp22 } = this;
+    return {
+      c0: Fp22.add(c0, r0),
+      c1: Fp22.add(c1, r1),
+      c2: Fp22.add(c2, r2)
+    };
+  }
+  sub({ c0, c1, c2 }, { c0: r0, c1: r1, c2: r2 }) {
+    const { Fp2: Fp22 } = this;
+    return {
+      c0: Fp22.sub(c0, r0),
+      c1: Fp22.sub(c1, r1),
+      c2: Fp22.sub(c2, r2)
+    };
+  }
+  mul({ c0, c1, c2 }, rhs) {
+    const { Fp2: Fp22 } = this;
+    if (typeof rhs === "bigint") {
+      return {
+        c0: Fp22.mul(c0, rhs),
+        c1: Fp22.mul(c1, rhs),
+        c2: Fp22.mul(c2, rhs)
+      };
+    }
+    const { c0: r0, c1: r1, c2: r2 } = rhs;
+    const t0 = Fp22.mul(c0, r0);
+    const t1 = Fp22.mul(c1, r1);
+    const t2 = Fp22.mul(c2, r2);
+    return {
+      // t0 + (c1 + c2) * (r1 * r2) - (T1 + T2) * (u + 1)
+      c0: Fp22.add(t0, Fp22.mulByNonresidue(Fp22.sub(Fp22.mul(Fp22.add(c1, c2), Fp22.add(r1, r2)), Fp22.add(t1, t2)))),
+      // (c0 + c1) * (r0 + r1) - (T0 + T1) + T2 * (u + 1)
+      c1: Fp22.add(Fp22.sub(Fp22.mul(Fp22.add(c0, c1), Fp22.add(r0, r1)), Fp22.add(t0, t1)), Fp22.mulByNonresidue(t2)),
+      // T1 + (c0 + c2) * (r0 + r2) - T0 + T2
+      c2: Fp22.sub(Fp22.add(t1, Fp22.mul(Fp22.add(c0, c2), Fp22.add(r0, r2))), Fp22.add(t0, t2))
+    };
+  }
+  sqr({ c0, c1, c2 }) {
+    const { Fp2: Fp22 } = this;
+    let t0 = Fp22.sqr(c0);
+    let t1 = Fp22.mul(Fp22.mul(c0, c1), _2n$3);
+    let t3 = Fp22.mul(Fp22.mul(c1, c2), _2n$3);
+    let t4 = Fp22.sqr(c2);
+    return {
+      c0: Fp22.add(Fp22.mulByNonresidue(t3), t0),
+      // T3 * (u + 1) + T0
+      c1: Fp22.add(Fp22.mulByNonresidue(t4), t1),
+      // T4 * (u + 1) + T1
+      // T1 + (c0 - c1 + c2)² + T3 - T0 - T4
+      c2: Fp22.sub(Fp22.sub(Fp22.add(Fp22.add(t1, Fp22.sqr(Fp22.add(Fp22.sub(c0, c1), c2))), t3), t0), t4)
+    };
+  }
+  addN(a2, b2) {
+    return this.add(a2, b2);
+  }
+  subN(a2, b2) {
+    return this.sub(a2, b2);
+  }
+  mulN(a2, b2) {
+    return this.mul(a2, b2);
+  }
+  sqrN(a2) {
+    return this.sqr(a2);
+  }
+  create(num) {
+    return num;
+  }
+  isValid({ c0, c1, c2 }) {
+    const { Fp2: Fp22 } = this;
+    return Fp22.isValid(c0) && Fp22.isValid(c1) && Fp22.isValid(c2);
+  }
+  is0({ c0, c1, c2 }) {
+    const { Fp2: Fp22 } = this;
+    return Fp22.is0(c0) && Fp22.is0(c1) && Fp22.is0(c2);
+  }
+  isValidNot0(num) {
+    return !this.is0(num) && this.isValid(num);
+  }
+  neg({ c0, c1, c2 }) {
+    const { Fp2: Fp22 } = this;
+    return { c0: Fp22.neg(c0), c1: Fp22.neg(c1), c2: Fp22.neg(c2) };
+  }
+  eql({ c0, c1, c2 }, { c0: r0, c1: r1, c2: r2 }) {
+    const { Fp2: Fp22 } = this;
+    return Fp22.eql(c0, r0) && Fp22.eql(c1, r1) && Fp22.eql(c2, r2);
+  }
+  sqrt(_2) {
+    return notImplemented();
+  }
+  // Do we need division by bigint at all? Should be done via order:
+  div(lhs, rhs) {
+    const { Fp2: Fp22 } = this;
+    const { Fp: Fp3 } = Fp22;
+    return this.mul(lhs, typeof rhs === "bigint" ? Fp3.inv(Fp3.create(rhs)) : this.inv(rhs));
+  }
+  pow(num, power) {
+    return FpPow(this, num, power);
+  }
+  invertBatch(nums) {
+    return FpInvertBatch(this, nums);
+  }
+  inv({ c0, c1, c2 }) {
+    const { Fp2: Fp22 } = this;
+    let t0 = Fp22.sub(Fp22.sqr(c0), Fp22.mulByNonresidue(Fp22.mul(c2, c1)));
+    let t1 = Fp22.sub(Fp22.mulByNonresidue(Fp22.sqr(c2)), Fp22.mul(c0, c1));
+    let t2 = Fp22.sub(Fp22.sqr(c1), Fp22.mul(c0, c2));
+    let t4 = Fp22.inv(Fp22.add(Fp22.mulByNonresidue(Fp22.add(Fp22.mul(c2, t1), Fp22.mul(c1, t2))), Fp22.mul(c0, t0)));
+    return { c0: Fp22.mul(t4, t0), c1: Fp22.mul(t4, t1), c2: Fp22.mul(t4, t2) };
+  }
+  // Bytes utils
+  fromBytes(b2) {
+    const { Fp2: Fp22 } = this;
+    if (b2.length !== this.BYTES)
+      throw new Error("fromBytes invalid length=" + b2.length);
+    const B2 = Fp22.BYTES;
+    return {
+      c0: Fp22.fromBytes(b2.subarray(0, B2)),
+      c1: Fp22.fromBytes(b2.subarray(B2, B2 * 2)),
+      c2: Fp22.fromBytes(b2.subarray(2 * B2))
+    };
+  }
+  toBytes({ c0, c1, c2 }) {
+    const { Fp2: Fp22 } = this;
+    return concatBytes(Fp22.toBytes(c0), Fp22.toBytes(c1), Fp22.toBytes(c2));
+  }
+  cmov({ c0, c1, c2 }, { c0: r0, c1: r1, c2: r2 }, c3) {
+    const { Fp2: Fp22 } = this;
+    return {
+      c0: Fp22.cmov(c0, r0, c3),
+      c1: Fp22.cmov(c1, r1, c3),
+      c2: Fp22.cmov(c2, r2, c3)
+    };
+  }
+  fromBigSix(t) {
+    const { Fp2: Fp22 } = this;
+    if (!Array.isArray(t) || t.length !== 6)
+      throw new Error("invalid Fp6 usage");
+    return {
+      c0: Fp22.fromBigTuple(t.slice(0, 2)),
+      c1: Fp22.fromBigTuple(t.slice(2, 4)),
+      c2: Fp22.fromBigTuple(t.slice(4, 6))
+    };
+  }
+  frobeniusMap({ c0, c1, c2 }, power) {
+    const { Fp2: Fp22 } = this;
+    return {
+      c0: Fp22.frobeniusMap(c0, power),
+      c1: Fp22.mul(Fp22.frobeniusMap(c1, power), this.FROBENIUS_COEFFICIENTS_1[power % 6]),
+      c2: Fp22.mul(Fp22.frobeniusMap(c2, power), this.FROBENIUS_COEFFICIENTS_2[power % 6])
+    };
+  }
+  mulByFp2({ c0, c1, c2 }, rhs) {
+    const { Fp2: Fp22 } = this;
+    return {
+      c0: Fp22.mul(c0, rhs),
+      c1: Fp22.mul(c1, rhs),
+      c2: Fp22.mul(c2, rhs)
+    };
+  }
+  mulByNonresidue({ c0, c1, c2 }) {
+    const { Fp2: Fp22 } = this;
+    return { c0: Fp22.mulByNonresidue(c2), c1: c0, c2: c1 };
+  }
+  // Sparse multiplication
+  mul1({ c0, c1, c2 }, b1) {
+    const { Fp2: Fp22 } = this;
+    return {
+      c0: Fp22.mulByNonresidue(Fp22.mul(c2, b1)),
+      c1: Fp22.mul(c0, b1),
+      c2: Fp22.mul(c1, b1)
+    };
+  }
+  // Sparse multiplication
+  mul01({ c0, c1, c2 }, b0, b1) {
+    const { Fp2: Fp22 } = this;
+    let t0 = Fp22.mul(c0, b0);
+    let t1 = Fp22.mul(c1, b1);
+    return {
+      // ((c1 + c2) * b1 - T1) * (u + 1) + T0
+      c0: Fp22.add(Fp22.mulByNonresidue(Fp22.sub(Fp22.mul(Fp22.add(c1, c2), b1), t1)), t0),
+      // (b0 + b1) * (c0 + c1) - T0 - T1
+      c1: Fp22.sub(Fp22.sub(Fp22.mul(Fp22.add(b0, b1), Fp22.add(c0, c1)), t0), t1),
+      // (c0 + c2) * b0 - T0 + T1
+      c2: Fp22.add(Fp22.sub(Fp22.mul(Fp22.add(c0, c2), b0), t0), t1)
+    };
+  }
+}
+class _Field12 {
+  constructor(Fp62, opts) {
+    this.MASK = _1n$3;
+    const { Fp2: Fp22 } = Fp62;
+    const { Fp: Fp3 } = Fp22;
+    this.Fp6 = Fp62;
+    this.ORDER = Fp22.ORDER;
+    this.BITS = 2 * Fp62.BITS;
+    this.BYTES = 2 * Fp62.BYTES;
+    this.isLE = Fp62.isLE;
+    this.ZERO = { c0: Fp62.ZERO, c1: Fp62.ZERO };
+    this.ONE = { c0: Fp62.ONE, c1: Fp62.ZERO };
+    this.FROBENIUS_COEFFICIENTS = calcFrobeniusCoefficients(Fp22, Fp22.NONRESIDUE, Fp3.ORDER, 12, 1, 6)[0];
+    this.X_LEN = opts.X_LEN;
+    this.finalExponentiate = opts.Fp12finalExponentiate;
+  }
+  create(num) {
+    return num;
+  }
+  isValid({ c0, c1 }) {
+    const { Fp6: Fp62 } = this;
+    return Fp62.isValid(c0) && Fp62.isValid(c1);
+  }
+  is0({ c0, c1 }) {
+    const { Fp6: Fp62 } = this;
+    return Fp62.is0(c0) && Fp62.is0(c1);
+  }
+  isValidNot0(num) {
+    return !this.is0(num) && this.isValid(num);
+  }
+  neg({ c0, c1 }) {
+    const { Fp6: Fp62 } = this;
+    return { c0: Fp62.neg(c0), c1: Fp62.neg(c1) };
+  }
+  eql({ c0, c1 }, { c0: r0, c1: r1 }) {
+    const { Fp6: Fp62 } = this;
+    return Fp62.eql(c0, r0) && Fp62.eql(c1, r1);
+  }
+  sqrt(_2) {
+    notImplemented();
+  }
+  inv({ c0, c1 }) {
+    const { Fp6: Fp62 } = this;
+    let t = Fp62.inv(Fp62.sub(Fp62.sqr(c0), Fp62.mulByNonresidue(Fp62.sqr(c1))));
+    return { c0: Fp62.mul(c0, t), c1: Fp62.neg(Fp62.mul(c1, t)) };
+  }
+  div(lhs, rhs) {
+    const { Fp6: Fp62 } = this;
+    const { Fp2: Fp22 } = Fp62;
+    const { Fp: Fp3 } = Fp22;
+    return this.mul(lhs, typeof rhs === "bigint" ? Fp3.inv(Fp3.create(rhs)) : this.inv(rhs));
+  }
+  pow(num, power) {
+    return FpPow(this, num, power);
+  }
+  invertBatch(nums) {
+    return FpInvertBatch(this, nums);
+  }
+  // Normalized
+  add({ c0, c1 }, { c0: r0, c1: r1 }) {
+    const { Fp6: Fp62 } = this;
+    return {
+      c0: Fp62.add(c0, r0),
+      c1: Fp62.add(c1, r1)
+    };
+  }
+  sub({ c0, c1 }, { c0: r0, c1: r1 }) {
+    const { Fp6: Fp62 } = this;
+    return {
+      c0: Fp62.sub(c0, r0),
+      c1: Fp62.sub(c1, r1)
+    };
+  }
+  mul({ c0, c1 }, rhs) {
+    const { Fp6: Fp62 } = this;
+    if (typeof rhs === "bigint")
+      return { c0: Fp62.mul(c0, rhs), c1: Fp62.mul(c1, rhs) };
+    let { c0: r0, c1: r1 } = rhs;
+    let t1 = Fp62.mul(c0, r0);
+    let t2 = Fp62.mul(c1, r1);
+    return {
+      c0: Fp62.add(t1, Fp62.mulByNonresidue(t2)),
+      // T1 + T2 * v
+      // (c0 + c1) * (r0 + r1) - (T1 + T2)
+      c1: Fp62.sub(Fp62.mul(Fp62.add(c0, c1), Fp62.add(r0, r1)), Fp62.add(t1, t2))
+    };
+  }
+  sqr({ c0, c1 }) {
+    const { Fp6: Fp62 } = this;
+    let ab = Fp62.mul(c0, c1);
+    return {
+      // (c1 * v + c0) * (c0 + c1) - AB - AB * v
+      c0: Fp62.sub(Fp62.sub(Fp62.mul(Fp62.add(Fp62.mulByNonresidue(c1), c0), Fp62.add(c0, c1)), ab), Fp62.mulByNonresidue(ab)),
+      c1: Fp62.add(ab, ab)
+    };
+  }
+  // NonNormalized stuff
+  addN(a2, b2) {
+    return this.add(a2, b2);
+  }
+  subN(a2, b2) {
+    return this.sub(a2, b2);
+  }
+  mulN(a2, b2) {
+    return this.mul(a2, b2);
+  }
+  sqrN(a2) {
+    return this.sqr(a2);
+  }
+  // Bytes utils
+  fromBytes(b2) {
+    const { Fp6: Fp62 } = this;
+    if (b2.length !== this.BYTES)
+      throw new Error("fromBytes invalid length=" + b2.length);
+    return {
+      c0: Fp62.fromBytes(b2.subarray(0, Fp62.BYTES)),
+      c1: Fp62.fromBytes(b2.subarray(Fp62.BYTES))
+    };
+  }
+  toBytes({ c0, c1 }) {
+    const { Fp6: Fp62 } = this;
+    return concatBytes(Fp62.toBytes(c0), Fp62.toBytes(c1));
+  }
+  cmov({ c0, c1 }, { c0: r0, c1: r1 }, c2) {
+    const { Fp6: Fp62 } = this;
+    return {
+      c0: Fp62.cmov(c0, r0, c2),
+      c1: Fp62.cmov(c1, r1, c2)
+    };
+  }
+  // Utils
+  // toString() {
+  //   return '' + 'Fp12(' + this.c0 + this.c1 + '* w');
+  // },
+  // fromTuple(c: [Fp6, Fp6]) {
+  //   return new Fp12(...c);
+  // }
+  fromBigTwelve(t) {
+    const { Fp6: Fp62 } = this;
+    return {
+      c0: Fp62.fromBigSix(t.slice(0, 6)),
+      c1: Fp62.fromBigSix(t.slice(6, 12))
+    };
+  }
+  // Raises to q**i -th power
+  frobeniusMap(lhs, power) {
+    const { Fp6: Fp62 } = this;
+    const { Fp2: Fp22 } = Fp62;
+    const { c0, c1, c2 } = Fp62.frobeniusMap(lhs.c1, power);
+    const coeff = this.FROBENIUS_COEFFICIENTS[power % 12];
+    return {
+      c0: Fp62.frobeniusMap(lhs.c0, power),
+      c1: Fp62.create({
+        c0: Fp22.mul(c0, coeff),
+        c1: Fp22.mul(c1, coeff),
+        c2: Fp22.mul(c2, coeff)
+      })
+    };
+  }
+  mulByFp2({ c0, c1 }, rhs) {
+    const { Fp6: Fp62 } = this;
+    return {
+      c0: Fp62.mulByFp2(c0, rhs),
+      c1: Fp62.mulByFp2(c1, rhs)
+    };
+  }
+  conjugate({ c0, c1 }) {
+    return { c0, c1: this.Fp6.neg(c1) };
+  }
+  // Sparse multiplication
+  mul014({ c0, c1 }, o0, o1, o4) {
+    const { Fp6: Fp62 } = this;
+    const { Fp2: Fp22 } = Fp62;
+    let t0 = Fp62.mul01(c0, o0, o1);
+    let t1 = Fp62.mul1(c1, o4);
+    return {
+      c0: Fp62.add(Fp62.mulByNonresidue(t1), t0),
+      // T1 * v + T0
+      // (c1 + c0) * [o0, o1+o4] - T0 - T1
+      c1: Fp62.sub(Fp62.sub(Fp62.mul01(Fp62.add(c1, c0), o0, Fp22.add(o1, o4)), t0), t1)
+    };
+  }
+  mul034({ c0, c1 }, o0, o3, o4) {
+    const { Fp6: Fp62 } = this;
+    const { Fp2: Fp22 } = Fp62;
+    const a2 = Fp62.create({
+      c0: Fp22.mul(c0.c0, o0),
+      c1: Fp22.mul(c0.c1, o0),
+      c2: Fp22.mul(c0.c2, o0)
+    });
+    const b2 = Fp62.mul01(c1, o3, o4);
+    const e = Fp62.mul01(Fp62.add(c0, c1), Fp22.add(o0, o3), o4);
+    return {
+      c0: Fp62.add(Fp62.mulByNonresidue(b2), a2),
+      c1: Fp62.sub(e, Fp62.add(a2, b2))
+    };
+  }
+  // A cyclotomic group is a subgroup of Fp^n defined by
+  //   GΦₙ(p) = {α ∈ Fpⁿ : α^Φₙ(p) = 1}
+  // The result of any pairing is in a cyclotomic subgroup
+  // https://eprint.iacr.org/2009/565.pdf
+  // https://eprint.iacr.org/2010/354.pdf
+  _cyclotomicSquare({ c0, c1 }) {
+    const { Fp6: Fp62 } = this;
+    const { Fp2: Fp22 } = Fp62;
+    const { c0: c0c0, c1: c0c1, c2: c0c2 } = c0;
+    const { c0: c1c0, c1: c1c1, c2: c1c2 } = c1;
+    const { first: t3, second: t4 } = Fp22.Fp4Square(c0c0, c1c1);
+    const { first: t5, second: t6 } = Fp22.Fp4Square(c1c0, c0c2);
+    const { first: t7, second: t8 } = Fp22.Fp4Square(c0c1, c1c2);
+    const t9 = Fp22.mulByNonresidue(t8);
+    return {
+      c0: Fp62.create({
+        c0: Fp22.add(Fp22.mul(Fp22.sub(t3, c0c0), _2n$3), t3),
+        // 2 * (T3 - c0c0)  + T3
+        c1: Fp22.add(Fp22.mul(Fp22.sub(t5, c0c1), _2n$3), t5),
+        // 2 * (T5 - c0c1)  + T5
+        c2: Fp22.add(Fp22.mul(Fp22.sub(t7, c0c2), _2n$3), t7)
+      }),
+      // 2 * (T7 - c0c2)  + T7
+      c1: Fp62.create({
+        c0: Fp22.add(Fp22.mul(Fp22.add(t9, c1c0), _2n$3), t9),
+        // 2 * (T9 + c1c0) + T9
+        c1: Fp22.add(Fp22.mul(Fp22.add(t4, c1c1), _2n$3), t4),
+        // 2 * (T4 + c1c1) + T4
+        c2: Fp22.add(Fp22.mul(Fp22.add(t6, c1c2), _2n$3), t6)
+      })
+    };
+  }
+  // https://eprint.iacr.org/2009/565.pdf
+  _cyclotomicExp(num, n) {
+    let z2 = this.ONE;
+    for (let i = this.X_LEN - 1; i >= 0; i--) {
+      z2 = this._cyclotomicSquare(z2);
+      if (bitGet(n, i))
+        z2 = this.mul(z2, num);
+    }
+    return z2;
+  }
+}
+function tower12(opts) {
+  const Fp3 = Field(opts.ORDER);
+  const Fp22 = new _Field2(Fp3, opts);
+  const Fp62 = new _Field6(Fp22);
+  const Fp122 = new _Field12(Fp62, opts);
+  return { Fp: Fp3, Fp2: Fp22, Fp6: Fp62, Fp12: Fp122 };
+}
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+const _0n$1 = BigInt(0), _1n$2 = BigInt(1), _2n$2 = BigInt(2), _3n = BigInt(3), _4n = BigInt(4);
+const BLS_X = BigInt("0xd201000000010000");
+const BLS_X_LEN = bitLen(BLS_X);
+const bls12_381_CURVE_G1 = {
+  p: BigInt("0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab"),
+  n: BigInt("0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001"),
+  h: BigInt("0x396c8c005555e1568c00aaab0000aaab"),
+  a: _0n$1,
+  b: _4n,
+  Gx: BigInt("0x17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb"),
+  Gy: BigInt("0x08b3f481e3aaa0f1a09e30ed741d8ae4fcf5e095d5d00af600db18cb2c04b3edd03cc744a2888ae40caa232946c5e7e1")
+};
+const bls12_381_Fr = Field(bls12_381_CURVE_G1.n, {
+  modFromBytes: true,
+  isLE: true
+});
+const { Fp: Fp$1, Fp2, Fp6, Fp12 } = tower12({
+  ORDER: bls12_381_CURVE_G1.p,
+  X_LEN: BLS_X_LEN,
+  // Finite extension field over irreducible polynominal.
+  // Fp(u) / (u² - β) where β = -1
+  FP2_NONRESIDUE: [_1n$2, _1n$2],
+  Fp2mulByB: ({ c0, c1 }) => {
+    const t0 = Fp$1.mul(c0, _4n);
+    const t1 = Fp$1.mul(c1, _4n);
+    return { c0: Fp$1.sub(t0, t1), c1: Fp$1.add(t0, t1) };
+  },
+  Fp12finalExponentiate: (num) => {
+    const x2 = BLS_X;
+    const t0 = Fp12.div(Fp12.frobeniusMap(num, 6), num);
+    const t1 = Fp12.mul(Fp12.frobeniusMap(t0, 2), t0);
+    const t2 = Fp12.conjugate(Fp12._cyclotomicExp(t1, x2));
+    const t3 = Fp12.mul(Fp12.conjugate(Fp12._cyclotomicSquare(t1)), t2);
+    const t4 = Fp12.conjugate(Fp12._cyclotomicExp(t3, x2));
+    const t5 = Fp12.conjugate(Fp12._cyclotomicExp(t4, x2));
+    const t6 = Fp12.mul(Fp12.conjugate(Fp12._cyclotomicExp(t5, x2)), Fp12._cyclotomicSquare(t2));
+    const t7 = Fp12.conjugate(Fp12._cyclotomicExp(t6, x2));
+    const t2_t5_pow_q2 = Fp12.frobeniusMap(Fp12.mul(t2, t5), 2);
+    const t4_t1_pow_q3 = Fp12.frobeniusMap(Fp12.mul(t4, t1), 3);
+    const t6_t1c_pow_q1 = Fp12.frobeniusMap(Fp12.mul(t6, Fp12.conjugate(t1)), 1);
+    const t7_t3c_t1 = Fp12.mul(Fp12.mul(t7, Fp12.conjugate(t3)), t1);
+    return Fp12.mul(Fp12.mul(Fp12.mul(t2_t5_pow_q2, t4_t1_pow_q3), t6_t1c_pow_q1), t7_t3c_t1);
+  }
+});
+const { G2psi, G2psi2 } = psiFrobenius(Fp$1, Fp2, Fp2.div(Fp2.ONE, Fp2.NONRESIDUE));
+const htfDefaults = Object.freeze({
+  DST: "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_",
+  encodeDST: "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_",
+  p: Fp$1.ORDER,
+  m: 2,
+  k: 128,
+  expand: "xmd",
+  hash: sha256
+});
+const bls12_381_CURVE_G2 = {
+  p: Fp2.ORDER,
+  n: bls12_381_CURVE_G1.n,
+  h: BigInt("0x5d543a95414e7f1091d50792876a202cd91de4547085abaa68a205b2e5a7ddfa628f1cb4d9e82ef21537e293a6691ae1616ec6e786f0c70cf1c38e31c7238e5"),
+  a: Fp2.ZERO,
+  b: Fp2.fromBigTuple([_4n, _4n]),
+  Gx: Fp2.fromBigTuple([
+    BigInt("0x024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"),
+    BigInt("0x13e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e")
+  ]),
+  Gy: Fp2.fromBigTuple([
+    BigInt("0x0ce5d527727d6e118cc9cdc6da2e351aadfd9baa8cbdd3a76d429a695160d12c923ac9cc3baca289e193548608b82801"),
+    BigInt("0x0606c4a02ea734cc32acd2b02bc28b99cb3e287e85a763af267492ab572e99ab3f370d275cec1da1aaa9075ff05f79be")
+  ])
+};
+const COMPZERO = setMask(Fp$1.toBytes(_0n$1), { infinity: true, compressed: true });
+function parseMask(bytes) {
+  bytes = bytes.slice();
+  const mask2 = bytes[0] & 224;
+  const compressed = !!(mask2 >> 7 & 1);
+  const infinity = !!(mask2 >> 6 & 1);
+  const sort = !!(mask2 >> 5 & 1);
+  bytes[0] &= 31;
+  return { compressed, infinity, sort, value: bytes };
+}
+function setMask(bytes, mask2) {
+  if (bytes[0] & 224)
+    throw new Error("setMask: non-empty mask");
+  if (mask2.compressed)
+    bytes[0] |= 128;
+  if (mask2.infinity)
+    bytes[0] |= 64;
+  if (mask2.sort)
+    bytes[0] |= 32;
+  return bytes;
+}
+function pointG1ToBytes(_c2, point, isComp) {
+  const { BYTES: L2, ORDER: P2 } = Fp$1;
+  const is0 = point.is0();
+  const { x: x2, y: y2 } = point.toAffine();
+  if (isComp) {
+    if (is0)
+      return COMPZERO.slice();
+    const sort = Boolean(y2 * _2n$2 / P2);
+    return setMask(numberToBytesBE(x2, L2), { compressed: true, sort });
+  } else {
+    if (is0) {
+      return concatBytes(Uint8Array.of(64), new Uint8Array(2 * L2 - 1));
+    } else {
+      return concatBytes(numberToBytesBE(x2, L2), numberToBytesBE(y2, L2));
+    }
+  }
+}
+function signatureG1ToBytes(point) {
+  point.assertValidity();
+  const { BYTES: L2, ORDER: P2 } = Fp$1;
+  const { x: x2, y: y2 } = point.toAffine();
+  if (point.is0())
+    return COMPZERO.slice();
+  const sort = Boolean(y2 * _2n$2 / P2);
+  return setMask(numberToBytesBE(x2, L2), { compressed: true, sort });
+}
+function pointG1FromBytes(bytes) {
+  const { compressed, infinity, sort, value } = parseMask(bytes);
+  const { BYTES: L2, ORDER: P2 } = Fp$1;
+  if (value.length === 48 && compressed) {
+    const compressedValue = bytesToNumberBE(value);
+    const x2 = Fp$1.create(compressedValue & bitMask(Fp$1.BITS));
+    if (infinity) {
+      if (x2 !== _0n$1)
+        throw new Error("invalid G1 point: non-empty, at infinity, with compression");
+      return { x: _0n$1, y: _0n$1 };
+    }
+    const right = Fp$1.add(Fp$1.pow(x2, _3n), Fp$1.create(bls12_381_CURVE_G1.b));
+    let y2 = Fp$1.sqrt(right);
+    if (!y2)
+      throw new Error("invalid G1 point: compressed point");
+    if (y2 * _2n$2 / P2 !== BigInt(sort))
+      y2 = Fp$1.neg(y2);
+    return { x: Fp$1.create(x2), y: Fp$1.create(y2) };
+  } else if (value.length === 96 && !compressed) {
+    const x2 = bytesToNumberBE(value.subarray(0, L2));
+    const y2 = bytesToNumberBE(value.subarray(L2));
+    if (infinity) {
+      if (x2 !== _0n$1 || y2 !== _0n$1)
+        throw new Error("G1: non-empty point at infinity");
+      return bls12_381.G1.Point.ZERO.toAffine();
+    }
+    return { x: Fp$1.create(x2), y: Fp$1.create(y2) };
+  } else {
+    throw new Error("invalid G1 point: expected 48/96 bytes");
+  }
+}
+function signatureG1FromBytes(hex2) {
+  const { infinity, sort, value } = parseMask(ensureBytes("signatureHex", hex2, 48));
+  const P2 = Fp$1.ORDER;
+  const Point = bls12_381.G1.Point;
+  const compressedValue = bytesToNumberBE(value);
+  if (infinity)
+    return Point.ZERO;
+  const x2 = Fp$1.create(compressedValue & bitMask(Fp$1.BITS));
+  const right = Fp$1.add(Fp$1.pow(x2, _3n), Fp$1.create(bls12_381_CURVE_G1.b));
+  let y2 = Fp$1.sqrt(right);
+  if (!y2)
+    throw new Error("invalid G1 point: compressed");
+  const aflag = BigInt(sort);
+  if (y2 * _2n$2 / P2 !== aflag)
+    y2 = Fp$1.neg(y2);
+  const point = Point.fromAffine({ x: x2, y: y2 });
+  point.assertValidity();
+  return point;
+}
+function pointG2ToBytes(_c2, point, isComp) {
+  const { BYTES: L2, ORDER: P2 } = Fp$1;
+  const is0 = point.is0();
+  const { x: x2, y: y2 } = point.toAffine();
+  if (isComp) {
+    if (is0)
+      return concatBytes(COMPZERO, numberToBytesBE(_0n$1, L2));
+    const flag = Boolean(y2.c1 === _0n$1 ? y2.c0 * _2n$2 / P2 : y2.c1 * _2n$2 / P2);
+    return concatBytes(setMask(numberToBytesBE(x2.c1, L2), { compressed: true, sort: flag }), numberToBytesBE(x2.c0, L2));
+  } else {
+    if (is0)
+      return concatBytes(Uint8Array.of(64), new Uint8Array(4 * L2 - 1));
+    const { re: x0, im: x1 } = Fp2.reim(x2);
+    const { re: y0, im: y1 } = Fp2.reim(y2);
+    return concatBytes(numberToBytesBE(x1, L2), numberToBytesBE(x0, L2), numberToBytesBE(y1, L2), numberToBytesBE(y0, L2));
+  }
+}
+function signatureG2ToBytes(point) {
+  point.assertValidity();
+  const { BYTES: L2 } = Fp$1;
+  if (point.is0())
+    return concatBytes(COMPZERO, numberToBytesBE(_0n$1, L2));
+  const { x: x2, y: y2 } = point.toAffine();
+  const { re: x0, im: x1 } = Fp2.reim(x2);
+  const { re: y0, im: y1 } = Fp2.reim(y2);
+  const tmp = y1 > _0n$1 ? y1 * _2n$2 : y0 * _2n$2;
+  const sort = Boolean(tmp / Fp$1.ORDER & _1n$2);
+  const z2 = x0;
+  return concatBytes(setMask(numberToBytesBE(x1, L2), { sort, compressed: true }), numberToBytesBE(z2, L2));
+}
+function pointG2FromBytes(bytes) {
+  const { BYTES: L2, ORDER: P2 } = Fp$1;
+  const { compressed, infinity, sort, value } = parseMask(bytes);
+  if (!compressed && !infinity && sort || // 00100000
+  !compressed && infinity && sort || // 01100000
+  sort && infinity && compressed) {
+    throw new Error("invalid encoding flag: " + (bytes[0] & 224));
+  }
+  const slc = (b2, from, to) => bytesToNumberBE(b2.slice(from, to));
+  if (value.length === 96 && compressed) {
+    if (infinity) {
+      if (value.reduce((p2, c2) => p2 !== 0 ? c2 + 1 : c2, 0) > 0) {
+        throw new Error("invalid G2 point: compressed");
+      }
+      return { x: Fp2.ZERO, y: Fp2.ZERO };
+    }
+    const x_1 = slc(value, 0, L2);
+    const x_0 = slc(value, L2, 2 * L2);
+    const x2 = Fp2.create({ c0: Fp$1.create(x_0), c1: Fp$1.create(x_1) });
+    const right = Fp2.add(Fp2.pow(x2, _3n), bls12_381_CURVE_G2.b);
+    let y2 = Fp2.sqrt(right);
+    const Y_bit = y2.c1 === _0n$1 ? y2.c0 * _2n$2 / P2 : y2.c1 * _2n$2 / P2 ? _1n$2 : _0n$1;
+    y2 = sort && Y_bit > 0 ? y2 : Fp2.neg(y2);
+    return { x: x2, y: y2 };
+  } else if (value.length === 192 && !compressed) {
+    if (infinity) {
+      if (value.reduce((p2, c2) => p2 !== 0 ? c2 + 1 : c2, 0) > 0) {
+        throw new Error("invalid G2 point: uncompressed");
+      }
+      return { x: Fp2.ZERO, y: Fp2.ZERO };
+    }
+    const x1 = slc(value, 0 * L2, 1 * L2);
+    const x0 = slc(value, 1 * L2, 2 * L2);
+    const y1 = slc(value, 2 * L2, 3 * L2);
+    const y0 = slc(value, 3 * L2, 4 * L2);
+    return { x: Fp2.fromBigTuple([x0, x1]), y: Fp2.fromBigTuple([y0, y1]) };
+  } else {
+    throw new Error("invalid G2 point: expected 96/192 bytes");
+  }
+}
+function signatureG2FromBytes(hex2) {
+  const { ORDER: P2 } = Fp$1;
+  const { infinity, sort, value } = parseMask(ensureBytes("signatureHex", hex2));
+  const Point = bls12_381.G2.Point;
+  const half = value.length / 2;
+  if (half !== 48 && half !== 96)
+    throw new Error("invalid compressed signature length, expected 96/192 bytes");
+  const z1 = bytesToNumberBE(value.slice(0, half));
+  const z2 = bytesToNumberBE(value.slice(half));
+  if (infinity)
+    return Point.ZERO;
+  const x1 = Fp$1.create(z1 & bitMask(Fp$1.BITS));
+  const x2 = Fp$1.create(z2);
+  const x3 = Fp2.create({ c0: x2, c1: x1 });
+  const y2 = Fp2.add(Fp2.pow(x3, _3n), bls12_381_CURVE_G2.b);
+  let y3 = Fp2.sqrt(y2);
+  if (!y3)
+    throw new Error("Failed to find a square root");
+  const { re: y0, im: y1 } = Fp2.reim(y3);
+  const aflag1 = BigInt(sort);
+  const isGreater = y1 > _0n$1 && y1 * _2n$2 / P2 !== aflag1;
+  const is0 = y1 === _0n$1 && y0 * _2n$2 / P2 !== aflag1;
+  if (isGreater || is0)
+    y3 = Fp2.neg(y3);
+  const point = Point.fromAffine({ x: x3, y: y3 });
+  point.assertValidity();
+  return point;
+}
+const bls12_381 = bls({
+  // Fields
+  fields: {
+    Fp: Fp$1,
+    Fp2,
+    Fp6,
+    Fp12,
+    Fr: bls12_381_Fr
+  },
+  // G1: y² = x³ + 4
+  G1: {
+    ...bls12_381_CURVE_G1,
+    Fp: Fp$1,
+    htfDefaults: { ...htfDefaults, m: 1, DST: "BLS_SIG_BLS12381G1_XMD:SHA-256_SSWU_RO_NUL_" },
+    wrapPrivateKey: true,
+    allowInfinityPoint: true,
+    // Checks is the point resides in prime-order subgroup.
+    // point.isTorsionFree() should return true for valid points
+    // It returns false for shitty points.
+    // https://eprint.iacr.org/2021/1130.pdf
+    isTorsionFree: (c2, point) => {
+      const beta = BigInt("0x5f19672fdf76ce51ba69c6076a0f77eaddb3a93be6f89688de17d813620a00022e01fffffffefffe");
+      const phi = new c2(Fp$1.mul(point.X, beta), point.Y, point.Z);
+      const xP = point.multiplyUnsafe(BLS_X).negate();
+      const u2P = xP.multiplyUnsafe(BLS_X);
+      return u2P.equals(phi);
+    },
+    // Clear cofactor of G1
+    // https://eprint.iacr.org/2019/403
+    clearCofactor: (_c2, point) => {
+      return point.multiplyUnsafe(BLS_X).add(point);
+    },
+    mapToCurve: mapToG1,
+    fromBytes: pointG1FromBytes,
+    toBytes: pointG1ToBytes,
+    ShortSignature: {
+      fromBytes(bytes) {
+        abytes(bytes);
+        return signatureG1FromBytes(bytes);
+      },
+      fromHex(hex2) {
+        return signatureG1FromBytes(hex2);
+      },
+      toBytes(point) {
+        return signatureG1ToBytes(point);
+      },
+      toRawBytes(point) {
+        return signatureG1ToBytes(point);
+      },
+      toHex(point) {
+        return bytesToHex(signatureG1ToBytes(point));
+      }
+    }
+  },
+  G2: {
+    ...bls12_381_CURVE_G2,
+    Fp: Fp2,
+    // https://datatracker.ietf.org/doc/html/rfc9380#name-clearing-the-cofactor
+    // https://datatracker.ietf.org/doc/html/rfc9380#name-cofactor-clearing-for-bls12
+    hEff: BigInt("0xbc69f08f2ee75b3584c6a0ea91b352888e2a8e9145ad7689986ff031508ffe1329c2f178731db956d82bf015d1212b02ec0ec69d7477c1ae954cbc06689f6a359894c0adebbf6b4e8020005aaa95551"),
+    htfDefaults: { ...htfDefaults },
+    wrapPrivateKey: true,
+    allowInfinityPoint: true,
+    mapToCurve: mapToG2,
+    // Checks is the point resides in prime-order subgroup.
+    // point.isTorsionFree() should return true for valid points
+    // It returns false for shitty points.
+    // https://eprint.iacr.org/2021/1130.pdf
+    // Older version: https://eprint.iacr.org/2019/814.pdf
+    isTorsionFree: (c2, P2) => {
+      return P2.multiplyUnsafe(BLS_X).negate().equals(G2psi(c2, P2));
+    },
+    // Maps the point into the prime-order subgroup G2.
+    // clear_cofactor_bls12381_g2 from RFC 9380.
+    // https://eprint.iacr.org/2017/419.pdf
+    // prettier-ignore
+    clearCofactor: (c2, P2) => {
+      const x2 = BLS_X;
+      let t1 = P2.multiplyUnsafe(x2).negate();
+      let t2 = G2psi(c2, P2);
+      let t3 = P2.double();
+      t3 = G2psi2(c2, t3);
+      t3 = t3.subtract(t2);
+      t2 = t1.add(t2);
+      t2 = t2.multiplyUnsafe(x2).negate();
+      t3 = t3.add(t2);
+      t3 = t3.subtract(t1);
+      const Q2 = t3.subtract(P2);
+      return Q2;
+    },
+    fromBytes: pointG2FromBytes,
+    toBytes: pointG2ToBytes,
+    Signature: {
+      fromBytes(bytes) {
+        abytes(bytes);
+        return signatureG2FromBytes(bytes);
+      },
+      fromHex(hex2) {
+        return signatureG2FromBytes(hex2);
+      },
+      toBytes(point) {
+        return signatureG2ToBytes(point);
+      },
+      toRawBytes(point) {
+        return signatureG2ToBytes(point);
+      },
+      toHex(point) {
+        return bytesToHex(signatureG2ToBytes(point));
+      }
+    }
+  },
+  params: {
+    ateLoopSize: BLS_X,
+    // The BLS parameter x for BLS12-381
+    r: bls12_381_CURVE_G1.n,
+    // order; z⁴ − z² + 1; CURVE.n from other curves
+    xNegative: true,
+    twistType: "multiplicative"
+  },
+  htfDefaults
+});
+const isogenyMapG2 = isogenyMap(Fp2, [
+  // xNum
+  [
+    [
+      "0x5c759507e8e333ebb5b7a9a47d7ed8532c52d39fd3a042a88b58423c50ae15d5c2638e343d9c71c6238aaaaaaaa97d6",
+      "0x5c759507e8e333ebb5b7a9a47d7ed8532c52d39fd3a042a88b58423c50ae15d5c2638e343d9c71c6238aaaaaaaa97d6"
+    ],
+    [
+      "0x0",
+      "0x11560bf17baa99bc32126fced787c88f984f87adf7ae0c7f9a208c6b4f20a4181472aaa9cb8d555526a9ffffffffc71a"
+    ],
+    [
+      "0x11560bf17baa99bc32126fced787c88f984f87adf7ae0c7f9a208c6b4f20a4181472aaa9cb8d555526a9ffffffffc71e",
+      "0x8ab05f8bdd54cde190937e76bc3e447cc27c3d6fbd7063fcd104635a790520c0a395554e5c6aaaa9354ffffffffe38d"
+    ],
+    [
+      "0x171d6541fa38ccfaed6dea691f5fb614cb14b4e7f4e810aa22d6108f142b85757098e38d0f671c7188e2aaaaaaaa5ed1",
+      "0x0"
+    ]
+  ],
+  // xDen
+  [
+    [
+      "0x0",
+      "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaa63"
+    ],
+    [
+      "0xc",
+      "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaa9f"
+    ],
+    ["0x1", "0x0"]
+    // LAST 1
+  ],
+  // yNum
+  [
+    [
+      "0x1530477c7ab4113b59a4c18b076d11930f7da5d4a07f649bf54439d87d27e500fc8c25ebf8c92f6812cfc71c71c6d706",
+      "0x1530477c7ab4113b59a4c18b076d11930f7da5d4a07f649bf54439d87d27e500fc8c25ebf8c92f6812cfc71c71c6d706"
+    ],
+    [
+      "0x0",
+      "0x5c759507e8e333ebb5b7a9a47d7ed8532c52d39fd3a042a88b58423c50ae15d5c2638e343d9c71c6238aaaaaaaa97be"
+    ],
+    [
+      "0x11560bf17baa99bc32126fced787c88f984f87adf7ae0c7f9a208c6b4f20a4181472aaa9cb8d555526a9ffffffffc71c",
+      "0x8ab05f8bdd54cde190937e76bc3e447cc27c3d6fbd7063fcd104635a790520c0a395554e5c6aaaa9354ffffffffe38f"
+    ],
+    [
+      "0x124c9ad43b6cf79bfbf7043de3811ad0761b0f37a1e26286b0e977c69aa274524e79097a56dc4bd9e1b371c71c718b10",
+      "0x0"
+    ]
+  ],
+  // yDen
+  [
+    [
+      "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffa8fb",
+      "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffa8fb"
+    ],
+    [
+      "0x0",
+      "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffa9d3"
+    ],
+    [
+      "0x12",
+      "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaa99"
+    ],
+    ["0x1", "0x0"]
+    // LAST 1
+  ]
+].map((i) => i.map((pair) => Fp2.fromBigTuple(pair.map(BigInt)))));
+const isogenyMapG1 = isogenyMap(Fp$1, [
+  // xNum
+  [
+    "0x11a05f2b1e833340b809101dd99815856b303e88a2d7005ff2627b56cdb4e2c85610c2d5f2e62d6eaeac1662734649b7",
+    "0x17294ed3e943ab2f0588bab22147a81c7c17e75b2f6a8417f565e33c70d1e86b4838f2a6f318c356e834eef1b3cb83bb",
+    "0xd54005db97678ec1d1048c5d10a9a1bce032473295983e56878e501ec68e25c958c3e3d2a09729fe0179f9dac9edcb0",
+    "0x1778e7166fcc6db74e0609d307e55412d7f5e4656a8dbf25f1b33289f1b330835336e25ce3107193c5b388641d9b6861",
+    "0xe99726a3199f4436642b4b3e4118e5499db995a1257fb3f086eeb65982fac18985a286f301e77c451154ce9ac8895d9",
+    "0x1630c3250d7313ff01d1201bf7a74ab5db3cb17dd952799b9ed3ab9097e68f90a0870d2dcae73d19cd13c1c66f652983",
+    "0xd6ed6553fe44d296a3726c38ae652bfb11586264f0f8ce19008e218f9c86b2a8da25128c1052ecaddd7f225a139ed84",
+    "0x17b81e7701abdbe2e8743884d1117e53356de5ab275b4db1a682c62ef0f2753339b7c8f8c8f475af9ccb5618e3f0c88e",
+    "0x80d3cf1f9a78fc47b90b33563be990dc43b756ce79f5574a2c596c928c5d1de4fa295f296b74e956d71986a8497e317",
+    "0x169b1f8e1bcfa7c42e0c37515d138f22dd2ecb803a0c5c99676314baf4bb1b7fa3190b2edc0327797f241067be390c9e",
+    "0x10321da079ce07e272d8ec09d2565b0dfa7dccdde6787f96d50af36003b14866f69b771f8c285decca67df3f1605fb7b",
+    "0x6e08c248e260e70bd1e962381edee3d31d79d7e22c837bc23c0bf1bc24c6b68c24b1b80b64d391fa9c8ba2e8ba2d229"
+  ],
+  // xDen
+  [
+    "0x8ca8d548cff19ae18b2e62f4bd3fa6f01d5ef4ba35b48ba9c9588617fc8ac62b558d681be343df8993cf9fa40d21b1c",
+    "0x12561a5deb559c4348b4711298e536367041e8ca0cf0800c0126c2588c48bf5713daa8846cb026e9e5c8276ec82b3bff",
+    "0xb2962fe57a3225e8137e629bff2991f6f89416f5a718cd1fca64e00b11aceacd6a3d0967c94fedcfcc239ba5cb83e19",
+    "0x3425581a58ae2fec83aafef7c40eb545b08243f16b1655154cca8abc28d6fd04976d5243eecf5c4130de8938dc62cd8",
+    "0x13a8e162022914a80a6f1d5f43e7a07dffdfc759a12062bb8d6b44e833b306da9bd29ba81f35781d539d395b3532a21e",
+    "0xe7355f8e4e667b955390f7f0506c6e9395735e9ce9cad4d0a43bcef24b8982f7400d24bc4228f11c02df9a29f6304a5",
+    "0x772caacf16936190f3e0c63e0596721570f5799af53a1894e2e073062aede9cea73b3538f0de06cec2574496ee84a3a",
+    "0x14a7ac2a9d64a8b230b3f5b074cf01996e7f63c21bca68a81996e1cdf9822c580fa5b9489d11e2d311f7d99bbdcc5a5e",
+    "0xa10ecf6ada54f825e920b3dafc7a3cce07f8d1d7161366b74100da67f39883503826692abba43704776ec3a79a1d641",
+    "0x95fc13ab9e92ad4476d6e3eb3a56680f682b4ee96f7d03776df533978f31c1593174e4b4b7865002d6384d168ecdd0a",
+    "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+    // LAST 1
+  ],
+  // yNum
+  [
+    "0x90d97c81ba24ee0259d1f094980dcfa11ad138e48a869522b52af6c956543d3cd0c7aee9b3ba3c2be9845719707bb33",
+    "0x134996a104ee5811d51036d776fb46831223e96c254f383d0f906343eb67ad34d6c56711962fa8bfe097e75a2e41c696",
+    "0xcc786baa966e66f4a384c86a3b49942552e2d658a31ce2c344be4b91400da7d26d521628b00523b8dfe240c72de1f6",
+    "0x1f86376e8981c217898751ad8746757d42aa7b90eeb791c09e4a3ec03251cf9de405aba9ec61deca6355c77b0e5f4cb",
+    "0x8cc03fdefe0ff135caf4fe2a21529c4195536fbe3ce50b879833fd221351adc2ee7f8dc099040a841b6daecf2e8fedb",
+    "0x16603fca40634b6a2211e11db8f0a6a074a7d0d4afadb7bd76505c3d3ad5544e203f6326c95a807299b23ab13633a5f0",
+    "0x4ab0b9bcfac1bbcb2c977d027796b3ce75bb8ca2be184cb5231413c4d634f3747a87ac2460f415ec961f8855fe9d6f2",
+    "0x987c8d5333ab86fde9926bd2ca6c674170a05bfe3bdd81ffd038da6c26c842642f64550fedfe935a15e4ca31870fb29",
+    "0x9fc4018bd96684be88c9e221e4da1bb8f3abd16679dc26c1e8b6e6a1f20cabe69d65201c78607a360370e577bdba587",
+    "0xe1bba7a1186bdb5223abde7ada14a23c42a0ca7915af6fe06985e7ed1e4d43b9b3f7055dd4eba6f2bafaaebca731c30",
+    "0x19713e47937cd1be0dfd0b8f1d43fb93cd2fcbcb6caf493fd1183e416389e61031bf3a5cce3fbafce813711ad011c132",
+    "0x18b46a908f36f6deb918c143fed2edcc523559b8aaf0c2462e6bfe7f911f643249d9cdf41b44d606ce07c8a4d0074d8e",
+    "0xb182cac101b9399d155096004f53f447aa7b12a3426b08ec02710e807b4633f06c851c1919211f20d4c04f00b971ef8",
+    "0x245a394ad1eca9b72fc00ae7be315dc757b3b080d4c158013e6632d3c40659cc6cf90ad1c232a6442d9d3f5db980133",
+    "0x5c129645e44cf1102a159f748c4a3fc5e673d81d7e86568d9ab0f5d396a7ce46ba1049b6579afb7866b1e715475224b",
+    "0x15e6be4e990f03ce4ea50b3b42df2eb5cb181d8f84965a3957add4fa95af01b2b665027efec01c7704b456be69c8b604"
+  ],
+  // yDen
+  [
+    "0x16112c4c3a9c98b252181140fad0eae9601a6de578980be6eec3232b5be72e7a07f3688ef60c206d01479253b03663c1",
+    "0x1962d75c2381201e1a0cbd6c43c348b885c84ff731c4d59ca4a10356f453e01f78a4260763529e3532f6102c2e49a03d",
+    "0x58df3306640da276faaae7d6e8eb15778c4855551ae7f310c35a5dd279cd2eca6757cd636f96f891e2538b53dbf67f2",
+    "0x16b7d288798e5395f20d23bf89edb4d1d115c5dbddbcd30e123da489e726af41727364f2c28297ada8d26d98445f5416",
+    "0xbe0e079545f43e4b00cc912f8228ddcc6d19c9f0f69bbb0542eda0fc9dec916a20b15dc0fd2ededda39142311a5001d",
+    "0x8d9e5297186db2d9fb266eaac783182b70152c65550d881c5ecd87b6f0f5a6449f38db9dfa9cce202c6477faaf9b7ac",
+    "0x166007c08a99db2fc3ba8734ace9824b5eecfdfa8d0cf8ef5dd365bc400a0051d5fa9c01a58b1fb93d1a1399126a775c",
+    "0x16a3ef08be3ea7ea03bcddfabba6ff6ee5a4375efa1f4fd7feb34fd206357132b920f5b00801dee460ee415a15812ed9",
+    "0x1866c8ed336c61231a1be54fd1d74cc4f9fb0ce4c6af5920abc5750c4bf39b4852cfe2f7bb9248836b233d9d55535d4a",
+    "0x167a55cda70a6e1cea820597d94a84903216f763e13d87bb5308592e7ea7d4fbc7385ea3d529b35e346ef48bb8913f55",
+    "0x4d2f259eea405bd48f010a01ad2911d9c6dd039bb61a6290e591b36e636a5c871a5c29f4f83060400f8b49cba8f6aa8",
+    "0xaccbb67481d033ff5852c1e48c50c477f94ff8aefce42d28c0f9a88cea7913516f968986f7ebbea9684b529e2561092",
+    "0xad6b9514c767fe3c3613144b45f1496543346d98adf02267d5ceef9a00d9b8693000763e3b90ac11e99b138573345cc",
+    "0x2660400eb2e4f3b628bdd0d53cd76f2bf565b94e72927c1cb748df27942480e420517bd8714cc80d1fadc1326ed06f7",
+    "0xe0fa1d816ddc03e6b24255e0d7819c171c40f65e273b853324efcd6356caa205ca2f570f13497804415473a1d634b8f",
+    "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+    // LAST 1
+  ]
+].map((i) => i.map((j2) => BigInt(j2))));
+const G1_SWU = mapToCurveSimpleSWU(Fp$1, {
+  A: Fp$1.create(BigInt("0x144698a3b8e9433d693a02c96d4982b0ea985383ee66a8d8e8981aefd881ac98936f8da0e0f97f5cf428082d584c1d")),
+  B: Fp$1.create(BigInt("0x12e2908d11688030018b12e8753eee3b2016c1f0f24f4070a0b9c14fcef35ef55a23215a316ceaa5d1cc48e98e172be0")),
+  Z: Fp$1.create(BigInt(11))
+});
+const G2_SWU = mapToCurveSimpleSWU(Fp2, {
+  A: Fp2.create({ c0: Fp$1.create(_0n$1), c1: Fp$1.create(BigInt(240)) }),
+  // A' = 240 * I
+  B: Fp2.create({ c0: Fp$1.create(BigInt(1012)), c1: Fp$1.create(BigInt(1012)) }),
+  // B' = 1012 * (1 + I)
+  Z: Fp2.create({ c0: Fp$1.create(BigInt(-2)), c1: Fp$1.create(BigInt(-1)) })
+  // Z: -(2 + I)
+});
+function mapToG1(scalars) {
+  const { x: x2, y: y2 } = G1_SWU(Fp$1.create(scalars[0]));
+  return isogenyMapG1(x2, y2);
+}
+function mapToG2(scalars) {
+  const { x: x2, y: y2 } = G2_SWU(Fp2.fromBigTuple(scalars));
+  return isogenyMapG2(x2, y2);
+}
+function blsVerify(pk, sig, msg) {
+  const primaryKey = typeof pk === "string" ? pk : bytesToHex(pk);
+  const signature = typeof sig === "string" ? sig : bytesToHex(sig);
+  const message = typeof msg === "string" ? msg : bytesToHex(msg);
+  return bls12_381.verifyShortSignature(signature, message, primaryKey);
+}
+const MILLISECOND_TO_NANOSECONDS = BigInt(1e6);
+const decodeLeb128 = (buf) => {
+  return lebDecode(new PipeArrayBuffer(buf));
+};
+const decodeTime = (buf) => {
+  const timestampNs = decodeLeb128(buf);
+  const timestampMs = timestampNs / MILLISECOND_TO_NANOSECONDS;
+  return new Date(Number(timestampMs));
+};
+const MINUTES_TO_MSEC = 60 * 1e3;
+const HOURS_TO_MINUTES = 60;
+const DAYS_TO_HOURS = 24;
+const DAYS_TO_MINUTES = DAYS_TO_HOURS * HOURS_TO_MINUTES;
+const DEFAULT_CERTIFICATE_MAX_AGE_IN_MINUTES = 5;
+const DEFAULT_CERTIFICATE_MAX_MINUTES_IN_FUTURE = 5;
+const DEFAULT_CERTIFICATE_DELEGATION_MAX_AGE_IN_MINUTES = 30 * DAYS_TO_MINUTES;
+var NodeType;
+(function(NodeType2) {
+  NodeType2[NodeType2["Empty"] = 0] = "Empty";
+  NodeType2[NodeType2["Fork"] = 1] = "Fork";
+  NodeType2[NodeType2["Labeled"] = 2] = "Labeled";
+  NodeType2[NodeType2["Leaf"] = 3] = "Leaf";
+  NodeType2[NodeType2["Pruned"] = 4] = "Pruned";
+})(NodeType || (NodeType = {}));
+function isBufferGreaterThan(a2, b2) {
+  for (let i = 0; i < a2.length; i++) {
+    if (a2[i] > b2[i]) {
+      return true;
+    }
+  }
+  return false;
+}
+const _Certificate = class _Certificate {
+  constructor(certificate, _rootKey, _canisterId, _blsVerify, _maxAgeInMinutes = DEFAULT_CERTIFICATE_MAX_AGE_IN_MINUTES, disableTimeVerification = false, agent) {
+    __privateAdd(this, _disableTimeVerification, false);
+    __privateAdd(this, _agent);
+    this._rootKey = _rootKey;
+    this._canisterId = _canisterId;
+    this._blsVerify = _blsVerify;
+    this._maxAgeInMinutes = _maxAgeInMinutes;
+    __privateSet(this, _disableTimeVerification, disableTimeVerification);
+    this.cert = decode(certificate);
+    if (agent && "getTimeDiffMsecs" in agent && "hasSyncedTime" in agent && "syncTime" in agent) {
+      __privateSet(this, _agent, agent);
+    }
+  }
+  /**
+   * Create a new instance of a certificate, automatically verifying it.
+   * @param {CreateCertificateOptions} options {@link CreateCertificateOptions}
+   * @throws if the verification of the certificate fails
+   */
+  static async create(options) {
+    const cert = _Certificate.createUnverified(options);
+    await cert.verify();
+    return cert;
+  }
+  static createUnverified(options) {
+    return new _Certificate(options.certificate, options.rootKey, options.canisterId, options.blsVerify ?? blsVerify, options.maxAgeInMinutes, options.disableTimeVerification, options.agent);
+  }
+  /**
+   * Lookup a path in the certificate tree, using {@link lookup_path}.
+   * @param path The path to lookup.
+   * @returns The result of the lookup.
+   */
+  lookup_path(path) {
+    return lookup_path(path, this.cert.tree);
+  }
+  /**
+   * Lookup a subtree in the certificate tree, using {@link lookup_subtree}.
+   * @param path The path to lookup.
+   * @returns The result of the lookup.
+   */
+  lookup_subtree(path) {
+    return lookup_subtree(path, this.cert.tree);
+  }
+  async verify() {
+    var _a3, _b3;
+    const rootHash = await reconstruct(this.cert.tree);
+    const derKey = await this._checkDelegationAndGetKey(this.cert.delegation);
+    const sig = this.cert.signature;
+    const key = extractDER(derKey);
+    const msg = concatBytes(domain_sep("ic-state-root"), rootHash);
+    const lookupTime = lookupResultToBuffer(this.lookup_path(["time"]));
+    if (!lookupTime) {
+      throw ProtocolError.fromCode(new CertificateVerificationErrorCode("Certificate does not contain a time"));
+    }
+    if (!__privateGet(this, _disableTimeVerification)) {
+      const timeDiffMsecs = ((_a3 = __privateGet(this, _agent)) == null ? void 0 : _a3.getTimeDiffMsecs()) ?? 0;
+      const maxAgeInMsec = this._maxAgeInMinutes * MINUTES_TO_MSEC;
+      const now2 = /* @__PURE__ */ new Date();
+      const adjustedNow = now2.getTime() + timeDiffMsecs;
+      const earliestCertificateTime = adjustedNow - maxAgeInMsec;
+      const latestCertificateTime = adjustedNow + DEFAULT_CERTIFICATE_MAX_MINUTES_IN_FUTURE * MINUTES_TO_MSEC;
+      const certTime = decodeTime(lookupTime);
+      const isCertificateTimePast = certTime.getTime() < earliestCertificateTime;
+      const isCertificateTimeFuture = certTime.getTime() > latestCertificateTime;
+      if ((isCertificateTimePast || isCertificateTimeFuture) && __privateGet(this, _agent) && !__privateGet(this, _agent).hasSyncedTime()) {
+        await __privateGet(this, _agent).syncTime(this._canisterId);
+        return await this.verify();
+      }
+      if (isCertificateTimePast) {
+        throw TrustError.fromCode(new CertificateTimeErrorCode(this._maxAgeInMinutes, certTime, now2, timeDiffMsecs, "past"));
+      } else if (isCertificateTimeFuture) {
+        if ((_b3 = __privateGet(this, _agent)) == null ? void 0 : _b3.hasSyncedTime()) {
+          throw UnknownError.fromCode(new UnexpectedErrorCode("System time has been synced with the IC network, but certificate is still too far in the future."));
+        }
+        throw TrustError.fromCode(new CertificateTimeErrorCode(5, certTime, now2, timeDiffMsecs, "future"));
+      }
+    }
+    try {
+      const sigVer = await this._blsVerify(key, sig, msg);
+      if (!sigVer) {
+        throw TrustError.fromCode(new CertificateVerificationErrorCode("Invalid signature"));
+      }
+    } catch (err) {
+      throw TrustError.fromCode(new CertificateVerificationErrorCode("Signature verification failed", err));
+    }
+  }
+  async _checkDelegationAndGetKey(d2) {
+    if (!d2) {
+      return this._rootKey;
+    }
+    const cert = _Certificate.createUnverified({
+      certificate: d2.certificate,
+      rootKey: this._rootKey,
+      canisterId: this._canisterId,
+      blsVerify: this._blsVerify,
+      disableTimeVerification: __privateGet(this, _disableTimeVerification),
+      maxAgeInMinutes: DEFAULT_CERTIFICATE_DELEGATION_MAX_AGE_IN_MINUTES,
+      agent: __privateGet(this, _agent)
+    });
+    if (cert.cert.delegation) {
+      throw ProtocolError.fromCode(new CertificateHasTooManyDelegationsErrorCode());
+    }
+    await cert.verify();
+    const subnetIdBytes = d2.subnet_id;
+    const subnetId = Principal$1.fromUint8Array(subnetIdBytes);
+    const canisterInRange = check_canister_ranges({
+      canisterId: this._canisterId,
+      subnetId,
+      tree: cert.cert.tree
+    });
+    if (!canisterInRange) {
+      throw TrustError.fromCode(new CertificateNotAuthorizedErrorCode(this._canisterId, subnetId));
+    }
+    const publicKeyLookup = lookupResultToBuffer(cert.lookup_path(["subnet", subnetIdBytes, "public_key"]));
+    if (!publicKeyLookup) {
+      throw TrustError.fromCode(new MissingLookupValueErrorCode(`Could not find subnet key for subnet ID ${subnetId.toText()}`));
+    }
+    return publicKeyLookup;
+  }
+};
+_disableTimeVerification = new WeakMap();
+_agent = new WeakMap();
+let Certificate = _Certificate;
+const DER_PREFIX = hexToBytes("308182301d060d2b0601040182dc7c0503010201060c2b0601040182dc7c05030201036100");
+const KEY_LENGTH = 96;
+function extractDER(buf) {
+  const expectedLength = DER_PREFIX.byteLength + KEY_LENGTH;
+  if (buf.byteLength !== expectedLength) {
+    throw ProtocolError.fromCode(new DerKeyLengthMismatchErrorCode(expectedLength, buf.byteLength));
+  }
+  const prefix2 = buf.slice(0, DER_PREFIX.byteLength);
+  if (!uint8Equals(prefix2, DER_PREFIX)) {
+    throw ProtocolError.fromCode(new DerPrefixMismatchErrorCode(DER_PREFIX, prefix2));
+  }
+  return buf.slice(DER_PREFIX.byteLength);
+}
+function lookupResultToBuffer(result) {
+  if (result.status !== LookupPathStatus.Found) {
+    return void 0;
+  }
+  if (result.value instanceof Uint8Array) {
+    return result.value;
+  }
+  return void 0;
+}
+async function reconstruct(t) {
+  switch (t[0]) {
+    case NodeType.Empty:
+      return sha256(domain_sep("ic-hashtree-empty"));
+    case NodeType.Pruned:
+      return t[1];
+    case NodeType.Leaf:
+      return sha256(concatBytes(domain_sep("ic-hashtree-leaf"), t[1]));
+    case NodeType.Labeled:
+      return sha256(concatBytes(domain_sep("ic-hashtree-labeled"), t[1], await reconstruct(t[2])));
+    case NodeType.Fork:
+      return sha256(concatBytes(domain_sep("ic-hashtree-fork"), await reconstruct(t[1]), await reconstruct(t[2])));
+    default:
+      throw UNREACHABLE_ERROR;
+  }
+}
+function domain_sep(s2) {
+  const len = new Uint8Array([s2.length]);
+  const str = new TextEncoder().encode(s2);
+  return concatBytes(len, str);
+}
+function pathToLabel(path) {
+  return typeof path[0] === "string" ? utf8ToBytes(path[0]) : path[0];
+}
+var LookupPathStatus;
+(function(LookupPathStatus2) {
+  LookupPathStatus2["Unknown"] = "Unknown";
+  LookupPathStatus2["Absent"] = "Absent";
+  LookupPathStatus2["Found"] = "Found";
+  LookupPathStatus2["Error"] = "Error";
+})(LookupPathStatus || (LookupPathStatus = {}));
+var LookupSubtreeStatus;
+(function(LookupSubtreeStatus2) {
+  LookupSubtreeStatus2["Absent"] = "Absent";
+  LookupSubtreeStatus2["Unknown"] = "Unknown";
+  LookupSubtreeStatus2["Found"] = "Found";
+})(LookupSubtreeStatus || (LookupSubtreeStatus = {}));
+var LookupLabelStatus;
+(function(LookupLabelStatus2) {
+  LookupLabelStatus2["Absent"] = "Absent";
+  LookupLabelStatus2["Unknown"] = "Unknown";
+  LookupLabelStatus2["Found"] = "Found";
+  LookupLabelStatus2["Less"] = "Less";
+  LookupLabelStatus2["Greater"] = "Greater";
+})(LookupLabelStatus || (LookupLabelStatus = {}));
+function lookup_path(path, tree) {
+  if (path.length === 0) {
+    switch (tree[0]) {
+      case NodeType.Empty: {
+        return {
+          status: LookupPathStatus.Absent
+        };
+      }
+      case NodeType.Leaf: {
+        if (!tree[1]) {
+          throw UnknownError.fromCode(new HashTreeDecodeErrorCode("Invalid tree structure for leaf"));
+        }
+        if (tree[1] instanceof Uint8Array) {
+          return {
+            status: LookupPathStatus.Found,
+            value: tree[1].slice(tree[1].byteOffset, tree[1].byteLength + tree[1].byteOffset)
+          };
+        }
+        throw UNREACHABLE_ERROR;
+      }
+      case NodeType.Pruned: {
+        return {
+          status: LookupPathStatus.Unknown
+        };
+      }
+      case NodeType.Labeled:
+      case NodeType.Fork: {
+        return {
+          status: LookupPathStatus.Error
+        };
+      }
+      default: {
+        throw UNREACHABLE_ERROR;
+      }
+    }
+  }
+  const label = pathToLabel(path);
+  const lookupResult = find_label(label, tree);
+  switch (lookupResult.status) {
+    case LookupLabelStatus.Found: {
+      return lookup_path(path.slice(1), lookupResult.value);
+    }
+    case LookupLabelStatus.Absent:
+    case LookupLabelStatus.Greater:
+    case LookupLabelStatus.Less: {
+      return {
+        status: LookupPathStatus.Absent
+      };
+    }
+    case LookupLabelStatus.Unknown: {
+      return {
+        status: LookupPathStatus.Unknown
+      };
+    }
+    default: {
+      throw UNREACHABLE_ERROR;
+    }
+  }
+}
+function lookup_subtree(path, tree) {
+  if (path.length === 0) {
+    return {
+      status: LookupSubtreeStatus.Found,
+      value: tree
+    };
+  }
+  const label = pathToLabel(path);
+  const lookupResult = find_label(label, tree);
+  switch (lookupResult.status) {
+    case LookupLabelStatus.Found: {
+      return lookup_subtree(path.slice(1), lookupResult.value);
+    }
+    case LookupLabelStatus.Unknown: {
+      return {
+        status: LookupSubtreeStatus.Unknown
+      };
+    }
+    case LookupLabelStatus.Absent:
+    case LookupLabelStatus.Greater:
+    case LookupLabelStatus.Less: {
+      return {
+        status: LookupSubtreeStatus.Absent
+      };
+    }
+    default: {
+      throw UNREACHABLE_ERROR;
+    }
+  }
+}
+function flatten_forks(t) {
+  switch (t[0]) {
+    case NodeType.Empty:
+      return [];
+    case NodeType.Fork:
+      return flatten_forks(t[1]).concat(flatten_forks(t[2]));
+    default:
+      return [t];
+  }
+}
+function find_label(label, tree) {
+  switch (tree[0]) {
+    case NodeType.Labeled:
+      if (isBufferGreaterThan(label, tree[1])) {
+        return {
+          status: LookupLabelStatus.Greater
+        };
+      }
+      if (uint8Equals(label, tree[1])) {
+        return {
+          status: LookupLabelStatus.Found,
+          value: tree[2]
+        };
+      }
+      return {
+        status: LookupLabelStatus.Less
+      };
+    case NodeType.Fork: {
+      const leftLookupResult = find_label(label, tree[1]);
+      switch (leftLookupResult.status) {
+        case LookupLabelStatus.Greater: {
+          const rightLookupResult = find_label(label, tree[2]);
+          if (rightLookupResult.status === LookupLabelStatus.Less) {
+            return {
+              status: LookupLabelStatus.Absent
+            };
+          }
+          return rightLookupResult;
+        }
+        case LookupLabelStatus.Unknown: {
+          const rightLookupResult = find_label(label, tree[2]);
+          if (rightLookupResult.status === LookupLabelStatus.Less) {
+            return {
+              status: LookupLabelStatus.Unknown
+            };
+          }
+          return rightLookupResult;
+        }
+        default: {
+          return leftLookupResult;
+        }
+      }
+    }
+    case NodeType.Pruned:
+      return {
+        status: LookupLabelStatus.Unknown
+      };
+    default:
+      return {
+        status: LookupLabelStatus.Absent
+      };
+  }
+}
+function check_canister_ranges(params) {
+  const { canisterId, subnetId, tree } = params;
+  const rangeLookup = lookup_path(["subnet", subnetId.toUint8Array(), "canister_ranges"], tree);
+  if (rangeLookup.status !== LookupPathStatus.Found) {
+    throw ProtocolError.fromCode(new LookupErrorCode(`Could not find canister ranges for subnet ${subnetId.toText()}`, rangeLookup.status));
+  }
+  if (!(rangeLookup.value instanceof Uint8Array)) {
+    throw ProtocolError.fromCode(new MalformedLookupFoundValueErrorCode(`Could not find canister ranges for subnet ${subnetId.toText()}`));
+  }
+  const ranges_arr = decode(rangeLookup.value);
+  const ranges = ranges_arr.map((v2) => [
+    Principal$1.fromUint8Array(v2[0]),
+    Principal$1.fromUint8Array(v2[1])
+  ]);
+  const canisterInRange = ranges.some((r2) => r2[0].ltEq(canisterId) && r2[1].gtEq(canisterId));
+  return canisterInRange;
+}
+const request = async (options) => {
+  const { agent, paths, disableCertificateTimeVerification = false } = options;
+  const canisterId = Principal$1.from(options.canisterId);
+  const uniquePaths = [...new Set(paths)];
+  const status = /* @__PURE__ */ new Map();
+  const promises = uniquePaths.map((path, index2) => {
+    const encodedPath = encodePath(path, canisterId);
+    return (async () => {
+      try {
+        if (agent.rootKey === null) {
+          throw ExternalError.fromCode(new MissingRootKeyErrorCode());
+        }
+        const rootKey = agent.rootKey;
+        const response = await agent.readState(canisterId, {
+          paths: [encodedPath]
+        });
+        const certificate = await Certificate.create({
+          certificate: response.certificate,
+          rootKey,
+          canisterId,
+          disableTimeVerification: disableCertificateTimeVerification,
+          agent
+        });
+        const lookup = (cert, path3) => {
+          if (path3 === "subnet") {
+            const data2 = fetchNodeKeys(response.certificate, canisterId, rootKey);
+            return {
+              path: path3,
+              data: data2
+            };
+          } else {
+            return {
+              path: path3,
+              data: lookupResultToBuffer(cert.lookup_path(encodedPath))
+            };
+          }
+        };
+        const { path: path2, data } = lookup(certificate, uniquePaths[index2]);
+        if (!data) {
+          console.warn(`Expected to find result for path ${path2}, but instead found nothing.`);
+          if (typeof path2 === "string") {
+            status.set(path2, null);
+          } else {
+            status.set(path2.key, null);
+          }
+        } else {
+          switch (path2) {
+            case "time": {
+              status.set(path2, decodeTime(data));
+              break;
+            }
+            case "controllers": {
+              status.set(path2, decodeControllers(data));
+              break;
+            }
+            case "module_hash": {
+              status.set(path2, bytesToHex(data));
+              break;
+            }
+            case "subnet": {
+              status.set(path2, data);
+              break;
+            }
+            case "candid": {
+              status.set(path2, new TextDecoder().decode(data));
+              break;
+            }
+            default: {
+              if (typeof path2 !== "string" && "key" in path2 && "path" in path2) {
+                switch (path2.decodeStrategy) {
+                  case "raw":
+                    status.set(path2.key, data);
+                    break;
+                  case "leb128": {
+                    status.set(path2.key, decodeLeb128(data));
+                    break;
+                  }
+                  case "cbor": {
+                    status.set(path2.key, decode(data));
+                    break;
+                  }
+                  case "hex": {
+                    status.set(path2.key, bytesToHex(data));
+                    break;
+                  }
+                  case "utf-8": {
+                    status.set(path2.key, new TextDecoder().decode(data));
+                  }
+                }
+              }
+            }
+          }
+        }
+      } catch (error) {
+        if (error instanceof AgentError && (error.hasCode(CertificateVerificationErrorCode) || error.hasCode(CertificateTimeErrorCode))) {
+          throw error;
+        }
+        if (typeof path !== "string" && "key" in path && "path" in path) {
+          status.set(path.key, null);
+        } else {
+          status.set(path, null);
+        }
+        console.group();
+        console.warn(`Expected to find result for path ${path}, but instead found nothing.`);
+        console.warn(error);
+        console.groupEnd();
+      }
+    })();
+  });
+  await Promise.all(promises);
+  return status;
+};
+const fetchNodeKeys = (certificate, canisterId, root_key) => {
+  if (!canisterId._isPrincipal) {
+    throw InputError.fromCode(new UnexpectedErrorCode("Invalid canisterId"));
+  }
+  const cert = decode(certificate);
+  const tree = cert.tree;
+  let delegation = cert.delegation;
+  let subnetId;
+  if (delegation && delegation.subnet_id) {
+    subnetId = Principal$1.fromUint8Array(new Uint8Array(delegation.subnet_id));
+  } else if (!delegation && typeof root_key !== "undefined") {
+    subnetId = Principal$1.selfAuthenticating(new Uint8Array(root_key));
+    delegation = {
+      subnet_id: subnetId.toUint8Array(),
+      certificate: new Uint8Array(0)
+    };
+  } else {
+    subnetId = Principal$1.selfAuthenticating(Principal$1.fromText("tdb26-jop6k-aogll-7ltgs-eruif-6kk7m-qpktf-gdiqx-mxtrf-vb5e6-eqe").toUint8Array());
+    delegation = {
+      subnet_id: subnetId.toUint8Array(),
+      certificate: new Uint8Array(0)
+    };
+  }
+  const canisterInRange = check_canister_ranges({ canisterId, subnetId, tree });
+  if (!canisterInRange) {
+    throw TrustError.fromCode(new CertificateNotAuthorizedErrorCode(canisterId, subnetId));
+  }
+  const subnetLookupResult = lookup_subtree(["subnet", delegation.subnet_id, "node"], tree);
+  if (subnetLookupResult.status !== LookupSubtreeStatus.Found) {
+    throw ProtocolError.fromCode(new LookupErrorCode("Node not found", subnetLookupResult.status));
+  }
+  if (subnetLookupResult.value instanceof Uint8Array) {
+    throw UnknownError.fromCode(new HashTreeDecodeErrorCode("Invalid node tree"));
+  }
+  const nodeForks = flatten_forks(subnetLookupResult.value);
+  const nodeKeys = /* @__PURE__ */ new Map();
+  nodeForks.forEach((fork) => {
+    const node_id = Principal$1.from(fork[1]).toText();
+    const publicKeyLookupResult = lookup_path(["public_key"], fork[2]);
+    if (publicKeyLookupResult.status !== LookupPathStatus.Found) {
+      throw ProtocolError.fromCode(new LookupErrorCode("Public key not found", publicKeyLookupResult.status));
+    }
+    const derEncodedPublicKey = publicKeyLookupResult.value;
+    if (derEncodedPublicKey.byteLength !== 44) {
+      throw ProtocolError.fromCode(new DerKeyLengthMismatchErrorCode(44, derEncodedPublicKey.byteLength));
+    } else {
+      nodeKeys.set(node_id, derEncodedPublicKey);
+    }
+  });
+  return {
+    subnetId: Principal$1.fromUint8Array(new Uint8Array(delegation.subnet_id)).toText(),
+    nodeKeys
+  };
+};
+const encodePath = (path, canisterId) => {
+  const canisterUint8Array = canisterId.toUint8Array();
+  switch (path) {
+    case "time":
+      return [utf8ToBytes("time")];
+    case "controllers":
+      return [utf8ToBytes("canister"), canisterUint8Array, utf8ToBytes("controllers")];
+    case "module_hash":
+      return [utf8ToBytes("canister"), canisterUint8Array, utf8ToBytes("module_hash")];
+    case "subnet":
+      return [utf8ToBytes("subnet")];
+    case "candid":
+      return [
+        utf8ToBytes("canister"),
+        canisterUint8Array,
+        utf8ToBytes("metadata"),
+        utf8ToBytes("candid:service")
+      ];
+    default: {
+      if ("key" in path && "path" in path) {
+        if (typeof path["path"] === "string" || path["path"] instanceof Uint8Array) {
+          const metaPath = path.path;
+          const encoded = typeof metaPath === "string" ? utf8ToBytes(metaPath) : metaPath;
+          return [utf8ToBytes("canister"), canisterUint8Array, utf8ToBytes("metadata"), encoded];
+        } else {
+          return path["path"];
+        }
+      }
+    }
+  }
+  throw UnknownError.fromCode(new UnexpectedErrorCode(`Error while encoding your path for canister status. Please ensure that your path ${path} was formatted correctly.`));
+};
+const decodeControllers = (buf) => {
+  const controllersRaw = decode(buf);
+  return controllersRaw.map((buf2) => {
+    return Principal$1.fromUint8Array(buf2);
+  });
+};
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 const _0n = BigInt(0), _1n$1 = BigInt(1), _2n$1 = BigInt(2), _8n$1 = BigInt(8);
-function isEdValidXY(Fp2, CURVE, x, y) {
-  const x2 = Fp2.sqr(x);
-  const y2 = Fp2.sqr(y);
-  const left = Fp2.add(Fp2.mul(CURVE.a, x2), y2);
-  const right = Fp2.add(Fp2.ONE, Fp2.mul(CURVE.d, Fp2.mul(x2, y2)));
-  return Fp2.eql(left, right);
+function isEdValidXY(Fp3, CURVE, x2, y2) {
+  const x22 = Fp3.sqr(x2);
+  const y22 = Fp3.sqr(y2);
+  const left = Fp3.add(Fp3.mul(CURVE.a, x22), y22);
+  const right = Fp3.add(Fp3.ONE, Fp3.mul(CURVE.d, Fp3.mul(x22, y22)));
+  return Fp3.eql(left, right);
 }
 function edwards(params, extraOpts = {}) {
   const validated = _createCurveFields("edwards", params, extraOpts, extraOpts.FpFnLE);
-  const { Fp: Fp2, Fn } = validated;
+  const { Fp: Fp3, Fn } = validated;
   let CURVE = validated.CURVE;
   const { h: cofactor } = CURVE;
   _validateObject(extraOpts, {}, { uvRatio: "function" });
   const MASK = _2n$1 << BigInt(Fn.BYTES * 8) - _1n$1;
-  const modP = (n) => Fp2.create(n);
-  const uvRatio2 = extraOpts.uvRatio || ((u, v) => {
+  const modP = (n) => Fp3.create(n);
+  const uvRatio2 = extraOpts.uvRatio || ((u, v2) => {
     try {
-      return { isValid: true, value: Fp2.sqrt(Fp2.div(u, v)) };
+      return { isValid: true, value: Fp3.sqrt(Fp3.div(u, v2)) };
     } catch (e) {
       return { isValid: false, value: _0n };
     }
   });
-  if (!isEdValidXY(Fp2, CURVE, CURVE.Gx, CURVE.Gy))
+  if (!isEdValidXY(Fp3, CURVE, CURVE.Gx, CURVE.Gy))
     throw new Error("bad curve params: generator point");
   function acoord(title, n, banZero = false) {
     const min = banZero ? _1n$1 : _0n;
@@ -37622,84 +41138,84 @@ function edwards(params, extraOpts = {}) {
     if (!(other instanceof Point))
       throw new Error("ExtendedPoint expected");
   }
-  const toAffineMemo = memoized((p, iz) => {
-    const { X: X2, Y, Z } = p;
-    const is0 = p.is0();
+  const toAffineMemo = memoized((p2, iz) => {
+    const { X: X2, Y: Y2, Z: Z2 } = p2;
+    const is0 = p2.is0();
     if (iz == null)
-      iz = is0 ? _8n$1 : Fp2.inv(Z);
-    const x = modP(X2 * iz);
-    const y = modP(Y * iz);
-    const zz = Fp2.mul(Z, iz);
+      iz = is0 ? _8n$1 : Fp3.inv(Z2);
+    const x2 = modP(X2 * iz);
+    const y2 = modP(Y2 * iz);
+    const zz = Fp3.mul(Z2, iz);
     if (is0)
       return { x: _0n, y: _1n$1 };
     if (zz !== _1n$1)
       throw new Error("invZ was invalid");
-    return { x, y };
+    return { x: x2, y: y2 };
   });
-  const assertValidMemo = memoized((p) => {
-    const { a, d } = CURVE;
-    if (p.is0())
+  const assertValidMemo = memoized((p2) => {
+    const { a: a2, d: d2 } = CURVE;
+    if (p2.is0())
       throw new Error("bad point: ZERO");
-    const { X: X2, Y, Z, T } = p;
+    const { X: X2, Y: Y2, Z: Z2, T: T2 } = p2;
     const X22 = modP(X2 * X2);
-    const Y2 = modP(Y * Y);
-    const Z2 = modP(Z * Z);
-    const Z4 = modP(Z2 * Z2);
-    const aX2 = modP(X22 * a);
-    const left = modP(Z2 * modP(aX2 + Y2));
-    const right = modP(Z4 + modP(d * modP(X22 * Y2)));
+    const Y22 = modP(Y2 * Y2);
+    const Z22 = modP(Z2 * Z2);
+    const Z4 = modP(Z22 * Z22);
+    const aX2 = modP(X22 * a2);
+    const left = modP(Z22 * modP(aX2 + Y22));
+    const right = modP(Z4 + modP(d2 * modP(X22 * Y22)));
     if (left !== right)
       throw new Error("bad point: equation left != right (1)");
-    const XY = modP(X2 * Y);
-    const ZT = modP(Z * T);
+    const XY = modP(X2 * Y2);
+    const ZT = modP(Z2 * T2);
     if (XY !== ZT)
       throw new Error("bad point: equation left != right (2)");
     return true;
   });
   class Point {
-    constructor(X2, Y, Z, T) {
+    constructor(X2, Y2, Z2, T2) {
       this.X = acoord("x", X2);
-      this.Y = acoord("y", Y);
-      this.Z = acoord("z", Z, true);
-      this.T = acoord("t", T);
+      this.Y = acoord("y", Y2);
+      this.Z = acoord("z", Z2, true);
+      this.T = acoord("t", T2);
       Object.freeze(this);
     }
     static CURVE() {
       return CURVE;
     }
-    static fromAffine(p) {
-      if (p instanceof Point)
+    static fromAffine(p2) {
+      if (p2 instanceof Point)
         throw new Error("extended point not allowed");
-      const { x, y } = p || {};
-      acoord("x", x);
-      acoord("y", y);
-      return new Point(x, y, _1n$1, modP(x * y));
+      const { x: x2, y: y2 } = p2 || {};
+      acoord("x", x2);
+      acoord("y", y2);
+      return new Point(x2, y2, _1n$1, modP(x2 * y2));
     }
     // Uses algo from RFC8032 5.1.3.
     static fromBytes(bytes, zip215 = false) {
-      const len = Fp2.BYTES;
-      const { a, d } = CURVE;
+      const len = Fp3.BYTES;
+      const { a: a2, d: d2 } = CURVE;
       bytes = copyBytes(_abytes2(bytes, len, "point"));
       _abool2(zip215, "zip215");
       const normed = copyBytes(bytes);
       const lastByte = bytes[len - 1];
       normed[len - 1] = lastByte & -129;
-      const y = bytesToNumberLE(normed);
-      const max = zip215 ? MASK : Fp2.ORDER;
-      aInRange("point.y", y, _0n, max);
-      const y2 = modP(y * y);
-      const u = modP(y2 - _1n$1);
-      const v = modP(d * y2 - a);
-      let { isValid, value: x } = uvRatio2(u, v);
+      const y2 = bytesToNumberLE(normed);
+      const max = zip215 ? MASK : Fp3.ORDER;
+      aInRange("point.y", y2, _0n, max);
+      const y22 = modP(y2 * y2);
+      const u = modP(y22 - _1n$1);
+      const v2 = modP(d2 * y22 - a2);
+      let { isValid, value: x2 } = uvRatio2(u, v2);
       if (!isValid)
         throw new Error("bad point: invalid y coordinate");
-      const isXOdd = (x & _1n$1) === _1n$1;
+      const isXOdd = (x2 & _1n$1) === _1n$1;
       const isLastByteOdd = (lastByte & 128) !== 0;
-      if (!zip215 && x === _0n && isLastByteOdd)
+      if (!zip215 && x2 === _0n && isLastByteOdd)
         throw new Error("bad point: x=0 and x_0=1");
       if (isLastByteOdd !== isXOdd)
-        x = modP(-x);
-      return Point.fromAffine({ x, y });
+        x2 = modP(-x2);
+      return Point.fromAffine({ x: x2, y: y2 });
     }
     static fromHex(bytes, zip215 = false) {
       return Point.fromBytes(ensureBytes("point", bytes), zip215);
@@ -37741,21 +41257,21 @@ function edwards(params, extraOpts = {}) {
     // https://hyperelliptic.org/EFD/g1p/auto-twisted-extended.html#doubling-dbl-2008-hwcd
     // Cost: 4M + 4S + 1*a + 6add + 1*2.
     double() {
-      const { a } = CURVE;
+      const { a: a2 } = CURVE;
       const { X: X1, Y: Y1, Z: Z1 } = this;
-      const A = modP(X1 * X1);
-      const B = modP(Y1 * Y1);
-      const C = modP(_2n$1 * modP(Z1 * Z1));
-      const D = modP(a * A);
+      const A2 = modP(X1 * X1);
+      const B2 = modP(Y1 * Y1);
+      const C2 = modP(_2n$1 * modP(Z1 * Z1));
+      const D = modP(a2 * A2);
       const x1y1 = X1 + Y1;
-      const E = modP(modP(x1y1 * x1y1) - A - B);
-      const G = D + B;
-      const F = G - C;
-      const H = D - B;
-      const X3 = modP(E * F);
-      const Y3 = modP(G * H);
-      const T3 = modP(E * H);
-      const Z3 = modP(F * G);
+      const E2 = modP(modP(x1y1 * x1y1) - A2 - B2);
+      const G2 = D + B2;
+      const F2 = G2 - C2;
+      const H2 = D - B2;
+      const X3 = modP(E2 * F2);
+      const Y3 = modP(G2 * H2);
+      const T3 = modP(E2 * H2);
+      const Z3 = modP(F2 * G2);
       return new Point(X3, Y3, Z3, T3);
     }
     // Fast algo for adding 2 Extended Points.
@@ -37763,21 +41279,21 @@ function edwards(params, extraOpts = {}) {
     // Cost: 9M + 1*a + 1*d + 7add.
     add(other) {
       aextpoint(other);
-      const { a, d } = CURVE;
+      const { a: a2, d: d2 } = CURVE;
       const { X: X1, Y: Y1, Z: Z1, T: T1 } = this;
       const { X: X2, Y: Y2, Z: Z2, T: T2 } = other;
-      const A = modP(X1 * X2);
-      const B = modP(Y1 * Y2);
-      const C = modP(T1 * d * T2);
+      const A2 = modP(X1 * X2);
+      const B2 = modP(Y1 * Y2);
+      const C2 = modP(T1 * d2 * T2);
       const D = modP(Z1 * Z2);
-      const E = modP((X1 + Y1) * (X2 + Y2) - A - B);
-      const F = D - C;
-      const G = D + C;
-      const H = modP(B - a * A);
-      const X3 = modP(E * F);
-      const Y3 = modP(G * H);
-      const T3 = modP(E * H);
-      const Z3 = modP(F * G);
+      const E2 = modP((X1 + Y1) * (X2 + Y2) - A2 - B2);
+      const F2 = D - C2;
+      const G2 = D + C2;
+      const H2 = modP(B2 - a2 * A2);
+      const X3 = modP(E2 * F2);
+      const Y3 = modP(G2 * H2);
+      const T3 = modP(E2 * H2);
+      const Z3 = modP(F2 * G2);
       return new Point(X3, Y3, Z3, T3);
     }
     subtract(other) {
@@ -37787,8 +41303,8 @@ function edwards(params, extraOpts = {}) {
     multiply(scalar) {
       if (!Fn.isValidNot0(scalar))
         throw new Error("invalid scalar: expected 1 <= sc < curve.n");
-      const { p, f } = wnaf.cached(this, scalar, (p2) => normalizeZ(Point, p2));
-      return normalizeZ(Point, [p, f])[0];
+      const { p: p2, f } = wnaf.cached(this, scalar, (p3) => normalizeZ(Point, p3));
+      return normalizeZ(Point, [p2, f])[0];
     }
     // Non-constant-time multiplication. Uses double-and-add algorithm.
     // It's faster, but should only be used when you don't care about
@@ -37802,7 +41318,7 @@ function edwards(params, extraOpts = {}) {
         return Point.ZERO;
       if (this.is0() || scalar === _1n$1)
         return this;
-      return wnaf.unsafe(this, scalar, (p) => normalizeZ(Point, p), acc);
+      return wnaf.unsafe(this, scalar, (p2) => normalizeZ(Point, p2), acc);
     }
     // Checks if point is of small order.
     // If you add something to small order point, you will have "dirty"
@@ -37827,9 +41343,9 @@ function edwards(params, extraOpts = {}) {
       return this.multiplyUnsafe(cofactor);
     }
     toBytes() {
-      const { x, y } = this.toAffine();
-      const bytes = Fp2.toBytes(y);
-      bytes[bytes.length - 1] |= x & _1n$1 ? 128 : 0;
+      const { x: x2, y: y2 } = this.toAffine();
+      const bytes = Fp3.toBytes(y2);
+      bytes[bytes.length - 1] |= x2 & _1n$1 ? 128 : 0;
       return bytes;
     }
     toHex() {
@@ -37866,7 +41382,7 @@ function edwards(params, extraOpts = {}) {
   }
   Point.BASE = new Point(CURVE.Gx, CURVE.Gy, _1n$1, modP(CURVE.Gx * CURVE.Gy));
   Point.ZERO = new Point(_0n, _1n$1, _1n$1, _0n);
-  Point.Fp = Fp2;
+  Point.Fp = Fp3;
   Point.Fn = Fn;
   const wnaf = new wNAF(Point, Fn.BITS);
   Point.BASE.precompute(8);
@@ -37883,7 +41399,7 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     mapToCurve: "function"
   });
   const { prehash } = eddsaOpts;
-  const { BASE, Fp: Fp2, Fn } = Point;
+  const { BASE, Fp: Fp3, Fn } = Point;
   const randomBytes$1 = eddsaOpts.randomBytes || randomBytes;
   const adjustScalarBytes2 = eddsaOpts.adjustScalarBytes || ((bytes) => bytes);
   const domain = eddsaOpts.domain || ((data, ctx, phflag) => {
@@ -37923,12 +41439,12 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
       msg = prehash(msg);
     const { prefix: prefix2, scalar, pointBytes } = getExtendedPublicKey(secretKey);
     const r2 = hashDomainToScalar(options.context, prefix2, msg);
-    const R = BASE.multiply(r2).toBytes();
-    const k = hashDomainToScalar(options.context, R, pointBytes, msg);
-    const s = Fn.create(r2 + k * scalar);
-    if (!Fn.isValid(s))
+    const R2 = BASE.multiply(r2).toBytes();
+    const k2 = hashDomainToScalar(options.context, R2, pointBytes, msg);
+    const s2 = Fn.create(r2 + k2 * scalar);
+    if (!Fn.isValid(s2))
       throw new Error("sign failed: invalid s");
-    const rs = concatBytes(R, Fn.toBytes(s));
+    const rs = concatBytes(R2, Fn.toBytes(s2));
     return _abytes2(rs, lengths.signature, "result");
   }
   const verifyOpts = { zip215: true };
@@ -37944,22 +41460,22 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
       msg = prehash(msg);
     const mid = len / 2;
     const r2 = sig.subarray(0, mid);
-    const s = bytesToNumberLE(sig.subarray(mid, len));
-    let A, R, SB;
+    const s2 = bytesToNumberLE(sig.subarray(mid, len));
+    let A2, R2, SB;
     try {
-      A = Point.fromBytes(publicKey, zip215);
-      R = Point.fromBytes(r2, zip215);
-      SB = BASE.multiplyUnsafe(s);
+      A2 = Point.fromBytes(publicKey, zip215);
+      R2 = Point.fromBytes(r2, zip215);
+      SB = BASE.multiplyUnsafe(s2);
     } catch (error) {
       return false;
     }
-    if (!zip215 && A.isSmallOrder())
+    if (!zip215 && A2.isSmallOrder())
       return false;
-    const k = hashDomainToScalar(context, R.toBytes(), A.toBytes(), msg);
-    const RkA = R.add(A.multiplyUnsafe(k));
+    const k2 = hashDomainToScalar(context, R2.toBytes(), A2.toBytes(), msg);
+    const RkA = R2.add(A2.multiplyUnsafe(k2));
     return RkA.subtract(SB).clearCofactor().is0();
   }
-  const _size = Fp2.BYTES;
+  const _size = Fp3.BYTES;
   const lengths = {
     secretKey: _size,
     publicKey: _size,
@@ -37998,13 +41514,13 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
      *   - `(x, y) = (sqrt(156324)*u/v, (1+u)/(1-u))`
      */
     toMontgomery(publicKey) {
-      const { y } = Point.fromBytes(publicKey);
+      const { y: y2 } = Point.fromBytes(publicKey);
       const size = lengths.publicKey;
       const is25519 = size === 32;
       if (!is25519 && size !== 57)
         throw new Error("only defined for 25519 and 448");
-      const u = is25519 ? Fp2.div(_1n$1 + y, _1n$1 - y) : Fp2.div(y - _1n$1, y + _1n$1);
-      return Fp2.toBytes(u);
+      const u = is25519 ? Fp3.div(_1n$1 + y2, _1n$1 - y2) : Fp3.div(y2 - _1n$1, y2 + _1n$1);
+      return Fp3.toBytes(u);
     },
     toMontgomerySecret(secretKey) {
       const size = lengths.secretKey;
@@ -38029,43 +41545,43 @@ function eddsa(Point, cHash, eddsaOpts = {}) {
     lengths
   });
 }
-function _eddsa_legacy_opts_to_new(c) {
+function _eddsa_legacy_opts_to_new(c2) {
   const CURVE = {
-    a: c.a,
-    d: c.d,
-    p: c.Fp.ORDER,
-    n: c.n,
-    h: c.h,
-    Gx: c.Gx,
-    Gy: c.Gy
+    a: c2.a,
+    d: c2.d,
+    p: c2.Fp.ORDER,
+    n: c2.n,
+    h: c2.h,
+    Gx: c2.Gx,
+    Gy: c2.Gy
   };
-  const Fp2 = c.Fp;
-  const Fn = Field(CURVE.n, c.nBitLength, true);
-  const curveOpts = { Fp: Fp2, Fn, uvRatio: c.uvRatio };
+  const Fp3 = c2.Fp;
+  const Fn = Field(CURVE.n, c2.nBitLength, true);
+  const curveOpts = { Fp: Fp3, Fn, uvRatio: c2.uvRatio };
   const eddsaOpts = {
-    randomBytes: c.randomBytes,
-    adjustScalarBytes: c.adjustScalarBytes,
-    domain: c.domain,
-    prehash: c.prehash,
-    mapToCurve: c.mapToCurve
+    randomBytes: c2.randomBytes,
+    adjustScalarBytes: c2.adjustScalarBytes,
+    domain: c2.domain,
+    prehash: c2.prehash,
+    mapToCurve: c2.mapToCurve
   };
-  return { CURVE, curveOpts, hash: c.hash, eddsaOpts };
+  return { CURVE, curveOpts, hash: c2.hash, eddsaOpts };
 }
-function _eddsa_new_output_to_legacy(c, eddsa2) {
+function _eddsa_new_output_to_legacy(c2, eddsa2) {
   const Point = eddsa2.Point;
   const legacy = Object.assign({}, eddsa2, {
     ExtendedPoint: Point,
-    CURVE: c,
+    CURVE: c2,
     nBitLength: Point.Fn.BITS,
     nByteLength: Point.Fn.BYTES
   });
   return legacy;
 }
-function twistedEdwards(c) {
-  const { CURVE, curveOpts, hash, eddsaOpts } = _eddsa_legacy_opts_to_new(c);
+function twistedEdwards(c2) {
+  const { CURVE, curveOpts, hash, eddsaOpts } = _eddsa_legacy_opts_to_new(c2);
   const Point = edwards(CURVE, curveOpts);
   const EDDSA = eddsa(Point, hash, eddsaOpts);
-  return _eddsa_new_output_to_legacy(c, EDDSA);
+  return _eddsa_new_output_to_legacy(c2, EDDSA);
 }
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 const _1n = BigInt(1), _2n = BigInt(2);
@@ -38081,21 +41597,21 @@ const ed25519_CURVE = /* @__PURE__ */ (() => ({
   Gx: BigInt("0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51a"),
   Gy: BigInt("0x6666666666666666666666666666666666666666666666666666666666666658")
 }))();
-function ed25519_pow_2_252_3(x) {
+function ed25519_pow_2_252_3(x2) {
   const _10n = BigInt(10), _20n = BigInt(20), _40n = BigInt(40), _80n = BigInt(80);
-  const P = ed25519_CURVE_p;
-  const x2 = x * x % P;
-  const b2 = x2 * x % P;
-  const b4 = pow2(b2, _2n, P) * b2 % P;
-  const b5 = pow2(b4, _1n, P) * x % P;
-  const b10 = pow2(b5, _5n, P) * b5 % P;
-  const b20 = pow2(b10, _10n, P) * b10 % P;
-  const b40 = pow2(b20, _20n, P) * b20 % P;
-  const b80 = pow2(b40, _40n, P) * b40 % P;
-  const b160 = pow2(b80, _80n, P) * b80 % P;
-  const b240 = pow2(b160, _80n, P) * b80 % P;
-  const b250 = pow2(b240, _10n, P) * b10 % P;
-  const pow_p_5_8 = pow2(b250, _2n, P) * x % P;
+  const P2 = ed25519_CURVE_p;
+  const x22 = x2 * x2 % P2;
+  const b2 = x22 * x2 % P2;
+  const b4 = pow2(b2, _2n, P2) * b2 % P2;
+  const b5 = pow2(b4, _1n, P2) * x2 % P2;
+  const b10 = pow2(b5, _5n, P2) * b5 % P2;
+  const b20 = pow2(b10, _10n, P2) * b10 % P2;
+  const b40 = pow2(b20, _20n, P2) * b20 % P2;
+  const b80 = pow2(b40, _40n, P2) * b40 % P2;
+  const b160 = pow2(b80, _80n, P2) * b80 % P2;
+  const b240 = pow2(b160, _80n, P2) * b80 % P2;
+  const b250 = pow2(b240, _10n, P2) * b10 % P2;
+  const pow_p_5_8 = pow2(b250, _2n, P2) * x2 % P2;
   return { pow_p_5_8, b2 };
 }
 function adjustScalarBytes(bytes) {
@@ -38105,25 +41621,25 @@ function adjustScalarBytes(bytes) {
   return bytes;
 }
 const ED25519_SQRT_M1 = /* @__PURE__ */ BigInt("19681161376707505956807079304988542015446066515923890162744021073123829784752");
-function uvRatio(u, v) {
-  const P = ed25519_CURVE_p;
-  const v3 = mod(v * v * v, P);
-  const v7 = mod(v3 * v3 * v, P);
+function uvRatio(u, v2) {
+  const P2 = ed25519_CURVE_p;
+  const v3 = mod(v2 * v2 * v2, P2);
+  const v7 = mod(v3 * v3 * v2, P2);
   const pow = ed25519_pow_2_252_3(u * v7).pow_p_5_8;
-  let x = mod(u * v3 * pow, P);
-  const vx2 = mod(v * x * x, P);
-  const root1 = x;
-  const root2 = mod(x * ED25519_SQRT_M1, P);
+  let x2 = mod(u * v3 * pow, P2);
+  const vx2 = mod(v2 * x2 * x2, P2);
+  const root1 = x2;
+  const root2 = mod(x2 * ED25519_SQRT_M1, P2);
   const useRoot1 = vx2 === u;
-  const useRoot2 = vx2 === mod(-u, P);
-  const noRoot = vx2 === mod(-u * ED25519_SQRT_M1, P);
+  const useRoot2 = vx2 === mod(-u, P2);
+  const noRoot = vx2 === mod(-u * ED25519_SQRT_M1, P2);
   if (useRoot1)
-    x = root1;
+    x2 = root1;
   if (useRoot2 || noRoot)
-    x = root2;
-  if (isNegativeLE(x, P))
-    x = mod(-x, P);
-  return { isValid: useRoot1 || useRoot2, value: x };
+    x2 = root2;
+  if (isNegativeLE(x2, P2))
+    x2 = mod(-x2, P2);
+  return { isValid: useRoot1 || useRoot2, value: x2 };
 }
 const Fp = /* @__PURE__ */ (() => Field(ed25519_CURVE.p, { isLE: true }))();
 const ed25519Defaults = /* @__PURE__ */ (() => ({
@@ -38137,6 +41653,147 @@ const ed25519Defaults = /* @__PURE__ */ (() => ({
   uvRatio
 }))();
 const ed25519 = /* @__PURE__ */ (() => twistedEdwards(ed25519Defaults))();
+var _a, _b;
+class ExpirableMap {
+  /**
+   * Create a new ExpirableMap.
+   * @param {ExpirableMapOptions<any, any>} options - options for the map.
+   * @param {Iterable<[any, any]>} options.source - an optional source of entries to initialize the map with.
+   * @param {number} options.expirationTime - the time in milliseconds after which entries will expire.
+   */
+  constructor(options = {}) {
+    // Internals
+    __privateAdd(this, _inner);
+    __privateAdd(this, _expirationTime);
+    this[_a] = this.entries.bind(this);
+    this[_b] = "ExpirableMap";
+    const { source = [], expirationTime = 10 * 60 * 1e3 } = options;
+    const currentTime = Date.now();
+    __privateSet(this, _inner, new Map([...source].map(([key, value]) => [key, { value, timestamp: currentTime }])));
+    __privateSet(this, _expirationTime, expirationTime);
+  }
+  /**
+   * Prune removes all expired entries.
+   */
+  prune() {
+    const currentTime = Date.now();
+    for (const [key, entry] of __privateGet(this, _inner).entries()) {
+      if (currentTime - entry.timestamp > __privateGet(this, _expirationTime)) {
+        __privateGet(this, _inner).delete(key);
+      }
+    }
+    return this;
+  }
+  // Implementing the Map interface
+  /**
+   * Set the value for the given key. Prunes expired entries.
+   * @param key for the entry
+   * @param value of the entry
+   * @returns this
+   */
+  set(key, value) {
+    this.prune();
+    const entry = {
+      value,
+      timestamp: Date.now()
+    };
+    __privateGet(this, _inner).set(key, entry);
+    return this;
+  }
+  /**
+   * Get the value associated with the key, if it exists and has not expired.
+   * @param key K
+   * @returns the value associated with the key, or undefined if the key is not present or has expired.
+   */
+  get(key) {
+    const entry = __privateGet(this, _inner).get(key);
+    if (entry === void 0) {
+      return void 0;
+    }
+    if (Date.now() - entry.timestamp > __privateGet(this, _expirationTime)) {
+      __privateGet(this, _inner).delete(key);
+      return void 0;
+    }
+    return entry.value;
+  }
+  /**
+   * Clear all entries.
+   */
+  clear() {
+    __privateGet(this, _inner).clear();
+  }
+  /**
+   * Entries returns the entries of the map, without the expiration time.
+   * @returns an iterator over the entries of the map.
+   */
+  entries() {
+    const iterator = __privateGet(this, _inner).entries();
+    const generator = function* () {
+      for (const [key, value] of iterator) {
+        yield [key, value.value];
+      }
+      return void 0;
+    };
+    return generator();
+  }
+  /**
+   * Values returns the values of the map, without the expiration time.
+   * @returns an iterator over the values of the map.
+   */
+  values() {
+    const iterator = __privateGet(this, _inner).values();
+    const generator = function* () {
+      for (const value of iterator) {
+        yield value.value;
+      }
+      return void 0;
+    };
+    return generator();
+  }
+  /**
+   * Keys returns the keys of the map
+   * @returns an iterator over the keys of the map.
+   */
+  keys() {
+    return __privateGet(this, _inner).keys();
+  }
+  /**
+   * forEach calls the callbackfn on each entry of the map.
+   * @param callbackfn to call on each entry
+   * @param thisArg to use as this when calling the callbackfn
+   */
+  forEach(callbackfn, thisArg) {
+    for (const [key, value] of __privateGet(this, _inner).entries()) {
+      callbackfn.call(thisArg, value.value, key, this);
+    }
+  }
+  /**
+   * has returns true if the key exists and has not expired.
+   * @param key K
+   * @returns true if the key exists and has not expired.
+   */
+  has(key) {
+    return __privateGet(this, _inner).has(key);
+  }
+  /**
+   * delete the entry for the given key.
+   * @param key K
+   * @returns true if the key existed and has been deleted.
+   */
+  delete(key) {
+    return __privateGet(this, _inner).delete(key);
+  }
+  /**
+   * get size of the map.
+   * @returns the size of the map.
+   */
+  get size() {
+    return __privateGet(this, _inner).size;
+  }
+}
+_inner = new WeakMap();
+_expirationTime = new WeakMap();
+_a = Symbol.iterator, _b = Symbol.toStringTag;
 const encodeLenBytes = (len) => {
   if (len <= 127) {
     return 1;
@@ -38275,19 +41932,4269 @@ const unwrapDER = (derEncoded, oid) => {
   }
   return result;
 };
+let Ed25519PublicKey$1 = (_j = class {
+  // `fromRaw` and `fromDer` should be used for instantiation, not this constructor.
+  constructor(key) {
+    __privateAdd(this, _rawKey);
+    __privateAdd(this, _derKey);
+    if (key.byteLength !== _j.RAW_KEY_LENGTH) {
+      throw InputError.fromCode(new DerDecodeErrorCode("An Ed25519 public key must be exactly 32 bytes long"));
+    }
+    __privateSet(this, _rawKey, key);
+    __privateSet(this, _derKey, _j.derEncode(key));
+  }
+  static from(key) {
+    return this.fromDer(key.toDer());
+  }
+  static fromRaw(rawKey) {
+    return new _j(rawKey);
+  }
+  static fromDer(derKey) {
+    return new _j(this.derDecode(derKey));
+  }
+  static derEncode(publicKey) {
+    return wrapDER(publicKey, ED25519_OID);
+  }
+  static derDecode(key) {
+    const unwrapped = unwrapDER(key, ED25519_OID);
+    if (unwrapped.length !== this.RAW_KEY_LENGTH) {
+      throw InputError.fromCode(new DerDecodeErrorCode("An Ed25519 public key must be exactly 32 bytes long"));
+    }
+    return unwrapped;
+  }
+  get rawKey() {
+    return __privateGet(this, _rawKey);
+  }
+  get derKey() {
+    return __privateGet(this, _derKey);
+  }
+  toDer() {
+    return this.derKey;
+  }
+  toRaw() {
+    return this.rawKey;
+  }
+}, _rawKey = new WeakMap(), _derKey = new WeakMap(), _j.RAW_KEY_LENGTH = 32, _j);
+class Observable {
+  constructor() {
+    this.observers = [];
+  }
+  subscribe(func) {
+    this.observers.push(func);
+  }
+  unsubscribe(func) {
+    this.observers = this.observers.filter((observer2) => observer2 !== func);
+  }
+  notify(data, ...rest) {
+    this.observers.forEach((observer2) => observer2(data, ...rest));
+  }
+}
+class ObservableLog extends Observable {
+  constructor() {
+    super();
+  }
+  print(message, ...rest) {
+    this.notify({ message, level: "info" }, ...rest);
+  }
+  warn(message, ...rest) {
+    this.notify({ message, level: "warn" }, ...rest);
+  }
+  error(message, error, ...rest) {
+    this.notify({ message, level: "error", error }, ...rest);
+  }
+}
+const RANDOMIZATION_FACTOR = 0.5;
+const MULTIPLIER = 1.5;
+const INITIAL_INTERVAL_MSEC = 500;
+const MAX_INTERVAL_MSEC = 6e4;
+const MAX_ELAPSED_TIME_MSEC = 9e5;
+const MAX_ITERATIONS = 10;
+const _ExponentialBackoff = class _ExponentialBackoff {
+  constructor(options = _ExponentialBackoff.default) {
+    __privateAdd(this, _currentInterval);
+    __privateAdd(this, _randomizationFactor);
+    __privateAdd(this, _multiplier);
+    __privateAdd(this, _maxInterval);
+    __privateAdd(this, _startTime);
+    __privateAdd(this, _maxElapsedTime);
+    __privateAdd(this, _maxIterations);
+    __privateAdd(this, _date);
+    __privateAdd(this, _count, 0);
+    const { initialInterval = INITIAL_INTERVAL_MSEC, randomizationFactor = RANDOMIZATION_FACTOR, multiplier = MULTIPLIER, maxInterval = MAX_INTERVAL_MSEC, maxElapsedTime = MAX_ELAPSED_TIME_MSEC, maxIterations = MAX_ITERATIONS, date = Date } = options;
+    __privateSet(this, _currentInterval, initialInterval);
+    __privateSet(this, _randomizationFactor, randomizationFactor);
+    __privateSet(this, _multiplier, multiplier);
+    __privateSet(this, _maxInterval, maxInterval);
+    __privateSet(this, _date, date);
+    __privateSet(this, _startTime, date.now());
+    __privateSet(this, _maxElapsedTime, maxElapsedTime);
+    __privateSet(this, _maxIterations, maxIterations);
+  }
+  get ellapsedTimeInMsec() {
+    return __privateGet(this, _date).now() - __privateGet(this, _startTime);
+  }
+  get currentInterval() {
+    return __privateGet(this, _currentInterval);
+  }
+  get count() {
+    return __privateGet(this, _count);
+  }
+  get randomValueFromInterval() {
+    const delta = __privateGet(this, _randomizationFactor) * __privateGet(this, _currentInterval);
+    const min = __privateGet(this, _currentInterval) - delta;
+    const max = __privateGet(this, _currentInterval) + delta;
+    return Math.random() * (max - min) + min;
+  }
+  incrementCurrentInterval() {
+    __privateSet(this, _currentInterval, Math.min(__privateGet(this, _currentInterval) * __privateGet(this, _multiplier), __privateGet(this, _maxInterval)));
+    __privateWrapper(this, _count)._++;
+    return __privateGet(this, _currentInterval);
+  }
+  next() {
+    if (this.ellapsedTimeInMsec >= __privateGet(this, _maxElapsedTime) || __privateGet(this, _count) >= __privateGet(this, _maxIterations)) {
+      return null;
+    } else {
+      this.incrementCurrentInterval();
+      return this.randomValueFromInterval;
+    }
+  }
+};
+_currentInterval = new WeakMap();
+_randomizationFactor = new WeakMap();
+_multiplier = new WeakMap();
+_maxInterval = new WeakMap();
+_startTime = new WeakMap();
+_maxElapsedTime = new WeakMap();
+_maxIterations = new WeakMap();
+_date = new WeakMap();
+_count = new WeakMap();
+_ExponentialBackoff.default = {
+  initialInterval: INITIAL_INTERVAL_MSEC,
+  randomizationFactor: RANDOMIZATION_FACTOR,
+  multiplier: MULTIPLIER,
+  maxInterval: MAX_INTERVAL_MSEC,
+  // 1 minute
+  maxElapsedTime: MAX_ELAPSED_TIME_MSEC,
+  maxIterations: MAX_ITERATIONS,
+  date: Date
+};
+let ExponentialBackoff = _ExponentialBackoff;
+var RequestStatusResponseStatus;
+(function(RequestStatusResponseStatus2) {
+  RequestStatusResponseStatus2["Received"] = "received";
+  RequestStatusResponseStatus2["Processing"] = "processing";
+  RequestStatusResponseStatus2["Replied"] = "replied";
+  RequestStatusResponseStatus2["Rejected"] = "rejected";
+  RequestStatusResponseStatus2["Unknown"] = "unknown";
+  RequestStatusResponseStatus2["Done"] = "done";
+})(RequestStatusResponseStatus || (RequestStatusResponseStatus = {}));
+const MINUTE_TO_MSECS = 60 * 1e3;
+const MSECS_TO_NANOSECONDS = 1e6;
+const DEFAULT_TIME_DIFF_MSECS = 0;
+const IC_ROOT_KEY = "308182301d060d2b0601040182dc7c0503010201060c2b0601040182dc7c05030201036100814c0e6ec71fab583b08bd81373c255c3c371b2e84863c98a4f1e08b74235d14fb5d9c0cd546d9685f913a0c0b2cc5341583bf4b4392e467db96d65b9bb4cb717112f8472e0d5a4d14505ffd7484b01291091c5f87b98883463f98091a0baaae";
+const IC0_DOMAIN = "ic0.app";
+const IC0_SUB_DOMAIN = ".ic0.app";
+const ICP0_DOMAIN = "icp0.io";
+const ICP0_SUB_DOMAIN = ".icp0.io";
+const ICP_API_DOMAIN = "icp-api.io";
+const ICP_API_SUB_DOMAIN = ".icp-api.io";
+const HTTP_STATUS_OK = 200;
+const HTTP_STATUS_ACCEPTED = 202;
+const HTTP_STATUS_NOT_FOUND = 404;
+function getDefaultFetch() {
+  let defaultFetch;
+  if (typeof window !== "undefined") {
+    if (window.fetch) {
+      defaultFetch = window.fetch.bind(window);
+    } else {
+      throw ExternalError.fromCode(new HttpDefaultFetchErrorCode("Fetch implementation was not available. You appear to be in a browser context, but window.fetch was not present."));
+    }
+  } else if (typeof global !== "undefined") {
+    if (global.fetch) {
+      defaultFetch = global.fetch.bind(global);
+    } else {
+      throw ExternalError.fromCode(new HttpDefaultFetchErrorCode("Fetch implementation was not available. You appear to be in a Node.js context, but global.fetch was not available."));
+    }
+  } else if (typeof self !== "undefined") {
+    if (self.fetch) {
+      defaultFetch = self.fetch.bind(self);
+    }
+  }
+  if (defaultFetch) {
+    return defaultFetch;
+  }
+  throw ExternalError.fromCode(new HttpDefaultFetchErrorCode("Fetch implementation was not available. Please provide fetch to the HttpAgent constructor, or ensure it is available in the window or global context."));
+}
+function determineHost(configuredHost) {
+  let host;
+  if (configuredHost !== void 0) {
+    if (!configuredHost.match(/^[a-z]+:/) && typeof window !== "undefined") {
+      host = new URL(window.location.protocol + "//" + configuredHost);
+    } else {
+      host = new URL(configuredHost);
+    }
+  } else {
+    const knownHosts = ["ic0.app", "icp0.io", "127.0.0.1", "localhost"];
+    const remoteHosts = [".github.dev", ".gitpod.io"];
+    const location2 = typeof window !== "undefined" ? window.location : void 0;
+    const hostname = location2 == null ? void 0 : location2.hostname;
+    let knownHost;
+    if (hostname && typeof hostname === "string") {
+      if (remoteHosts.some((host2) => hostname.endsWith(host2))) {
+        knownHost = hostname;
+      } else {
+        knownHost = knownHosts.find((host2) => hostname.endsWith(host2));
+      }
+    }
+    if (location2 && knownHost) {
+      host = new URL(`${location2.protocol}//${knownHost}${location2.port ? ":" + location2.port : ""}`);
+    } else {
+      host = new URL("https://icp-api.io");
+    }
+  }
+  return host.toString();
+}
+const _HttpAgent = class _HttpAgent {
+  /**
+   * @param options - Options for the HttpAgent
+   * @deprecated Use `HttpAgent.create` or `HttpAgent.createSync` instead
+   */
+  constructor(options = {}) {
+    __privateAdd(this, _HttpAgent_instances);
+    __privateAdd(this, _rootKeyPromise);
+    __privateAdd(this, _shouldFetchRootKey);
+    __privateAdd(this, _timeDiffMsecs);
+    __privateAdd(this, _hasSyncedTime);
+    __privateAdd(this, _syncTimePromise);
+    __privateAdd(this, _shouldSyncTime);
+    __privateAdd(this, _identity);
+    __privateAdd(this, _fetch);
+    __privateAdd(this, _fetchOptions);
+    __privateAdd(this, _callOptions);
+    __privateAdd(this, _credentials);
+    __privateAdd(this, _retryTimes);
+    // Retry requests N times before erroring by default
+    __privateAdd(this, _backoffStrategy);
+    __privateAdd(this, _maxIngressExpiryInMinutes);
+    __privateAdd(this, _queryPipeline);
+    __privateAdd(this, _updatePipeline);
+    __privateAdd(this, _subnetKeys);
+    __privateAdd(this, _verifyQuerySignatures);
+    /**
+     * See https://internetcomputer.org/docs/current/references/ic-interface-spec/#http-query for details on validation
+     * @param queryResponse - The response from the query
+     * @param subnetStatus - The subnet status, including all node keys
+     * @returns ApiQueryResponse
+     */
+    __privateAdd(this, _verifyQueryResponse);
+    __privateSet(this, _rootKeyPromise, null);
+    __privateSet(this, _shouldFetchRootKey, false);
+    __privateSet(this, _timeDiffMsecs, DEFAULT_TIME_DIFF_MSECS);
+    __privateSet(this, _hasSyncedTime, false);
+    __privateSet(this, _syncTimePromise, null);
+    __privateSet(this, _shouldSyncTime, false);
+    this._isAgent = true;
+    this.config = {};
+    this.log = new ObservableLog();
+    __privateSet(this, _queryPipeline, []);
+    __privateSet(this, _updatePipeline, []);
+    __privateSet(this, _subnetKeys, new ExpirableMap({
+      expirationTime: 5 * MINUTE_TO_MSECS
+    }));
+    __privateSet(this, _verifyQuerySignatures, true);
+    __privateSet(this, _verifyQueryResponse, (queryResponse, subnetStatus) => {
+      if (__privateGet(this, _verifyQuerySignatures) === false) {
+        return queryResponse;
+      }
+      const { status, signatures = [], requestId } = queryResponse;
+      for (const sig of signatures) {
+        const { timestamp, identity } = sig;
+        const nodeId = Principal$1.fromUint8Array(identity).toText();
+        let hash;
+        if (status === QueryResponseStatus.Replied) {
+          const { reply } = queryResponse;
+          hash = hashOfMap({
+            status,
+            reply,
+            timestamp: BigInt(timestamp),
+            request_id: requestId
+          });
+        } else if (status === QueryResponseStatus.Rejected) {
+          const { reject_code, reject_message, error_code } = queryResponse;
+          hash = hashOfMap({
+            status,
+            reject_code,
+            reject_message,
+            error_code,
+            timestamp: BigInt(timestamp),
+            request_id: requestId
+          });
+        } else {
+          throw UnknownError.fromCode(new UnexpectedErrorCode(`Unknown status: ${status}`));
+        }
+        const separatorWithHash = concatBytes(IC_RESPONSE_DOMAIN_SEPARATOR, hash);
+        const pubKey = subnetStatus.nodeKeys.get(nodeId);
+        if (!pubKey) {
+          throw ProtocolError.fromCode(new MalformedPublicKeyErrorCode());
+        }
+        const rawKey = Ed25519PublicKey$1.fromDer(pubKey).rawKey;
+        const valid = ed25519.verify(sig.signature, separatorWithHash, rawKey);
+        if (valid)
+          return queryResponse;
+        throw TrustError.fromCode(new QuerySignatureVerificationFailedErrorCode(nodeId));
+      }
+      return queryResponse;
+    });
+    this.config = options;
+    __privateSet(this, _fetch, options.fetch || getDefaultFetch() || fetch.bind(global));
+    __privateSet(this, _fetchOptions, options.fetchOptions);
+    __privateSet(this, _callOptions, options.callOptions);
+    __privateSet(this, _shouldFetchRootKey, options.shouldFetchRootKey ?? false);
+    __privateSet(this, _shouldSyncTime, options.shouldSyncTime ?? false);
+    if (options.rootKey) {
+      this.rootKey = options.rootKey;
+    } else if (__privateGet(this, _shouldFetchRootKey)) {
+      this.rootKey = null;
+    } else {
+      this.rootKey = hexToBytes(IC_ROOT_KEY);
+    }
+    const host = determineHost(options.host);
+    this.host = new URL(host);
+    if (options.verifyQuerySignatures !== void 0) {
+      __privateSet(this, _verifyQuerySignatures, options.verifyQuerySignatures);
+    }
+    __privateSet(this, _retryTimes, options.retryTimes ?? 3);
+    const defaultBackoffFactory = () => new ExponentialBackoff({
+      maxIterations: __privateGet(this, _retryTimes)
+    });
+    __privateSet(this, _backoffStrategy, options.backoffStrategy || defaultBackoffFactory);
+    if (this.host.hostname.endsWith(IC0_SUB_DOMAIN)) {
+      this.host.hostname = IC0_DOMAIN;
+    } else if (this.host.hostname.endsWith(ICP0_SUB_DOMAIN)) {
+      this.host.hostname = ICP0_DOMAIN;
+    } else if (this.host.hostname.endsWith(ICP_API_SUB_DOMAIN)) {
+      this.host.hostname = ICP_API_DOMAIN;
+    }
+    if (options.credentials) {
+      const { name, password } = options.credentials;
+      __privateSet(this, _credentials, `${name}${password ? ":" + password : ""}`);
+    }
+    __privateSet(this, _identity, Promise.resolve(options.identity || new AnonymousIdentity()));
+    if (options.ingressExpiryInMinutes && options.ingressExpiryInMinutes > 5) {
+      throw InputError.fromCode(new IngressExpiryInvalidErrorCode("The maximum ingress expiry time is 5 minutes.", options.ingressExpiryInMinutes));
+    }
+    if (options.ingressExpiryInMinutes && options.ingressExpiryInMinutes <= 0) {
+      throw InputError.fromCode(new IngressExpiryInvalidErrorCode("Ingress expiry time must be greater than 0.", options.ingressExpiryInMinutes));
+    }
+    __privateSet(this, _maxIngressExpiryInMinutes, options.ingressExpiryInMinutes || 5);
+    this.addTransform("update", makeNonceTransform(makeNonce));
+    if (options.useQueryNonces) {
+      this.addTransform("query", makeNonceTransform(makeNonce));
+    }
+    if (options.logToConsole) {
+      this.log.subscribe((log2) => {
+        if (log2.level === "error") {
+          console.error(log2.message);
+        } else if (log2.level === "warn") {
+          console.warn(log2.message);
+        } else {
+          console.log(log2.message);
+        }
+      });
+    }
+  }
+  static createSync(options = {}) {
+    return new this({ ...options });
+  }
+  static async create(options = {}) {
+    var _a3;
+    const agent = _HttpAgent.createSync(options);
+    await __privateMethod(_a3 = agent, _HttpAgent_instances, asyncGuard_fn).call(_a3);
+    return agent;
+  }
+  static async from(agent) {
+    try {
+      if ("config" in agent) {
+        return await _HttpAgent.create(agent.config);
+      }
+      return await _HttpAgent.create({
+        fetch: agent._fetch,
+        fetchOptions: agent._fetchOptions,
+        callOptions: agent._callOptions,
+        host: agent._host.toString(),
+        identity: agent._identity ?? void 0
+      });
+    } catch {
+      throw InputError.fromCode(new CreateHttpAgentErrorCode());
+    }
+  }
+  isLocal() {
+    const hostname = this.host.hostname;
+    return hostname === "127.0.0.1" || hostname.endsWith("127.0.0.1");
+  }
+  addTransform(type, fn, priority = fn.priority || 0) {
+    if (type === "update") {
+      const i = __privateGet(this, _updatePipeline).findIndex((x2) => (x2.priority || 0) < priority);
+      __privateGet(this, _updatePipeline).splice(i >= 0 ? i : __privateGet(this, _updatePipeline).length, 0, Object.assign(fn, { priority }));
+    } else if (type === "query") {
+      const i = __privateGet(this, _queryPipeline).findIndex((x2) => (x2.priority || 0) < priority);
+      __privateGet(this, _queryPipeline).splice(i >= 0 ? i : __privateGet(this, _queryPipeline).length, 0, Object.assign(fn, { priority }));
+    }
+  }
+  async getPrincipal() {
+    if (!__privateGet(this, _identity)) {
+      throw ExternalError.fromCode(new IdentityInvalidErrorCode());
+    }
+    return (await __privateGet(this, _identity)).getPrincipal();
+  }
+  /**
+   * Makes a call to a canister method.
+   * @param canisterId - The ID of the canister to call. Can be a Principal or a string.
+   * @param options - Options for the call.
+   * @param options.methodName - The name of the method to call.
+   * @param options.arg - The argument to pass to the method, as a Uint8Array.
+   * @param options.effectiveCanisterId - (Optional) The effective canister ID, if different from the target canister ID.
+   * @param options.callSync - (Optional) Whether to use synchronous call mode. Defaults to true.
+   * @param options.nonce - (Optional) A unique nonce for the request. If provided, it will override any nonce set by transforms.
+   * @param identity - (Optional) The identity to use for the call. If not provided, the agent's current identity will be used.
+   * @returns A promise that resolves to the response of the call, including the request ID and response details.
+   */
+  async call(canisterId, options, identity) {
+    const callSync = options.callSync ?? true;
+    const id2 = await (identity ?? __privateGet(this, _identity));
+    if (!id2) {
+      throw ExternalError.fromCode(new IdentityInvalidErrorCode());
+    }
+    const canister = Principal$1.from(canisterId);
+    const ecid = options.effectiveCanisterId ? Principal$1.from(options.effectiveCanisterId) : canister;
+    await __privateMethod(this, _HttpAgent_instances, asyncGuard_fn).call(this, ecid);
+    const sender = id2.getPrincipal();
+    const ingress_expiry = calculateIngressExpiry(__privateGet(this, _maxIngressExpiryInMinutes), __privateGet(this, _timeDiffMsecs));
+    const submit = {
+      request_type: SubmitRequestType.Call,
+      canister_id: canister,
+      method_name: options.methodName,
+      arg: options.arg,
+      sender,
+      ingress_expiry
+    };
+    let transformedRequest = await this._transform({
+      request: {
+        body: null,
+        method: "POST",
+        headers: {
+          "Content-Type": "application/cbor",
+          ...__privateGet(this, _credentials) ? { Authorization: "Basic " + btoa(__privateGet(this, _credentials)) } : {}
+        }
+      },
+      endpoint: Endpoint.Call,
+      body: submit
+    });
+    let nonce;
+    if (options == null ? void 0 : options.nonce) {
+      nonce = toNonce(options.nonce);
+    } else if (transformedRequest.body.nonce) {
+      nonce = toNonce(transformedRequest.body.nonce);
+    } else {
+      nonce = void 0;
+    }
+    submit.nonce = nonce;
+    function toNonce(buf) {
+      return Object.assign(buf, { __nonce__: void 0 });
+    }
+    transformedRequest = await id2.transformRequest(transformedRequest);
+    const body = encode(transformedRequest.body);
+    const backoff2 = __privateGet(this, _backoffStrategy).call(this);
+    const requestId = requestIdOf(submit);
+    try {
+      const requestSync = () => {
+        this.log.print(`fetching "/api/v3/canister/${ecid.toText()}/call" with request:`, transformedRequest);
+        return __privateGet(this, _fetch).call(this, "" + new URL(`/api/v3/canister/${ecid.toText()}/call`, this.host), {
+          ...__privateGet(this, _callOptions),
+          ...transformedRequest.request,
+          body
+        });
+      };
+      const requestAsync = () => {
+        this.log.print(`fetching "/api/v2/canister/${ecid.toText()}/call" with request:`, transformedRequest);
+        return __privateGet(this, _fetch).call(this, "" + new URL(`/api/v2/canister/${ecid.toText()}/call`, this.host), {
+          ...__privateGet(this, _callOptions),
+          ...transformedRequest.request,
+          body
+        });
+      };
+      const requestFn = callSync ? requestSync : requestAsync;
+      const { responseBodyBytes, ...response } = await __privateMethod(this, _HttpAgent_instances, requestAndRetry_fn).call(this, {
+        requestFn,
+        backoff: backoff2,
+        tries: 0
+      });
+      const responseBody = responseBodyBytes.byteLength > 0 ? decode(responseBodyBytes) : null;
+      return {
+        requestId,
+        response: {
+          ...response,
+          body: responseBody
+        },
+        requestDetails: submit
+      };
+    } catch (error) {
+      let callError;
+      if (error instanceof AgentError) {
+        if (error.hasCode(HttpV3ApiNotSupportedErrorCode)) {
+          this.log.warn("v3 api not supported. Fall back to v2");
+          return this.call(canisterId, {
+            ...options,
+            // disable v3 api
+            callSync: false
+          }, identity);
+        } else if (error.hasCode(IngressExpiryInvalidErrorCode) && !__privateGet(this, _hasSyncedTime)) {
+          await this.syncTime(canister);
+          return this.call(canister, options, identity);
+        } else {
+          error.code.requestContext = {
+            requestId,
+            senderPubKey: transformedRequest.body.sender_pubkey,
+            senderSignature: transformedRequest.body.sender_sig,
+            ingressExpiry: transformedRequest.body.content.ingress_expiry
+          };
+          callError = error;
+        }
+      } else {
+        callError = UnknownError.fromCode(new UnexpectedErrorCode(error));
+      }
+      this.log.error(`Error while making call: ${callError.message}`, callError);
+      throw callError;
+    }
+  }
+  async query(canisterId, fields, identity) {
+    const backoff2 = __privateGet(this, _backoffStrategy).call(this);
+    const ecid = fields.effectiveCanisterId ? Principal$1.from(fields.effectiveCanisterId) : Principal$1.from(canisterId);
+    await __privateMethod(this, _HttpAgent_instances, asyncGuard_fn).call(this, ecid);
+    this.log.print(`ecid ${ecid.toString()}`);
+    this.log.print(`canisterId ${canisterId.toString()}`);
+    let transformedRequest;
+    const id2 = await (identity ?? __privateGet(this, _identity));
+    if (!id2) {
+      throw ExternalError.fromCode(new IdentityInvalidErrorCode());
+    }
+    const canister = Principal$1.from(canisterId);
+    const sender = id2.getPrincipal();
+    const ingressExpiry = calculateIngressExpiry(__privateGet(this, _maxIngressExpiryInMinutes), __privateGet(this, _timeDiffMsecs));
+    const request2 = {
+      request_type: ReadRequestType.Query,
+      canister_id: canister,
+      method_name: fields.methodName,
+      arg: fields.arg,
+      sender,
+      ingress_expiry: ingressExpiry
+    };
+    const requestId = requestIdOf(request2);
+    transformedRequest = await this._transform({
+      request: {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/cbor",
+          ...__privateGet(this, _credentials) ? { Authorization: "Basic " + btoa(__privateGet(this, _credentials)) } : {}
+        }
+      },
+      endpoint: Endpoint.Query,
+      body: request2
+    });
+    transformedRequest = await id2.transformRequest(transformedRequest);
+    const body = encode(transformedRequest.body);
+    const args = {
+      canister: canister.toText(),
+      ecid,
+      transformedRequest,
+      body,
+      requestId,
+      backoff: backoff2,
+      tries: 0
+    };
+    const makeQuery = async () => {
+      const query = await __privateMethod(this, _HttpAgent_instances, requestAndRetryQuery_fn).call(this, args);
+      return {
+        requestDetails: request2,
+        ...query
+      };
+    };
+    const getSubnetStatus = async () => {
+      const cachedSubnetStatus = __privateGet(this, _subnetKeys).get(ecid.toString());
+      if (cachedSubnetStatus) {
+        return cachedSubnetStatus;
+      }
+      await this.fetchSubnetKeys(ecid.toString());
+      const subnetStatus = __privateGet(this, _subnetKeys).get(ecid.toString());
+      if (!subnetStatus) {
+        throw TrustError.fromCode(new MissingSignatureErrorCode());
+      }
+      return subnetStatus;
+    };
+    try {
+      if (!__privateGet(this, _verifyQuerySignatures)) {
+        return await makeQuery();
+      }
+      const [queryWithDetails, subnetStatus] = await Promise.all([makeQuery(), getSubnetStatus()]);
+      try {
+        return __privateGet(this, _verifyQueryResponse).call(this, queryWithDetails, subnetStatus);
+      } catch {
+        this.log.warn("Query response verification failed. Retrying with fresh subnet keys.");
+        __privateGet(this, _subnetKeys).delete(ecid.toString());
+        const updatedSubnetStatus = await getSubnetStatus();
+        return __privateGet(this, _verifyQueryResponse).call(this, queryWithDetails, updatedSubnetStatus);
+      }
+    } catch (error) {
+      let queryError;
+      if (error instanceof AgentError) {
+        error.code.requestContext = {
+          requestId,
+          senderPubKey: transformedRequest.body.sender_pubkey,
+          senderSignature: transformedRequest.body.sender_sig,
+          ingressExpiry: transformedRequest.body.content.ingress_expiry
+        };
+        queryError = error;
+      } else {
+        queryError = UnknownError.fromCode(new UnexpectedErrorCode(error));
+      }
+      this.log.error(`Error while making query: ${queryError.message}`, queryError);
+      throw queryError;
+    }
+  }
+  async createReadStateRequest(fields, identity) {
+    await __privateMethod(this, _HttpAgent_instances, asyncGuard_fn).call(this);
+    const id2 = await (identity ?? __privateGet(this, _identity));
+    if (!id2) {
+      throw ExternalError.fromCode(new IdentityInvalidErrorCode());
+    }
+    const sender = id2.getPrincipal();
+    const transformedRequest = await this._transform({
+      request: {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/cbor",
+          ...__privateGet(this, _credentials) ? { Authorization: "Basic " + btoa(__privateGet(this, _credentials)) } : {}
+        }
+      },
+      endpoint: Endpoint.ReadState,
+      body: {
+        request_type: ReadRequestType.ReadState,
+        paths: fields.paths,
+        sender,
+        ingress_expiry: calculateIngressExpiry(__privateGet(this, _maxIngressExpiryInMinutes), __privateGet(this, _timeDiffMsecs))
+      }
+    });
+    return id2.transformRequest(transformedRequest);
+  }
+  async readState(canisterId, fields, _identity2, request2) {
+    await __privateMethod(this, _HttpAgent_instances, rootKeyGuard_fn).call(this);
+    const canister = Principal$1.from(canisterId);
+    function getRequestId(options) {
+      for (const path of options.paths) {
+        const [pathName, value] = path;
+        const request_status = new TextEncoder().encode("request_status");
+        if (uint8Equals(pathName, request_status)) {
+          return value;
+        }
+      }
+    }
+    let transformedRequest;
+    let requestId;
+    if (request2) {
+      transformedRequest = request2;
+      requestId = requestIdOf(transformedRequest);
+    } else {
+      requestId = getRequestId(fields);
+      const identity = await __privateGet(this, _identity);
+      if (!identity) {
+        throw ExternalError.fromCode(new IdentityInvalidErrorCode());
+      }
+      transformedRequest = await this.createReadStateRequest(fields, identity);
+    }
+    this.log.print(`fetching "/api/v2/canister/${canister}/read_state" with request:`, transformedRequest);
+    const backoff2 = __privateGet(this, _backoffStrategy).call(this);
+    try {
+      const { responseBodyBytes } = await __privateMethod(this, _HttpAgent_instances, requestAndRetry_fn).call(this, {
+        requestFn: () => __privateGet(this, _fetch).call(this, "" + new URL(`/api/v2/canister/${canister.toString()}/read_state`, this.host), {
+          ...__privateGet(this, _fetchOptions),
+          ...transformedRequest.request,
+          body: encode(transformedRequest.body)
+        }),
+        backoff: backoff2,
+        tries: 0
+      });
+      const decodedResponse = decode(responseBodyBytes);
+      this.log.print("Read state response:", decodedResponse);
+      return decodedResponse;
+    } catch (error) {
+      let readStateError;
+      if (error instanceof AgentError) {
+        error.code.requestContext = {
+          requestId,
+          senderPubKey: transformedRequest.body.sender_pubkey,
+          senderSignature: transformedRequest.body.sender_sig,
+          ingressExpiry: transformedRequest.body.content.ingress_expiry
+        };
+        readStateError = error;
+      } else {
+        readStateError = UnknownError.fromCode(new UnexpectedErrorCode(error));
+      }
+      this.log.error(`Error while making read state: ${readStateError.message}`, readStateError);
+      throw readStateError;
+    }
+  }
+  parseTimeFromResponse(response) {
+    let tree;
+    if (response.certificate) {
+      const decoded = decode(response.certificate);
+      if (decoded && "tree" in decoded) {
+        tree = decoded.tree;
+      } else {
+        throw ProtocolError.fromCode(new HashTreeDecodeErrorCode("Could not decode time from response"));
+      }
+      const timeLookup = lookup_path(["time"], tree);
+      if (timeLookup.status !== LookupPathStatus.Found) {
+        throw ProtocolError.fromCode(new LookupErrorCode("Time was not found in the response or was not in its expected format.", timeLookup.status));
+      }
+      if (!(timeLookup.value instanceof Uint8Array) && !ArrayBuffer.isView(timeLookup)) {
+        throw ProtocolError.fromCode(new MalformedLookupFoundValueErrorCode("Time was not in its expected format."));
+      }
+      const date = decodeTime(timeLookup.value);
+      this.log.print("Time from response:", date);
+      this.log.print("Time from response in milliseconds:", date.getTime());
+      return date.getTime();
+    } else {
+      this.log.warn("No certificate found in response");
+    }
+    return 0;
+  }
+  /**
+   * Allows agent to sync its time with the network. Can be called during intialization or mid-lifecycle if the device's clock has drifted away from the network time. This is necessary to set the Expiry for a request
+   * @param {Principal} canisterIdOverride - Pass a canister ID if you need to sync the time with a particular subnet. Uses the ICP ledger canister by default.
+   */
+  async syncTime(canisterIdOverride) {
+    __privateSet(this, _syncTimePromise, __privateGet(this, _syncTimePromise) ?? (async () => {
+      await __privateMethod(this, _HttpAgent_instances, rootKeyGuard_fn).call(this);
+      const callTime = Date.now();
+      try {
+        if (!canisterIdOverride) {
+          this.log.print("Syncing time with the IC. No canisterId provided, so falling back to ryjl3-tyaaa-aaaaa-aaaba-cai");
+        }
+        const canisterId = canisterIdOverride ?? Principal$1.from("ryjl3-tyaaa-aaaaa-aaaba-cai");
+        const anonymousAgent = _HttpAgent.createSync({
+          identity: new AnonymousIdentity(),
+          host: this.host.toString(),
+          fetch: __privateGet(this, _fetch),
+          retryTimes: 0,
+          rootKey: this.rootKey ?? void 0,
+          shouldSyncTime: false
+        });
+        const replicaTimes = await Promise.all(Array(3).fill(null).map(async () => {
+          const status = await request({
+            canisterId,
+            agent: anonymousAgent,
+            paths: ["time"],
+            disableCertificateTimeVerification: true
+            // avoid recursive calls to syncTime
+          });
+          const date = status.get("time");
+          if (date instanceof Date) {
+            return date.getTime();
+          }
+        }, []));
+        const maxReplicaTime = replicaTimes.reduce((max, current) => {
+          return typeof current === "number" && current > max ? current : max;
+        }, 0);
+        if (maxReplicaTime > 0) {
+          __privateSet(this, _timeDiffMsecs, maxReplicaTime - callTime);
+          __privateSet(this, _hasSyncedTime, true);
+          this.log.notify({
+            message: `Syncing time: offset of ${__privateGet(this, _timeDiffMsecs)}`,
+            level: "info"
+          });
+        }
+      } catch (error) {
+        const syncTimeError = error instanceof AgentError ? error : UnknownError.fromCode(new UnexpectedErrorCode(error));
+        this.log.error("Caught exception while attempting to sync time", syncTimeError);
+        throw syncTimeError;
+      }
+    })());
+    await __privateGet(this, _syncTimePromise).finally(() => {
+      __privateSet(this, _syncTimePromise, null);
+    });
+  }
+  async status() {
+    const headers = __privateGet(this, _credentials) ? {
+      Authorization: "Basic " + btoa(__privateGet(this, _credentials))
+    } : {};
+    this.log.print(`fetching "/api/v2/status"`);
+    const backoff2 = __privateGet(this, _backoffStrategy).call(this);
+    const { responseBodyBytes } = await __privateMethod(this, _HttpAgent_instances, requestAndRetry_fn).call(this, {
+      backoff: backoff2,
+      requestFn: () => __privateGet(this, _fetch).call(this, "" + new URL(`/api/v2/status`, this.host), { headers, ...__privateGet(this, _fetchOptions) }),
+      tries: 0
+    });
+    return decode(responseBodyBytes);
+  }
+  async fetchRootKey() {
+    __privateSet(this, _rootKeyPromise, __privateGet(this, _rootKeyPromise) ?? (async () => {
+      const value = await this.status();
+      this.rootKey = value.root_key;
+      return this.rootKey;
+    })());
+    return await __privateGet(this, _rootKeyPromise).finally(() => {
+      __privateSet(this, _rootKeyPromise, null);
+    });
+  }
+  invalidateIdentity() {
+    __privateSet(this, _identity, null);
+  }
+  replaceIdentity(identity) {
+    __privateSet(this, _identity, Promise.resolve(identity));
+  }
+  async fetchSubnetKeys(canisterId) {
+    const effectiveCanisterId = Principal$1.from(canisterId);
+    await __privateMethod(this, _HttpAgent_instances, asyncGuard_fn).call(this, effectiveCanisterId);
+    const response = await request({
+      canisterId: effectiveCanisterId,
+      paths: ["subnet"],
+      agent: this
+    });
+    const subnetResponse = response.get("subnet");
+    if (subnetResponse && typeof subnetResponse === "object" && "nodeKeys" in subnetResponse) {
+      __privateGet(this, _subnetKeys).set(effectiveCanisterId.toText(), subnetResponse);
+      return subnetResponse;
+    }
+    return void 0;
+  }
+  _transform(request2) {
+    let p2 = Promise.resolve(request2);
+    if (request2.endpoint === Endpoint.Call) {
+      for (const fn of __privateGet(this, _updatePipeline)) {
+        p2 = p2.then((r2) => fn(r2).then((r22) => r22 || r2));
+      }
+    } else {
+      for (const fn of __privateGet(this, _queryPipeline)) {
+        p2 = p2.then((r2) => fn(r2).then((r22) => r22 || r2));
+      }
+    }
+    return p2;
+  }
+  /**
+   * Returns the time difference in milliseconds between the IC network clock and the client's clock,
+   * after the clock has been synced.
+   *
+   * If the time has not been synced, returns `0`.
+   */
+  getTimeDiffMsecs() {
+    return __privateGet(this, _timeDiffMsecs);
+  }
+  /**
+   * Returns `true` if the time has been synced at least once with the IC network, `false` otherwise.
+   */
+  hasSyncedTime() {
+    return __privateGet(this, _hasSyncedTime);
+  }
+};
+_rootKeyPromise = new WeakMap();
+_shouldFetchRootKey = new WeakMap();
+_timeDiffMsecs = new WeakMap();
+_hasSyncedTime = new WeakMap();
+_syncTimePromise = new WeakMap();
+_shouldSyncTime = new WeakMap();
+_identity = new WeakMap();
+_fetch = new WeakMap();
+_fetchOptions = new WeakMap();
+_callOptions = new WeakMap();
+_credentials = new WeakMap();
+_retryTimes = new WeakMap();
+_backoffStrategy = new WeakMap();
+_maxIngressExpiryInMinutes = new WeakMap();
+_HttpAgent_instances = new WeakSet();
+maxIngressExpiryInMs_get = function() {
+  return __privateGet(this, _maxIngressExpiryInMinutes) * MINUTE_TO_MSECS;
+};
+_queryPipeline = new WeakMap();
+_updatePipeline = new WeakMap();
+_subnetKeys = new WeakMap();
+_verifyQuerySignatures = new WeakMap();
+requestAndRetryQuery_fn = async function(args) {
+  var _a3, _b3;
+  const { ecid, transformedRequest, body, requestId, backoff: backoff2, tries } = args;
+  const delay2 = tries === 0 ? 0 : backoff2.next();
+  this.log.print(`fetching "/api/v2/canister/${ecid.toString()}/query" with tries:`, {
+    tries,
+    backoff: backoff2,
+    delay: delay2
+  });
+  if (delay2 === null) {
+    throw UnknownError.fromCode(new TimeoutWaitingForResponseErrorCode(`Backoff strategy exhausted after ${tries} attempts.`, requestId));
+  }
+  if (delay2 > 0) {
+    await new Promise((resolve) => setTimeout(resolve, delay2));
+  }
+  let response;
+  try {
+    this.log.print(`fetching "/api/v2/canister/${ecid.toString()}/query" with request:`, transformedRequest);
+    const fetchResponse = await __privateGet(this, _fetch).call(this, "" + new URL(`/api/v2/canister/${ecid.toString()}/query`, this.host), {
+      ...__privateGet(this, _fetchOptions),
+      ...transformedRequest.request,
+      body
+    });
+    if (fetchResponse.status === HTTP_STATUS_OK) {
+      const queryResponse = decode(uint8FromBufLike(await fetchResponse.arrayBuffer()));
+      response = {
+        ...queryResponse,
+        httpDetails: {
+          ok: fetchResponse.ok,
+          status: fetchResponse.status,
+          statusText: fetchResponse.statusText,
+          headers: httpHeadersTransform(fetchResponse.headers)
+        },
+        requestId
+      };
+    } else {
+      throw ProtocolError.fromCode(new HttpErrorCode(fetchResponse.status, fetchResponse.statusText, httpHeadersTransform(fetchResponse.headers), await fetchResponse.text()));
+    }
+  } catch (error) {
+    if (tries < __privateGet(this, _retryTimes)) {
+      this.log.warn(`Caught exception while attempting to make query:
+  ${error}
+  Retrying query.`);
+      return await __privateMethod(this, _HttpAgent_instances, requestAndRetryQuery_fn).call(this, { ...args, tries: tries + 1 });
+    }
+    if (error instanceof AgentError) {
+      throw error;
+    }
+    throw TransportError.fromCode(new HttpFetchErrorCode(error));
+  }
+  if (!__privateGet(this, _verifyQuerySignatures)) {
+    return response;
+  }
+  const signatureTimestampNs = (_b3 = (_a3 = response.signatures) == null ? void 0 : _a3[0]) == null ? void 0 : _b3.timestamp;
+  if (!signatureTimestampNs) {
+    throw ProtocolError.fromCode(new MalformedSignatureErrorCode("Timestamp not found in query response. This suggests a malformed or malicious response."));
+  }
+  const signatureTimestampMs = Number(BigInt(signatureTimestampNs) / BigInt(MSECS_TO_NANOSECONDS));
+  const currentTimestampInMs = Date.now() + __privateGet(this, _timeDiffMsecs);
+  if (currentTimestampInMs - signatureTimestampMs > __privateGet(this, _HttpAgent_instances, maxIngressExpiryInMs_get)) {
+    if (tries < __privateGet(this, _retryTimes)) {
+      this.log.warn("Timestamp is older than the max ingress expiry. Retrying query.", {
+        requestId,
+        signatureTimestampMs
+      });
+      return await __privateMethod(this, _HttpAgent_instances, requestAndRetryQuery_fn).call(this, { ...args, tries: tries + 1 });
+    }
+    throw TrustError.fromCode(new CertificateOutdatedErrorCode(__privateGet(this, _maxIngressExpiryInMinutes), requestId, tries));
+  }
+  return response;
+};
+requestAndRetry_fn = async function(args) {
+  const { requestFn, backoff: backoff2, tries } = args;
+  const delay2 = tries === 0 ? 0 : backoff2.next();
+  if (delay2 === null) {
+    throw ProtocolError.fromCode(new TimeoutWaitingForResponseErrorCode(`Retry strategy exhausted after ${tries} attempts.`));
+  }
+  if (delay2 > 0) {
+    await new Promise((resolve) => setTimeout(resolve, delay2));
+  }
+  let response;
+  let responseBodyBytes = new Uint8Array();
+  try {
+    response = await requestFn();
+    if (response.status === HTTP_STATUS_OK) {
+      responseBodyBytes = uint8FromBufLike(await response.clone().arrayBuffer());
+    }
+  } catch (error) {
+    if (tries < __privateGet(this, _retryTimes)) {
+      this.log.warn(`Caught exception while attempting to make request:
+  ${error}
+  Retrying request.`);
+      return await __privateMethod(this, _HttpAgent_instances, requestAndRetry_fn).call(this, { requestFn, backoff: backoff2, tries: tries + 1 });
+    }
+    throw TransportError.fromCode(new HttpFetchErrorCode(error));
+  }
+  const headers = httpHeadersTransform(response.headers);
+  if (response.status === HTTP_STATUS_OK || response.status === HTTP_STATUS_ACCEPTED) {
+    return {
+      ok: response.ok,
+      // should always be true
+      status: response.status,
+      statusText: response.statusText,
+      responseBodyBytes,
+      headers
+    };
+  }
+  const responseText = await response.text();
+  if (response.status === HTTP_STATUS_NOT_FOUND && response.url.includes("api/v3")) {
+    throw ProtocolError.fromCode(new HttpV3ApiNotSupportedErrorCode());
+  }
+  if (responseText.startsWith("Invalid request expiry: ")) {
+    throw InputError.fromCode(new IngressExpiryInvalidErrorCode(responseText, __privateGet(this, _maxIngressExpiryInMinutes)));
+  }
+  if (tries < __privateGet(this, _retryTimes)) {
+    return await __privateMethod(this, _HttpAgent_instances, requestAndRetry_fn).call(this, { requestFn, backoff: backoff2, tries: tries + 1 });
+  }
+  throw ProtocolError.fromCode(new HttpErrorCode(response.status, response.statusText, headers, responseText));
+};
+_verifyQueryResponse = new WeakMap();
+asyncGuard_fn = async function(canisterIdOverride) {
+  await Promise.all([__privateMethod(this, _HttpAgent_instances, rootKeyGuard_fn).call(this), __privateMethod(this, _HttpAgent_instances, syncTimeGuard_fn).call(this, canisterIdOverride)]);
+};
+rootKeyGuard_fn = async function() {
+  if (this.rootKey) {
+    return;
+  } else if (this.rootKey === null && this.host.toString() !== "https://icp-api.io" && __privateGet(this, _shouldFetchRootKey)) {
+    await this.fetchRootKey();
+  } else {
+    throw ExternalError.fromCode(new MissingRootKeyErrorCode(__privateGet(this, _shouldFetchRootKey)));
+  }
+};
+syncTimeGuard_fn = async function(canisterIdOverride) {
+  if (__privateGet(this, _shouldSyncTime) && !this.hasSyncedTime()) {
+    await this.syncTime(canisterIdOverride);
+  }
+};
+let HttpAgent = _HttpAgent;
+function calculateIngressExpiry(maxIngressExpiryInMinutes, timeDiffMsecs) {
+  const ingressExpiryMs = maxIngressExpiryInMinutes * MINUTE_TO_MSECS;
+  return Expiry.fromDeltaInMilliseconds(ingressExpiryMs, timeDiffMsecs);
+}
+const FIVE_MINUTES_IN_MSEC = 5 * 60 * 1e3;
+function defaultStrategy() {
+  return chain(conditionalDelay(once(), 1e3), backoff(1e3, 1.2), timeout(FIVE_MINUTES_IN_MSEC));
+}
+function once() {
+  let first = true;
+  return async () => {
+    if (first) {
+      first = false;
+      return true;
+    }
+    return false;
+  };
+}
+function conditionalDelay(condition, timeInMsec) {
+  return async (canisterId, requestId, status) => {
+    if (await condition(canisterId, requestId, status)) {
+      return new Promise((resolve) => setTimeout(resolve, timeInMsec));
+    }
+  };
+}
+function timeout(timeInMsec) {
+  const end = Date.now() + timeInMsec;
+  return async (_canisterId, requestId, status) => {
+    if (Date.now() > end) {
+      throw ProtocolError.fromCode(new TimeoutWaitingForResponseErrorCode(`Request timed out after ${timeInMsec} msec`, requestId, status));
+    }
+  };
+}
+function backoff(startingThrottleInMsec, backoffFactor) {
+  let currentThrottling = startingThrottleInMsec;
+  return () => new Promise((resolve) => setTimeout(() => {
+    currentThrottling *= backoffFactor;
+    resolve();
+  }, currentThrottling));
+}
+function chain(...strategies) {
+  return async (canisterId, requestId, status) => {
+    for (const a2 of strategies) {
+      await a2(canisterId, requestId, status);
+    }
+  };
+}
+const DEFAULT_POLLING_OPTIONS = {
+  preSignReadStateRequest: false
+};
+function hasProperty(value, property) {
+  return Object.prototype.hasOwnProperty.call(value, property);
+}
+function isObjectWithProperty(value, property) {
+  return value !== null && typeof value === "object" && hasProperty(value, property);
+}
+function hasFunction(value, property) {
+  return hasProperty(value, property) && typeof value[property] === "function";
+}
+function isSignedReadStateRequestWithExpiry(value) {
+  return isObjectWithProperty(value, "body") && isObjectWithProperty(value.body, "content") && value.body.content.request_type === ReadRequestType.ReadState && isObjectWithProperty(value.body.content, "ingress_expiry") && typeof value.body.content.ingress_expiry === "object" && value.body.content.ingress_expiry !== null && hasFunction(value.body.content.ingress_expiry, "toHash");
+}
+async function pollForResponse(agent, canisterId, requestId, options = {}) {
+  const path = [utf8ToBytes("request_status"), requestId];
+  let state;
+  let currentRequest;
+  const preSignReadStateRequest = options.preSignReadStateRequest ?? false;
+  if (preSignReadStateRequest) {
+    currentRequest = await constructRequest({
+      paths: [path],
+      agent,
+      pollingOptions: options
+    });
+    state = await agent.readState(canisterId, { paths: [path] }, void 0, currentRequest);
+  } else {
+    state = await agent.readState(canisterId, { paths: [path] });
+  }
+  if (agent.rootKey == null) {
+    throw ExternalError.fromCode(new MissingRootKeyErrorCode());
+  }
+  const cert = await Certificate.create({
+    certificate: state.certificate,
+    rootKey: agent.rootKey,
+    canisterId,
+    blsVerify: options.blsVerify,
+    agent
+  });
+  const maybeBuf = lookupResultToBuffer(cert.lookup_path([...path, utf8ToBytes("status")]));
+  let status;
+  if (typeof maybeBuf === "undefined") {
+    status = RequestStatusResponseStatus.Unknown;
+  } else {
+    status = new TextDecoder().decode(maybeBuf);
+  }
+  switch (status) {
+    case RequestStatusResponseStatus.Replied: {
+      return {
+        reply: lookupResultToBuffer(cert.lookup_path([...path, "reply"])),
+        certificate: cert
+      };
+    }
+    case RequestStatusResponseStatus.Received:
+    case RequestStatusResponseStatus.Unknown:
+    case RequestStatusResponseStatus.Processing: {
+      const strategy = options.strategy ?? defaultStrategy();
+      await strategy(canisterId, requestId, status);
+      return pollForResponse(agent, canisterId, requestId, {
+        ...options,
+        // Pass over either the strategy already provided or the new one created above
+        strategy,
+        request: currentRequest
+      });
+    }
+    case RequestStatusResponseStatus.Rejected: {
+      const rejectCode = new Uint8Array(lookupResultToBuffer(cert.lookup_path([...path, "reject_code"])))[0];
+      const rejectMessage = new TextDecoder().decode(lookupResultToBuffer(cert.lookup_path([...path, "reject_message"])));
+      const errorCodeBuf = lookupResultToBuffer(cert.lookup_path([...path, "error_code"]));
+      const errorCode = errorCodeBuf ? new TextDecoder().decode(errorCodeBuf) : void 0;
+      throw RejectError.fromCode(new CertifiedRejectErrorCode(requestId, rejectCode, rejectMessage, errorCode));
+    }
+    case RequestStatusResponseStatus.Done:
+      throw UnknownError.fromCode(new RequestStatusDoneNoReplyErrorCode(requestId));
+  }
+  throw UNREACHABLE_ERROR;
+}
+async function constructRequest(options) {
+  var _a3;
+  const { paths, agent, pollingOptions } = options;
+  if (pollingOptions.request && isSignedReadStateRequestWithExpiry(pollingOptions.request)) {
+    return pollingOptions.request;
+  }
+  const request2 = await ((_a3 = agent.createReadStateRequest) == null ? void 0 : _a3.call(agent, {
+    paths
+  }, void 0));
+  if (!isSignedReadStateRequestWithExpiry(request2)) {
+    throw InputError.fromCode(new InvalidReadStateRequestErrorCode(request2));
+  }
+  return request2;
+}
+const metadataSymbol = Symbol.for("ic-agent-metadata");
+class Actor {
+  /**
+   * Get the Agent class this Actor would call, or undefined if the Actor would use
+   * the default agent (global.ic.agent).
+   * @param actor The actor to get the agent of.
+   */
+  static agentOf(actor) {
+    return actor[metadataSymbol].config.agent;
+  }
+  /**
+   * Get the interface of an actor, in the form of an instance of a Service.
+   * @param actor The actor to get the interface of.
+   */
+  static interfaceOf(actor) {
+    return actor[metadataSymbol].service;
+  }
+  static canisterIdOf(actor) {
+    return Principal$1.from(actor[metadataSymbol].config.canisterId);
+  }
+  static createActorClass(interfaceFactory, options) {
+    const service = interfaceFactory({ IDL });
+    class CanisterActor extends Actor {
+      constructor(config) {
+        if (!config.canisterId) {
+          throw InputError.fromCode(new MissingCanisterIdErrorCode(config.canisterId));
+        }
+        const canisterId = typeof config.canisterId === "string" ? Principal$1.fromText(config.canisterId) : config.canisterId;
+        super({
+          config: {
+            ...DEFAULT_ACTOR_CONFIG,
+            ...config,
+            canisterId
+          },
+          service
+        });
+        for (const [methodName, func] of service._fields) {
+          if (options == null ? void 0 : options.httpDetails) {
+            func.annotations.push(ACTOR_METHOD_WITH_HTTP_DETAILS);
+          }
+          if (options == null ? void 0 : options.certificate) {
+            func.annotations.push(ACTOR_METHOD_WITH_CERTIFICATE);
+          }
+          this[methodName] = _createActorMethod(this, methodName, func, config.blsVerify);
+        }
+      }
+    }
+    return CanisterActor;
+  }
+  /**
+   * Creates an actor with the given interface factory and configuration.
+   *
+   * The [`@icp-sdk/bindgen`](https://js.icp.build/bindgen/) package can be used to generate the interface factory for your canister.
+   * @param interfaceFactory - the interface factory for the actor, typically generated by the [`@icp-sdk/bindgen`](https://js.icp.build/bindgen/) package
+   * @param configuration - the configuration for the actor
+   * @returns an actor with the given interface factory and configuration
+   * @example
+   * Using the interface factory generated by the [`@icp-sdk/bindgen`](https://js.icp.build/bindgen/) package:
+   * ```ts
+   * import { Actor, HttpAgent } from '@icp-sdk/core/agent';
+   * import { Principal } from '@icp-sdk/core/principal';
+   * import { idlFactory } from './api/declarations/hello-world.did';
+   *
+   * const canisterId = Principal.fromText('rrkah-fqaaa-aaaaa-aaaaq-cai');
+   *
+   * const agent = await HttpAgent.create({
+   *   host: 'https://icp-api.io',
+   * });
+   *
+   * const actor = Actor.createActor(idlFactory, {
+   *   agent,
+   *   canisterId,
+   * });
+   *
+   * const response = await actor.greet('world');
+   * console.log(response);
+   * ```
+   * @example
+   * Using the `createActor` wrapper function generated by the [`@icp-sdk/bindgen`](https://js.icp.build/bindgen/) package:
+   * ```ts
+   * import { HttpAgent } from '@icp-sdk/core/agent';
+   * import { Principal } from '@icp-sdk/core/principal';
+   * import { createActor } from './api/hello-world';
+   *
+   * const canisterId = Principal.fromText('rrkah-fqaaa-aaaaa-aaaaq-cai');
+   *
+   * const agent = await HttpAgent.create({
+   *   host: 'https://icp-api.io',
+   * });
+   *
+   * const actor = createActor(canisterId, {
+   *   agent,
+   * });
+   *
+   * const response = await actor.greet('world');
+   * console.log(response);
+   * ```
+   */
+  static createActor(interfaceFactory, configuration) {
+    if (!configuration.canisterId) {
+      throw InputError.fromCode(new MissingCanisterIdErrorCode(configuration.canisterId));
+    }
+    return new (this.createActorClass(interfaceFactory))(configuration);
+  }
+  /**
+   * Returns an actor with methods that return the http response details along with the result
+   * @param interfaceFactory - the interface factory for the actor
+   * @param configuration - the configuration for the actor
+   * @deprecated - use createActor with actorClassOptions instead
+   */
+  static createActorWithHttpDetails(interfaceFactory, configuration) {
+    return new (this.createActorClass(interfaceFactory, { httpDetails: true }))(configuration);
+  }
+  /**
+   * Returns an actor with methods that return the http response details along with the result
+   * @param interfaceFactory - the interface factory for the actor
+   * @param configuration - the configuration for the actor
+   * @param actorClassOptions - options for the actor class extended details to return with the result
+   */
+  static createActorWithExtendedDetails(interfaceFactory, configuration, actorClassOptions = {
+    httpDetails: true,
+    certificate: true
+  }) {
+    return new (this.createActorClass(interfaceFactory, actorClassOptions))(configuration);
+  }
+  constructor(metadata) {
+    this[metadataSymbol] = Object.freeze(metadata);
+  }
+}
+function decodeReturnValue(types, msg) {
+  const returnValues = decode$1(types, msg);
+  switch (returnValues.length) {
+    case 0:
+      return void 0;
+    case 1:
+      return returnValues[0];
+    default:
+      return returnValues;
+  }
+}
+const DEFAULT_ACTOR_CONFIG = {
+  pollingOptions: DEFAULT_POLLING_OPTIONS
+};
+const ACTOR_METHOD_WITH_HTTP_DETAILS = "http-details";
+const ACTOR_METHOD_WITH_CERTIFICATE = "certificate";
+function _createActorMethod(actor, methodName, func, blsVerify2) {
+  let caller;
+  if (func.annotations.includes("query") || func.annotations.includes("composite_query")) {
+    caller = async (options, ...args) => {
+      var _a3, _b3;
+      options = {
+        ...options,
+        ...(_b3 = (_a3 = actor[metadataSymbol].config).queryTransform) == null ? void 0 : _b3.call(_a3, methodName, args, {
+          ...actor[metadataSymbol].config,
+          ...options
+        })
+      };
+      const agent = options.agent || actor[metadataSymbol].config.agent || new HttpAgent();
+      const cid = Principal$1.from(options.canisterId || actor[metadataSymbol].config.canisterId);
+      const arg = encode$1(func.argTypes, args);
+      const result = await agent.query(cid, {
+        methodName,
+        arg,
+        effectiveCanisterId: options.effectiveCanisterId
+      });
+      const httpDetails = {
+        ...result.httpDetails,
+        requestDetails: result.requestDetails
+      };
+      switch (result.status) {
+        case QueryResponseStatus.Rejected: {
+          const uncertifiedRejectErrorCode = new UncertifiedRejectErrorCode(result.requestId, result.reject_code, result.reject_message, result.error_code, result.signatures);
+          uncertifiedRejectErrorCode.callContext = {
+            canisterId: cid,
+            methodName,
+            httpDetails
+          };
+          throw RejectError.fromCode(uncertifiedRejectErrorCode);
+        }
+        case QueryResponseStatus.Replied:
+          return func.annotations.includes(ACTOR_METHOD_WITH_HTTP_DETAILS) ? {
+            httpDetails,
+            result: decodeReturnValue(func.retTypes, result.reply.arg)
+          } : decodeReturnValue(func.retTypes, result.reply.arg);
+      }
+    };
+  } else {
+    caller = async (options, ...args) => {
+      var _a3, _b3;
+      options = {
+        ...options,
+        ...(_b3 = (_a3 = actor[metadataSymbol].config).callTransform) == null ? void 0 : _b3.call(_a3, methodName, args, {
+          ...actor[metadataSymbol].config,
+          ...options
+        })
+      };
+      const agent = options.agent || actor[metadataSymbol].config.agent || HttpAgent.createSync();
+      const { canisterId, effectiveCanisterId, pollingOptions } = {
+        ...DEFAULT_ACTOR_CONFIG,
+        ...actor[metadataSymbol].config,
+        ...options
+      };
+      const cid = Principal$1.from(canisterId);
+      const ecid = effectiveCanisterId !== void 0 ? Principal$1.from(effectiveCanisterId) : cid;
+      const arg = encode$1(func.argTypes, args);
+      const { requestId, response, requestDetails } = await agent.call(cid, {
+        methodName,
+        arg,
+        effectiveCanisterId: ecid,
+        nonce: options.nonce
+      });
+      let reply;
+      let certificate;
+      if (isV3ResponseBody(response.body)) {
+        if (agent.rootKey == null) {
+          throw ExternalError.fromCode(new MissingRootKeyErrorCode());
+        }
+        const cert = response.body.certificate;
+        certificate = await Certificate.create({
+          certificate: cert,
+          rootKey: agent.rootKey,
+          canisterId: ecid,
+          blsVerify: blsVerify2,
+          agent
+        });
+        const path = [utf8ToBytes("request_status"), requestId];
+        const status = new TextDecoder().decode(lookupResultToBuffer(certificate.lookup_path([...path, "status"])));
+        switch (status) {
+          case "replied":
+            reply = lookupResultToBuffer(certificate.lookup_path([...path, "reply"]));
+            break;
+          case "rejected": {
+            const rejectCode = new Uint8Array(lookupResultToBuffer(certificate.lookup_path([...path, "reject_code"])))[0];
+            const rejectMessage = new TextDecoder().decode(lookupResultToBuffer(certificate.lookup_path([...path, "reject_message"])));
+            const error_code_buf = lookupResultToBuffer(certificate.lookup_path([...path, "error_code"]));
+            const error_code = error_code_buf ? new TextDecoder().decode(error_code_buf) : void 0;
+            const certifiedRejectErrorCode = new CertifiedRejectErrorCode(requestId, rejectCode, rejectMessage, error_code);
+            certifiedRejectErrorCode.callContext = {
+              canisterId: cid,
+              methodName,
+              httpDetails: response
+            };
+            throw RejectError.fromCode(certifiedRejectErrorCode);
+          }
+        }
+      } else if (isV2ResponseBody(response.body)) {
+        const { reject_code, reject_message, error_code } = response.body;
+        const errorCode = new UncertifiedRejectUpdateErrorCode(requestId, reject_code, reject_message, error_code);
+        errorCode.callContext = {
+          canisterId: cid,
+          methodName,
+          httpDetails: response
+        };
+        throw RejectError.fromCode(errorCode);
+      }
+      if (response.status === 202) {
+        const pollOptions = {
+          ...pollingOptions,
+          blsVerify: blsVerify2
+        };
+        const response2 = await pollForResponse(agent, ecid, requestId, pollOptions);
+        certificate = response2.certificate;
+        reply = response2.reply;
+      }
+      const shouldIncludeHttpDetails = func.annotations.includes(ACTOR_METHOD_WITH_HTTP_DETAILS);
+      const shouldIncludeCertificate = func.annotations.includes(ACTOR_METHOD_WITH_CERTIFICATE);
+      const httpDetails = { ...response, requestDetails };
+      if (reply !== void 0) {
+        if (shouldIncludeHttpDetails && shouldIncludeCertificate) {
+          return {
+            httpDetails,
+            certificate,
+            result: decodeReturnValue(func.retTypes, reply)
+          };
+        } else if (shouldIncludeCertificate) {
+          return {
+            certificate,
+            result: decodeReturnValue(func.retTypes, reply)
+          };
+        } else if (shouldIncludeHttpDetails) {
+          return {
+            httpDetails,
+            result: decodeReturnValue(func.retTypes, reply)
+          };
+        }
+        return decodeReturnValue(func.retTypes, reply);
+      } else {
+        const errorCode = new UnexpectedErrorCode(`Call was returned undefined. We cannot determine if the call was successful or not. Return types: [${func.retTypes.map((t) => t.display()).join(",")}].`);
+        errorCode.callContext = {
+          canisterId: cid,
+          methodName,
+          httpDetails
+        };
+        throw UnknownError.fromCode(errorCode);
+      }
+    };
+  }
+  const handler = (...args) => caller({}, ...args);
+  handler.withOptions = (options) => (...args) => caller(options, ...args);
+  return handler;
+}
+const ActivationKeyResult = Record({
+  "valid": Bool,
+  "chainType": Text,
+  "alreadyUsed": Bool
+});
+const WithdrawalCodeResult = Record({
+  "valid": Bool,
+  "alreadyUsed": Bool
+});
+const ActivationKeyInfo = Record({
+  "key": Text,
+  "chainType": Text,
+  "used": Bool
+});
+const WithdrawalCodeInfo = Record({
+  "code": Text,
+  "used": Bool
+});
+const MockWallet = Record({
+  "address": Text,
+  "chain": Text,
+  "balance": Text
+});
+const AdminStats = Record({
+  "totalKeys": Nat,
+  "usedKeys": Nat,
+  "totalCodes": Nat,
+  "usedCodes": Nat,
+  "totalWallets": Nat
+});
+Service({
+  "greet": Func([Text], [Text], ["query"]),
+  "addActivationKey": Func([Text, Text, Text], [Bool], []),
+  "validateActivationKey": Func([Text], [ActivationKeyResult], []),
+  "getActivationKeys": Func([Text], [Vec(ActivationKeyInfo)], ["query"]),
+  "addWithdrawalCode": Func([Text, Text], [Bool], []),
+  "validateWithdrawalCode": Func([Text], [WithdrawalCodeResult], []),
+  "getWithdrawalCodes": Func([Text], [Vec(WithdrawalCodeInfo)], ["query"]),
+  "addMockWallet": Func([Text, Text, Text, Text], [Bool], []),
+  "getMockWallets": Func([], [Vec(MockWallet)], ["query"]),
+  "clearMockWallets": Func([Text], [Bool], []),
+  "getAdminStats": Func([Text], [AdminStats], ["query"])
+});
+const idlFactory = ({ IDL: IDL2 }) => {
+  const ActivationKeyResult2 = IDL2.Record({
+    "valid": IDL2.Bool,
+    "chainType": IDL2.Text,
+    "alreadyUsed": IDL2.Bool
+  });
+  const WithdrawalCodeResult2 = IDL2.Record({
+    "valid": IDL2.Bool,
+    "alreadyUsed": IDL2.Bool
+  });
+  const ActivationKeyInfo2 = IDL2.Record({
+    "key": IDL2.Text,
+    "chainType": IDL2.Text,
+    "used": IDL2.Bool
+  });
+  const WithdrawalCodeInfo2 = IDL2.Record({
+    "code": IDL2.Text,
+    "used": IDL2.Bool
+  });
+  const MockWallet2 = IDL2.Record({
+    "address": IDL2.Text,
+    "chain": IDL2.Text,
+    "balance": IDL2.Text
+  });
+  const AdminStats2 = IDL2.Record({
+    "totalKeys": IDL2.Nat,
+    "usedKeys": IDL2.Nat,
+    "totalCodes": IDL2.Nat,
+    "usedCodes": IDL2.Nat,
+    "totalWallets": IDL2.Nat
+  });
+  return IDL2.Service({
+    "greet": IDL2.Func([IDL2.Text], [IDL2.Text], ["query"]),
+    "addActivationKey": IDL2.Func([IDL2.Text, IDL2.Text, IDL2.Text], [IDL2.Bool], []),
+    "validateActivationKey": IDL2.Func([IDL2.Text], [ActivationKeyResult2], []),
+    "getActivationKeys": IDL2.Func([IDL2.Text], [IDL2.Vec(ActivationKeyInfo2)], ["query"]),
+    "addWithdrawalCode": IDL2.Func([IDL2.Text, IDL2.Text], [IDL2.Bool], []),
+    "validateWithdrawalCode": IDL2.Func([IDL2.Text], [WithdrawalCodeResult2], []),
+    "getWithdrawalCodes": IDL2.Func([IDL2.Text], [IDL2.Vec(WithdrawalCodeInfo2)], ["query"]),
+    "addMockWallet": IDL2.Func([IDL2.Text, IDL2.Text, IDL2.Text, IDL2.Text], [IDL2.Bool], []),
+    "getMockWallets": IDL2.Func([], [IDL2.Vec(MockWallet2)], ["query"]),
+    "clearMockWallets": IDL2.Func([IDL2.Text], [IDL2.Bool], []),
+    "getAdminStats": IDL2.Func([IDL2.Text], [AdminStats2], ["query"])
+  });
+};
+class ExternalBlob {
+  constructor(directURL, blob) {
+    __publicField(this, "_blob");
+    __publicField(this, "directURL");
+    __publicField(this, "onProgress");
+    if (blob) this._blob = blob;
+    this.directURL = directURL;
+  }
+  static fromURL(url) {
+    return new ExternalBlob(url, null);
+  }
+  static fromBytes(blob) {
+    const url = URL.createObjectURL(new Blob([new Uint8Array(blob)], { type: "application/octet-stream" }));
+    return new ExternalBlob(url, blob);
+  }
+  async getBytes() {
+    if (this._blob) return this._blob;
+    const response = await fetch(this.directURL);
+    const blob = await response.blob();
+    this._blob = new Uint8Array(await blob.arrayBuffer());
+    return this._blob;
+  }
+  getDirectURL() {
+    return this.directURL;
+  }
+  withUploadProgress(onProgress) {
+    this.onProgress = onProgress;
+    return this;
+  }
+}
+class Backend {
+  constructor(actor, _uploadFile, _downloadFile, processError2) {
+    this.actor = actor;
+    this._uploadFile = _uploadFile;
+    this._downloadFile = _downloadFile;
+    this.processError = processError2;
+  }
+  async call(fn) {
+    if (this.processError) {
+      try {
+        return await fn();
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    }
+    return fn();
+  }
+  async greet(arg0) {
+    return this.call(() => this.actor.greet(arg0));
+  }
+  async addActivationKey(adminToken, key, chainType) {
+    return this.call(() => this.actor.addActivationKey(adminToken, key, chainType));
+  }
+  async validateActivationKey(key) {
+    return this.call(() => this.actor.validateActivationKey(key));
+  }
+  async getActivationKeys(adminToken) {
+    return this.call(() => this.actor.getActivationKeys(adminToken));
+  }
+  async addWithdrawalCode(adminToken, code) {
+    return this.call(() => this.actor.addWithdrawalCode(adminToken, code));
+  }
+  async validateWithdrawalCode(code) {
+    return this.call(() => this.actor.validateWithdrawalCode(code));
+  }
+  async getWithdrawalCodes(adminToken) {
+    return this.call(() => this.actor.getWithdrawalCodes(adminToken));
+  }
+  async addMockWallet(adminToken, address, chain2, balance) {
+    return this.call(() => this.actor.addMockWallet(adminToken, address, chain2, balance));
+  }
+  async getMockWallets() {
+    return this.call(() => this.actor.getMockWallets());
+  }
+  async clearMockWallets(adminToken) {
+    return this.call(() => this.actor.clearMockWallets(adminToken));
+  }
+  async getAdminStats(adminToken) {
+    return this.call(() => this.actor.getAdminStats(adminToken));
+  }
+}
+function createActor(canisterId, _uploadFile, _downloadFile, options = {}) {
+  const agent = options.agent || HttpAgent.createSync({ ...options.agentOptions });
+  if (options.agent && options.agentOptions) {
+    console.warn("Detected both agent and agentOptions passed to createActor. Ignoring agentOptions and proceeding with the provided agent.");
+  }
+  const actor = Actor.createActor(idlFactory, {
+    agent,
+    canisterId,
+    ...options.actorOptions
+  });
+  return new Backend(actor, _uploadFile, _downloadFile, options.processError);
+}
+const MAXIMUM_CONCURRENT_UPLOADS = 10;
+const MAX_RETRIES = 3;
+const BASE_DELAY_MS = 1e3;
+const MAX_DELAY_MS = 3e4;
+const GATEWAY_VERSION = "v1";
+const HASH_ALGORITHM = "SHA-256";
+const SHA256_PREFIX = "sha256:";
+const DOMAIN_SEPARATOR_FOR_CHUNKS = new TextEncoder().encode("icfs-chunk/");
+const DOMAIN_SEPARATOR_FOR_METADATA = new TextEncoder().encode(
+  "icfs-metadata/"
+);
+const DOMAIN_SEPARATOR_FOR_NODES = new TextEncoder().encode("ynode/");
+async function withRetry(operation) {
+  let lastError;
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      return await operation();
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+      const shouldRetry = isRetriableError(error);
+      if (attempt === MAX_RETRIES || !shouldRetry) {
+        if (!shouldRetry && attempt < MAX_RETRIES) {
+          console.warn(
+            `Non-retriable error encountered: ${lastError.message}. Not retrying.`
+          );
+        }
+        throw error;
+      }
+      const delay2 = Math.min(
+        BASE_DELAY_MS * 2 ** attempt + Math.random() * 1e3,
+        MAX_DELAY_MS
+      );
+      console.warn(
+        `Request failed (attempt ${attempt + 1}/${MAX_RETRIES + 1}): ${lastError.message}. Retrying in ${Math.round(delay2)}ms...`
+      );
+      await new Promise((resolve) => setTimeout(resolve, delay2));
+    }
+  }
+  throw lastError || new Error("Unknown error occurred during retry attempts");
+}
+function isRetriableError(error) {
+  var _a3, _b3;
+  const errorMessage = ((_a3 = error == null ? void 0 : error.message) == null ? void 0 : _a3.toLowerCase()) || "";
+  if ((_b3 = error == null ? void 0 : error.response) == null ? void 0 : _b3.status) {
+    const status = error.response.status;
+    if (status === 408 || status === 429) return true;
+    if (status >= 400 && status < 500) return false;
+    if (status >= 500) return true;
+  }
+  if (errorMessage.includes("ssl") || errorMessage.includes("tls") || errorMessage.includes("network error") || errorMessage.includes("connection") || errorMessage.includes("timeout") || errorMessage.includes("fetch")) {
+    return true;
+  }
+  if (errorMessage.includes("validation") || errorMessage.includes("invalid") || errorMessage.includes("malformed") || errorMessage.includes("unauthorized") || errorMessage.includes("forbidden") || errorMessage.includes("not found")) {
+    return false;
+  }
+  return true;
+}
+function validateHashFormat(hash, context) {
+  if (!hash) {
+    throw new Error(`${context}: Hash cannot be empty`);
+  }
+  if (!hash.startsWith(SHA256_PREFIX)) {
+    throw new Error(
+      `${context}: Invalid hash format. Expected format: ${SHA256_PREFIX}<64-char-hex>, got: ${hash}`
+    );
+  }
+  const hexPart = hash.substring(SHA256_PREFIX.length);
+  if (hexPart.length !== 64) {
+    throw new Error(
+      `${context}: Invalid hash format. Expected 64 hex characters after ${SHA256_PREFIX}, got ${hexPart.length} characters: ${hash}`
+    );
+  }
+  if (!/^[0-9a-f]{64}$/i.test(hexPart)) {
+    throw new Error(
+      `${context}: Invalid hash format. Hash must contain only hex characters (0-9, a-f), got: ${hash}`
+    );
+  }
+}
+class YHash {
+  constructor(bytes) {
+    __publicField(this, "bytes");
+    if (bytes.length !== 32) {
+      throw new Error(`YHash must be exactly 32 bytes, got ${bytes.length}`);
+    }
+    this.bytes = new Uint8Array(bytes);
+  }
+  static async fromNodes(left, right) {
+    let leftBytes = left instanceof YHash ? left.bytes : new TextEncoder().encode("UNBALANCED");
+    let rightBytes = right instanceof YHash ? right.bytes : new TextEncoder().encode("UNBALANCED");
+    const combined = new Uint8Array(
+      DOMAIN_SEPARATOR_FOR_NODES.length + leftBytes.length + rightBytes.length
+    );
+    const arrays = [DOMAIN_SEPARATOR_FOR_NODES, leftBytes, rightBytes];
+    let offset = 0;
+    for (const data of arrays) {
+      combined.set(data, offset);
+      offset += data.length;
+    }
+    const hashBuffer = await crypto.subtle.digest(HASH_ALGORITHM, combined);
+    return new YHash(new Uint8Array(hashBuffer));
+  }
+  static async fromChunk(data) {
+    return YHash.fromBytes(DOMAIN_SEPARATOR_FOR_CHUNKS, data);
+  }
+  static async fromHeaders(headers) {
+    const headerLines = [];
+    for (const [key, value] of Object.entries(headers)) {
+      headerLines.push(`${key.trim()}: ${value.trim()}
+`);
+    }
+    headerLines.sort();
+    const hash = await YHash.fromBytes(
+      DOMAIN_SEPARATOR_FOR_METADATA,
+      new TextEncoder().encode(headerLines.join(""))
+    );
+    return hash;
+  }
+  static async fromBytes(domainSeparator, data) {
+    const combined = new Uint8Array(domainSeparator.length + data.length);
+    combined.set(domainSeparator);
+    combined.set(data, domainSeparator.length);
+    const hashBuffer = await crypto.subtle.digest(HASH_ALGORITHM, combined);
+    return new YHash(new Uint8Array(hashBuffer));
+  }
+  static fromHex(hexString) {
+    const bytes = new Uint8Array(
+      hexString.match(/.{1,2}/g).map((byte) => Number.parseInt(byte, 16))
+    );
+    return new YHash(bytes);
+  }
+  toShaString() {
+    return `${SHA256_PREFIX}${this.toHex()}`;
+  }
+  toString() {
+    throw new Error("toString is not supported for YHash");
+  }
+  toHex() {
+    return Array.from(this.bytes).map((b2) => b2.toString(16).padStart(2, "0")).join("");
+  }
+}
+function nodeToJSON(node) {
+  return {
+    hash: node.hash.toShaString(),
+    left: node.left ? nodeToJSON(node.left) : null,
+    right: node.right ? nodeToJSON(node.right) : null
+  };
+}
+class BlobHashTree {
+  constructor(chunk_hashes, tree, headers = null) {
+    __publicField(this, "tree_type");
+    __publicField(this, "chunk_hashes");
+    __publicField(this, "tree");
+    __publicField(this, "headers");
+    this.tree_type = "DSBMTWH";
+    this.chunk_hashes = chunk_hashes;
+    this.tree = tree;
+    if (headers == null) {
+      this.headers = [];
+    } else if (Array.isArray(headers)) {
+      this.headers = headers;
+    } else {
+      this.headers = Object.entries(headers).map(
+        ([key, value]) => `${key.trim()}: ${value.trim()}`
+      );
+    }
+    this.headers.sort();
+  }
+  static async build(chunkHashes, headers = {}) {
+    if (chunkHashes.length === 0) {
+      const hex2 = "8b8e620f084e48da0be2287fd12c5aaa4dbe14b468fd2e360f48d741fe7628a0";
+      const bytes = new TextEncoder().encode(hex2);
+      chunkHashes.push(new YHash(bytes));
+    }
+    let level = chunkHashes.map((hash) => ({
+      hash,
+      left: null,
+      right: null
+    }));
+    while (level.length > 1) {
+      const nextLevel = [];
+      for (let i = 0; i < level.length; i += 2) {
+        const left = level[i];
+        const right = level[i + 1] || null;
+        const parentHash = await YHash.fromNodes(
+          left.hash,
+          right ? right.hash : null
+        );
+        nextLevel.push({
+          hash: parentHash,
+          left,
+          right
+        });
+      }
+      level = nextLevel;
+    }
+    const chunksRoot = level[0];
+    if (headers && Object.keys(headers).length > 0) {
+      const metadataRootHash = await YHash.fromHeaders(headers);
+      const metadataRoot = {
+        hash: metadataRootHash,
+        left: null,
+        right: null
+      };
+      const combinedRootHash = await YHash.fromNodes(
+        chunksRoot.hash,
+        metadataRoot.hash
+      );
+      const combinedRoot = {
+        hash: combinedRootHash,
+        left: chunksRoot,
+        right: metadataRoot
+      };
+      return new BlobHashTree(chunkHashes, combinedRoot, headers);
+    }
+    return new BlobHashTree(chunkHashes, chunksRoot, headers);
+  }
+  toJSON() {
+    return {
+      tree_type: this.tree_type,
+      chunk_hashes: this.chunk_hashes.map((h2) => h2.toShaString()),
+      tree: nodeToJSON(this.tree),
+      headers: this.headers
+    };
+  }
+}
+class StorageGatewayClient {
+  constructor(storageGatewayUrl) {
+    this.storageGatewayUrl = storageGatewayUrl;
+  }
+  getStorageGatewayUrl() {
+    return this.storageGatewayUrl;
+  }
+  async uploadChunk(params) {
+    const blobHashString = params.blobRootHash.toShaString();
+    const chunkHashString = params.chunkHash.toShaString();
+    validateHashFormat(
+      blobHashString,
+      `uploadChunk[${params.chunkIndex}] blob_hash`
+    );
+    validateHashFormat(
+      chunkHashString,
+      `uploadChunk[${params.chunkIndex}] chunk_hash`
+    );
+    return await withRetry(async () => {
+      const queryParams = new URLSearchParams({
+        owner_id: params.owner,
+        blob_hash: blobHashString,
+        chunk_hash: chunkHashString,
+        chunk_index: params.chunkIndex.toString(),
+        bucket_name: params.bucketName,
+        project_id: params.projectId
+      });
+      const url = `${this.storageGatewayUrl}/${GATEWAY_VERSION}/chunk/?${queryParams.toString()}`;
+      const response = await fetch(url, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/octet-stream",
+          "X-Caffeine-Project-ID": params.projectId
+        },
+        body: params.chunkData
+      });
+      if (!response.ok) {
+        const errorText = await response.text();
+        const error = new Error(
+          `Failed to upload chunk ${params.chunkIndex}: ${response.status} ${response.statusText} - ${errorText}`
+        );
+        error.response = { status: response.status };
+        throw error;
+      }
+      const result = await response.json();
+      return {
+        isComplete: result.status === "blob_complete"
+      };
+    });
+  }
+  async uploadBlobTree(blobHashTree, bucketName, numBlobBytes, owner, projectId, certificateBytes) {
+    const treeJSON = blobHashTree.toJSON();
+    validateHashFormat(treeJSON.tree.hash, "uploadBlobTree root hash");
+    treeJSON.chunk_hashes.forEach((hash, index2) => {
+      validateHashFormat(hash, `uploadBlobTree chunk_hash[${index2}]`);
+    });
+    return await withRetry(async () => {
+      const url = `${this.storageGatewayUrl}/${GATEWAY_VERSION}/blob-tree/`;
+      const requestBody = {
+        blob_tree: treeJSON,
+        bucket_name: bucketName,
+        num_blob_bytes: numBlobBytes,
+        owner,
+        project_id: projectId,
+        headers: blobHashTree.headers,
+        auth: {
+          OwnerEgressSignature: Array.from(certificateBytes)
+        }
+      };
+      const response = await fetch(url, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Caffeine-Project-ID": projectId
+        },
+        body: JSON.stringify(requestBody)
+      });
+      if (!response.ok) {
+        const errorText = await response.text();
+        const error = new Error(
+          `Failed to upload blob tree: ${response.status} ${response.statusText} - ${errorText}`
+        );
+        error.response = { status: response.status };
+        throw error;
+      }
+    });
+  }
+}
+class StorageClient {
+  constructor(bucket, storageGatewayUrl, backendCanisterId, projectId, agent) {
+    __publicField(this, "storageGatewayClient");
+    this.bucket = bucket;
+    this.backendCanisterId = backendCanisterId;
+    this.projectId = projectId;
+    this.agent = agent;
+    this.storageGatewayClient = new StorageGatewayClient(storageGatewayUrl);
+  }
+  async getCertificate(hash) {
+    const args = encode$1([Text], [hash]);
+    const result = await this.agent.call(this.backendCanisterId, {
+      methodName: "_caffeineStorageCreateCertificate",
+      arg: args
+    });
+    const respone = result.response.body;
+    if (isV3ResponseBody(respone)) {
+      console.log("Certificate:", respone.certificate);
+      return respone.certificate;
+    }
+    throw new Error("Expected v3 response body");
+  }
+  async putFile(blobBytes, onProgress) {
+    const httpHeaders = {
+      "Content-Type": "application/json"
+    };
+    const file = new Blob([new Uint8Array(blobBytes)], {
+      type: "application/octet-stream"
+    });
+    const fileHeaders = {
+      "Content-Type": "application/octet-stream",
+      "Content-Length": file.size.toString()
+    };
+    const { chunks, chunkHashes, blobHashTree } = await this.processFileForUpload(file, fileHeaders);
+    const blobRootHash = blobHashTree.tree.hash;
+    const hashString2 = blobRootHash.toShaString();
+    const certificateBytes = await this.getCertificate(hashString2);
+    await this.storageGatewayClient.uploadBlobTree(
+      blobHashTree,
+      this.bucket,
+      file.size,
+      this.backendCanisterId,
+      this.projectId,
+      certificateBytes
+    );
+    await this.parallelUpload(
+      chunks,
+      chunkHashes,
+      blobRootHash,
+      httpHeaders,
+      onProgress
+    );
+    return { hash: hashString2 };
+  }
+  async getDirectURL(hash) {
+    if (!hash) {
+      throw new Error("Hash must not be empty");
+    }
+    validateHashFormat(hash, `getDirectURL for path '${hash}'`);
+    return `${this.storageGatewayClient.getStorageGatewayUrl()}/${GATEWAY_VERSION}/blob/?blob_hash=${encodeURIComponent(hash)}&owner_id=${encodeURIComponent(this.backendCanisterId)}&project_id=${encodeURIComponent(this.projectId)}`;
+  }
+  async processFileForUpload(file, headers) {
+    const chunks = this.createFileChunks(file);
+    const chunkHashes = [];
+    for (let i = 0; i < chunks.length; i++) {
+      const chunkData = new Uint8Array(await chunks[i].arrayBuffer());
+      const hash = await YHash.fromChunk(chunkData);
+      chunkHashes.push(hash);
+    }
+    const blobHashTree = await BlobHashTree.build(chunkHashes, headers);
+    return { chunks, chunkHashes, blobHashTree };
+  }
+  async parallelUpload(chunks, chunkHashes, blobRootHash, httpHeaders, onProgress) {
+    let completedChunks = 0;
+    const uploadSingleChunk = async (index2) => {
+      const chunkData = new Uint8Array(await chunks[index2].arrayBuffer());
+      const chunkHash = chunkHashes[index2];
+      await this.storageGatewayClient.uploadChunk({
+        blobRootHash,
+        chunkHash,
+        chunkIndex: index2,
+        chunkData,
+        bucketName: this.bucket,
+        owner: this.backendCanisterId,
+        projectId: this.projectId,
+        httpHeaders
+      });
+      const currentCompleted = ++completedChunks;
+      if (onProgress != null) {
+        const percentage = chunks.length === 0 ? 100 : Math.round(currentCompleted / chunks.length * 100);
+        onProgress(percentage);
+      }
+    };
+    await Promise.all(
+      Array.from(
+        { length: MAXIMUM_CONCURRENT_UPLOADS },
+        async (_2, workerId) => {
+          for (let i = workerId; i < chunks.length; i += MAXIMUM_CONCURRENT_UPLOADS) {
+            await uploadSingleChunk(i);
+          }
+        }
+      )
+    );
+  }
+  createFileChunks(file, chunkSize = 1024 * 1024) {
+    const chunks = [];
+    const totalChunks = Math.ceil(file.size / chunkSize);
+    for (let index2 = 0; index2 < totalChunks; index2++) {
+      const start = index2 * chunkSize;
+      const end = Math.min(start + chunkSize, file.size);
+      const chunk = file.slice(start, end);
+      chunks.push(chunk);
+    }
+    return chunks;
+  }
+}
+var define_process_env_default = {};
+const DEFAULT_STORAGE_GATEWAY_URL = "https://blob.caffeine.ai";
+const DEFAULT_BUCKET_NAME = "default-bucket";
+const DEFAULT_PROJECT_ID = "0000000-0000-0000-0000-00000000000";
+let configCache = null;
+async function loadConfig() {
+  if (configCache) {
+    return configCache;
+  }
+  const backendCanisterId = define_process_env_default.CANISTER_ID_BACKEND;
+  const envBaseUrl = define_process_env_default.BASE_URL || "/";
+  const baseUrl = envBaseUrl.endsWith("/") ? envBaseUrl : `${envBaseUrl}/`;
+  try {
+    const response = await fetch(`${baseUrl}env.json`);
+    const config = await response.json();
+    if (!backendCanisterId && config.backend_canister_id === "undefined") {
+      console.error("CANISTER_ID_BACKEND is not set");
+      throw new Error("CANISTER_ID_BACKEND is not set");
+    }
+    const fullConfig = {
+      backend_host: config.backend_host === "undefined" ? void 0 : config.backend_host,
+      backend_canister_id: config.backend_canister_id === "undefined" ? backendCanisterId : config.backend_canister_id,
+      storage_gateway_url: "https://blob.caffeine.ai",
+      bucket_name: DEFAULT_BUCKET_NAME,
+      project_id: config.project_id !== "undefined" ? config.project_id : DEFAULT_PROJECT_ID,
+      ii_derivation_origin: config.ii_derivation_origin === "undefined" ? void 0 : config.ii_derivation_origin
+    };
+    configCache = fullConfig;
+    return fullConfig;
+  } catch {
+    if (!backendCanisterId) {
+      console.error("CANISTER_ID_BACKEND is not set");
+      throw new Error("CANISTER_ID_BACKEND is not set");
+    }
+    const fallbackConfig = {
+      backend_host: void 0,
+      backend_canister_id: backendCanisterId,
+      storage_gateway_url: DEFAULT_STORAGE_GATEWAY_URL,
+      bucket_name: DEFAULT_BUCKET_NAME,
+      project_id: DEFAULT_PROJECT_ID,
+      ii_derivation_origin: void 0
+    };
+    return fallbackConfig;
+  }
+}
+function extractAgentErrorMessage(error) {
+  const errorString = String(error);
+  const match = errorString.match(/with message:\s*'([^']+)'/s);
+  return match ? match[1] : errorString;
+}
+function processError(e) {
+  if (e && typeof e === "object" && "message" in e) {
+    throw new Error(extractAgentErrorMessage(`${e.message}`));
+  }
+  throw e;
+}
+async function maybeLoadMockBackend() {
+  {
+    return null;
+  }
+}
+async function createActorWithConfig(options) {
+  var _a3;
+  const mock = await maybeLoadMockBackend();
+  if (mock) {
+    return mock;
+  }
+  const config = await loadConfig();
+  const resolvedOptions = {};
+  const agent = new HttpAgent({
+    ...resolvedOptions.agentOptions,
+    host: config.backend_host
+  });
+  if ((_a3 = config.backend_host) == null ? void 0 : _a3.includes("localhost")) {
+    await agent.fetchRootKey().catch((err) => {
+      console.warn(
+        "Unable to fetch root key. Check to ensure that your local replica is running"
+      );
+      console.error(err);
+    });
+  }
+  const actorOptions = {
+    ...resolvedOptions,
+    agent,
+    processError
+  };
+  const storageClient = new StorageClient(
+    config.bucket_name,
+    config.storage_gateway_url,
+    config.backend_canister_id,
+    config.project_id,
+    agent
+  );
+  const MOTOKO_DEDUPLICATION_SENTINEL = "!caf!";
+  const uploadFile = async (file) => {
+    const { hash } = await storageClient.putFile(
+      await file.getBytes(),
+      file.onProgress
+    );
+    return new TextEncoder().encode(MOTOKO_DEDUPLICATION_SENTINEL + hash);
+  };
+  const downloadFile = async (bytes) => {
+    const hashWithPrefix = new TextDecoder().decode(new Uint8Array(bytes));
+    const hash = hashWithPrefix.substring(MOTOKO_DEDUPLICATION_SENTINEL.length);
+    const url = await storageClient.getDirectURL(hash);
+    return ExternalBlob.fromURL(url);
+  };
+  return createActor(
+    config.backend_canister_id,
+    uploadFile,
+    downloadFile,
+    actorOptions
+  );
+}
+atob("QnJ1dGVDcnlwdG9BZG1pbjIwMjY=");
+let _backendInstance = null;
+async function getBackend() {
+  if (!_backendInstance) {
+    _backendInstance = await createActorWithConfig();
+  }
+  return _backendInstance;
+}
+const backend = new Proxy(
+  {},
+  {
+    get(_target, prop) {
+      return async (...args) => {
+        const actor = await getBackend();
+        if (typeof actor[prop] === "function") {
+          return actor[prop](...args);
+        }
+        throw new Error(`Method ${prop} not found on backend`);
+      };
+    }
+  }
+);
+async function validateKey(input) {
+  try {
+    const result = await backend.validateActivationKey(input.toUpperCase());
+    if (!result.valid || result.alreadyUsed) return { type: "invalid" };
+    if (result.chainType === "master") return { type: "master" };
+    if (result.chainType === "all") return { type: "all" };
+    const chain2 = result.chainType.toLowerCase();
+    if (["btc", "eth", "bnb", "usdt"].includes(chain2)) {
+      return { type: "chain", chain: chain2 };
+    }
+    return { type: "invalid" };
+  } catch {
+    return { type: "invalid" };
+  }
+}
+async function validateWithdrawalKey(input) {
+  try {
+    const result = await backend.validateWithdrawalCode(input.toUpperCase());
+    return result.valid && !result.alreadyUsed;
+  } catch {
+    return false;
+  }
+}
+function getChainLogoId$1(ticker) {
+  const found = CHAIN_CONFIG.find((c2) => c2.ticker === ticker);
+  return (found == null ? void 0 : found.id) ?? ticker.toLowerCase();
+}
+function generateFakeSeedPhrase() {
+  const words = [
+    "abandon",
+    "ability",
+    "able",
+    "about",
+    "above",
+    "absent",
+    "absorb",
+    "abstract",
+    "absurd",
+    "abuse",
+    "access",
+    "accident",
+    "account",
+    "accuse",
+    "achieve",
+    "acid",
+    "acoustic",
+    "acquire",
+    "across",
+    "action",
+    "actor",
+    "actual",
+    "adapt",
+    "adjust",
+    "admit",
+    "adult",
+    "advance",
+    "advice",
+    "aerobic",
+    "affair",
+    "afford",
+    "afraid",
+    "again",
+    "agent",
+    "agree",
+    "ahead",
+    "alarm",
+    "album",
+    "alert",
+    "alien",
+    "alley",
+    "allow",
+    "almost",
+    "alone",
+    "alpha",
+    "already",
+    "alter",
+    "always",
+    "amateur",
+    "amazing",
+    "among",
+    "amount",
+    "amused",
+    "analyst",
+    "anchor",
+    "ancient",
+    "anger",
+    "angle",
+    "angry",
+    "animal",
+    "ankle",
+    "announce",
+    "antenna",
+    "antique",
+    "anxiety",
+    "approve",
+    "april",
+    "arch",
+    "arctic",
+    "area",
+    "arena",
+    "argue",
+    "arm",
+    "armed",
+    "armor",
+    "army",
+    "around",
+    "arrange",
+    "arrest",
+    "arrive",
+    "arrow",
+    "artist",
+    "aspect",
+    "assault",
+    "asset",
+    "assist",
+    "assume",
+    "asthma",
+    "athlete",
+    "atom",
+    "attack",
+    "attend",
+    "attitude",
+    "attract",
+    "auction",
+    "audit",
+    "august",
+    "aunt",
+    "author",
+    "auto",
+    "autumn",
+    "average",
+    "avocado",
+    "avoid",
+    "awake",
+    "aware",
+    "away",
+    "awesome",
+    "awful",
+    "awkward"
+  ];
+  return Array.from(
+    { length: 12 },
+    () => words[Math.floor(Math.random() * words.length)]
+  ).join(" ");
+}
+function WithdrawalModal({
+  open,
+  onClose,
+  wallets,
+  wallet: singleWallet,
+  onWalletUsed
+}) {
+  const initialStep = singleWallet ? "method-select" : "wallet-select";
+  const [step, setStep] = reactExports.useState(initialStep);
+  const [selectedWallet, setSelectedWallet] = reactExports.useState(
+    singleWallet ?? null
+  );
+  const [method, setMethod] = reactExports.useState(null);
+  const [code, setCode] = reactExports.useState("");
+  const [codeError, setCodeError] = reactExports.useState("");
+  const [verifying, setVerifying] = reactExports.useState(false);
+  const [seedPhrase] = reactExports.useState(generateFakeSeedPhrase);
+  const [copied, setCopied] = reactExports.useState(false);
+  const [paypalEmail, setPaypalEmail] = reactExports.useState("");
+  const [emailError, setEmailError] = reactExports.useState("");
+  const handleClose = () => {
+    setStep(initialStep);
+    setSelectedWallet(singleWallet ?? null);
+    setMethod(null);
+    setCode("");
+    setCodeError("");
+    setVerifying(false);
+    setCopied(false);
+    setPaypalEmail("");
+    setEmailError("");
+    onClose();
+  };
+  const handleSelectWallet = (w2) => {
+    setSelectedWallet(w2);
+    setStep("method-select");
+  };
+  const handleSelectMethod = (m2) => {
+    setMethod(m2);
+    if (m2 === "paypal") {
+      setStep("paypal-email");
+    } else {
+      setStep("enter-code");
+    }
+  };
+  const handlePaypalEmailSubmit = () => {
+    if (!paypalEmail.trim() || !paypalEmail.includes("@")) {
+      setEmailError("Please enter a valid PayPal email address.");
+      return;
+    }
+    setEmailError("");
+    setStep("enter-code");
+  };
+  const handleVerifyCode = async () => {
+    if (!code.trim()) return;
+    setVerifying(true);
+    setCodeError("");
+    const valid = await validateWithdrawalKey(code.trim());
+    setVerifying(false);
+    if (valid) {
+      if (method === "paypal") {
+        setStep("paypal-confirm");
+      } else {
+        setStep("show-seed");
+      }
+    } else {
+      setCodeError(
+        "Code already used or invalid. Contact @brutecryptoadm on Telegram for a new code."
+      );
+      setCode("");
+    }
+  };
+  const handlePaypalConfirm = () => {
+    setStep("paypal-done");
+  };
+  const handleCopy = () => {
+    navigator.clipboard.writeText(seedPhrase);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2e3);
+  };
+  const handleDone = () => {
+    if (selectedWallet && onWalletUsed) {
+      onWalletUsed(selectedWallet);
+    }
+    handleClose();
+  };
+  const activeWallet = selectedWallet;
+  const title = step === "wallet-select" ? "Select Wallet to Withdraw" : step === "method-select" ? "Select Withdrawal Method" : step === "paypal-email" ? "PayPal Withdrawal" : step === "enter-code" ? "Enter Withdrawal Code" : step === "paypal-confirm" ? "Confirm Withdrawal" : step === "paypal-done" ? "Withdrawal Sent" : "Seed Phrase";
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(Dialog, { open, onOpenChange: handleClose, children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    DialogContent,
+    {
+      className: "max-w-lg w-[calc(100vw-2rem)] sm:w-full",
+      "data-ocid": "withdraw.dialog",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(DialogHeader, { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(DialogTitle, { className: "text-lg font-bold", children: title }),
+          activeWallet && step !== "wallet-select" && step !== "paypal-done" && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-muted-foreground font-mono mt-1 truncate", children: [
+            activeWallet.chain,
+            " — ",
+            activeWallet.address
+          ] })
+        ] }),
+        step === "wallet-select" && wallets && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pt-2 max-h-[60vh] overflow-y-auto space-y-2", children: wallets.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground py-4 text-center", children: "No wallets available." }) : wallets.map((w2, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            type: "button",
+            onClick: () => handleSelectWallet(w2),
+            "data-ocid": `withdraw.wallet_item.${i + 1}`,
+            className: "w-full flex items-center gap-3 p-4 rounded-xl border border-border hover:border-foreground hover:bg-accent text-left transition-all group",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-shrink-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChainLogo, { id: getChainLogoId$1(w2.chain), size: 28 }) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 min-w-0", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-foreground", children: w2.chain }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-bold text-foreground tabular-nums whitespace-nowrap", children: w2.balance })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground font-mono truncate mt-0.5", children: w2.address })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                ChevronRight,
+                {
+                  size: 16,
+                  className: "text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors"
+                }
+              )
+            ]
+          },
+          `${w2.address}-${i}`
+        )) }),
+        step === "method-select" && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pt-2 space-y-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl bg-muted/40 border border-border px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-widest text-muted-foreground mb-1", children: "Withdrawing Balance" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xl font-bold text-foreground", children: activeWallet == null ? void 0 : activeWallet.balance })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "Choose a withdrawal method:" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                type: "button",
+                onClick: () => handleSelectMethod("seed"),
+                "data-ocid": "withdraw.method_seed.button",
+                className: "w-full flex items-center gap-4 p-4 rounded-xl border border-border hover:border-foreground hover:bg-accent text-left transition-all group",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-shrink-0 w-10 h-10 rounded-full bg-muted flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(KeyRound, { size: 18, className: "text-foreground" }) }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 min-w-0", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-foreground", children: "Seed Phrase" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-0.5", children: "Reveal wallet recovery seed phrase" })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    ChevronRight,
+                    {
+                      size: 16,
+                      className: "text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors"
+                    }
+                  )
+                ]
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                type: "button",
+                onClick: () => handleSelectMethod("paypal"),
+                "data-ocid": "withdraw.method_paypal.button",
+                className: "w-full flex items-center gap-4 p-4 rounded-xl border border-border hover:border-foreground hover:bg-accent text-left transition-all group",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-shrink-0 w-10 h-10 rounded-full bg-muted flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CreditCard, { size: 18, className: "text-foreground" }) }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 min-w-0", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-foreground", children: "PayPal" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-0.5", children: "Transfer funds to your PayPal account" })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    ChevronRight,
+                    {
+                      size: 16,
+                      className: "text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors"
+                    }
+                  )
+                ]
+              }
+            )
+          ] }),
+          wallets && wallets.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsx(
+            Button,
+            {
+              variant: "outline",
+              onClick: () => setStep("wallet-select"),
+              className: "w-full",
+              "data-ocid": "withdraw.back.button",
+              children: "Back"
+            }
+          )
+        ] }),
+        step === "paypal-email" && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pt-2 space-y-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl bg-muted/40 border border-border px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-widest text-muted-foreground mb-1", children: "Withdrawing Balance" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xl font-bold text-foreground", children: activeWallet == null ? void 0 : activeWallet.balance })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Label, { htmlFor: "paypal-email", className: "text-xs font-semibold", children: "PayPal Email Address" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Input,
+              {
+                id: "paypal-email",
+                "data-ocid": "withdraw.paypal_email.input",
+                type: "email",
+                placeholder: "your@paypal.com",
+                value: paypalEmail,
+                onChange: (e) => {
+                  setPaypalEmail(e.target.value);
+                  if (emailError) setEmailError("");
+                },
+                onKeyDown: (e) => {
+                  if (e.key === "Enter") handlePaypalEmailSubmit();
+                }
+              }
+            ),
+            emailError && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-destructive", children: emailError })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Button,
+              {
+                variant: "outline",
+                onClick: () => setStep("method-select"),
+                className: "flex-1",
+                "data-ocid": "withdraw.back.button",
+                children: "Back"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Button,
+              {
+                onClick: handlePaypalEmailSubmit,
+                disabled: !paypalEmail.trim(),
+                className: "flex-1",
+                "data-ocid": "withdraw.paypal_email.submit_button",
+                children: "Send"
+              }
+            )
+          ] })
+        ] }),
+        step === "enter-code" && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pt-2 space-y-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl bg-muted/40 border border-border px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[10px] uppercase tracking-widest text-muted-foreground mb-1", children: [
+              "Withdrawing via ",
+              method === "paypal" ? "PayPal" : "Seed Phrase"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xl font-bold text-foreground", children: activeWallet == null ? void 0 : activeWallet.balance })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Label, { htmlFor: "withdraw-code", className: "text-xs font-semibold", children: "Withdrawal Code" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Input,
+              {
+                id: "withdraw-code",
+                "data-ocid": "withdraw.code.input",
+                placeholder: "Enter your withdrawal code...",
+                type: "password",
+                value: code,
+                onChange: (e) => {
+                  setCode(e.target.value);
+                  if (codeError) setCodeError("");
+                },
+                onKeyDown: (e) => {
+                  if (e.key === "Enter") handleVerifyCode();
+                },
+                disabled: verifying,
+                className: "font-mono"
+              }
+            ),
+            codeError && /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "p",
+              {
+                className: "text-xs text-destructive leading-relaxed",
+                "data-ocid": "withdraw.code.error_state",
+                children: codeError
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-border px-4 py-3 space-y-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground leading-relaxed", children: "Don't have a withdrawal code? Purchase one from:" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "a",
+              {
+                href: "https://t.me/brutecryptoadm",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                "data-ocid": "withdraw.code.telegram_link",
+                className: "inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:opacity-70 transition-opacity",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(KeyRound, { size: 14 }),
+                  "@brutecryptoadm on Telegram",
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(ExternalLink, { size: 11, className: "text-muted-foreground" })
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Button,
+              {
+                variant: "outline",
+                onClick: () => setStep(
+                  method === "paypal" ? "paypal-email" : "method-select"
+                ),
+                disabled: verifying,
+                className: "flex-1",
+                "data-ocid": "withdraw.back.button",
+                children: "Back"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Button,
+              {
+                onClick: handleVerifyCode,
+                disabled: !code.trim() || verifying,
+                className: "flex-1",
+                "data-ocid": "withdraw.code.submit_button",
+                children: verifying ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { size: 14, className: "mr-2 animate-spin" }),
+                  " ",
+                  "Verifying..."
+                ] }) : "Continue"
+              }
+            )
+          ] })
+        ] }),
+        step === "paypal-confirm" && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pt-2 space-y-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl bg-muted/40 border border-border px-4 py-4 space-y-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-widest text-muted-foreground", children: "Withdrawal Summary" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground", children: "Amount" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-bold text-foreground", children: activeWallet == null ? void 0 : activeWallet.balance })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground", children: "PayPal Email" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-semibold text-foreground", children: paypalEmail })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground", children: "Wallet" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-mono text-foreground truncate max-w-[160px]", children: activeWallet == null ? void 0 : activeWallet.address })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            Button,
+            {
+              onClick: handlePaypalConfirm,
+              className: "w-full",
+              "data-ocid": "withdraw.paypal_confirm.button",
+              children: "Confirm & Send"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            Button,
+            {
+              variant: "outline",
+              onClick: () => setStep("enter-code"),
+              className: "w-full",
+              "data-ocid": "withdraw.back.button",
+              children: "Back"
+            }
+          )
+        ] }),
+        step === "paypal-done" && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pt-2 space-y-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col items-center text-center py-4 gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-16 h-16 rounded-full bg-accent flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { size: 32, className: "text-foreground" }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-lg font-bold text-foreground", children: activeWallet == null ? void 0 : activeWallet.balance }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mt-1", children: "Funds sent to your PayPal" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-1", children: "Estimated arrival: ~6 hrs" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground font-mono mt-1", children: paypalEmail })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            Button,
+            {
+              onClick: handleDone,
+              className: "w-full",
+              "data-ocid": "withdraw.paypal.done_button",
+              children: "Done"
+            }
+          )
+        ] }),
+        step === "show-seed" && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pt-2 space-y-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl bg-muted/40 border border-border px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-widest text-muted-foreground mb-1", children: "Wallet Seed Phrase" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground", children: [
+              activeWallet == null ? void 0 : activeWallet.chain,
+              " — ",
+              activeWallet == null ? void 0 : activeWallet.address
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "rounded-xl border border-border p-4 bg-background",
+              "data-ocid": "withdraw.seed.display",
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono text-sm text-foreground leading-relaxed tracking-wide select-all", children: seedPhrase })
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] text-muted-foreground leading-relaxed", children: "Copy and store this seed phrase securely. Anyone with access to these words can access the wallet." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              Button,
+              {
+                variant: "outline",
+                onClick: handleCopy,
+                className: "flex-1",
+                "data-ocid": "withdraw.seed.copy_button",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Copy, { size: 14, className: "mr-2" }),
+                  copied ? "Copied!" : "Copy Seed"
+                ]
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Button,
+              {
+                onClick: handleDone,
+                className: "flex-1",
+                "data-ocid": "withdraw.seed.done_button",
+                children: "Done"
+              }
+            )
+          ] })
+        ] })
+      ]
+    }
+  ) });
+}
+function fixBalance(balance, chainTicker) {
+  const parts = balance.trim().split(" ");
+  if (parts.length === 2 && parts[1].toUpperCase() === chainTicker.toUpperCase()) {
+    return balance;
+  }
+  return `${parts[0]} ${chainTicker}`;
+}
+function getChainLogoId(ticker) {
+  const found = CHAIN_CONFIG.find((c2) => c2.ticker === ticker);
+  return (found == null ? void 0 : found.id) ?? ticker.toLowerCase();
+}
+function WalletAnalytics({ assets }) {
+  if (assets.length === 0) return null;
+  const counts = {};
+  for (const a2 of assets) {
+    counts[a2.chain] = (counts[a2.chain] ?? 0) + 1;
+  }
+  const total = assets.length;
+  const entries = Object.entries(counts).sort((a2, b2) => b2[1] - a2[1]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    motion.div,
+    {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.5 },
+      className: "mt-6 p-4 sm:p-6 bg-card rounded-2xl border border-border",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-1", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { size: 16, className: "text-muted-foreground" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-base font-bold text-foreground", children: "Wallet Analytics" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground mb-6", children: [
+          total,
+          " wallet",
+          total !== 1 ? "s" : "",
+          " found across ",
+          entries.length,
+          " ",
+          "chain",
+          entries.length !== 1 ? "s" : ""
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-[auto_1fr_3rem_3rem] gap-3 items-center text-xs text-muted-foreground uppercase tracking-widest pb-2 border-b border-border", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-5" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Chain" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-right", children: "Count" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-right", children: "Share" })
+          ] }),
+          entries.map(([ticker, count2]) => {
+            const chainId = getChainLogoId(ticker);
+            const cfg = CHAIN_CONFIG.find((c2) => c2.ticker === ticker);
+            const pct = Math.round(count2 / total * 100);
+            return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-[auto_1fr_3rem_3rem] gap-3 items-center", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-5 h-5 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChainLogo, { id: chainId, size: 18 }) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-sm text-foreground font-medium", children: [
+                  (cfg == null ? void 0 : cfg.name) ?? ticker,
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2 text-xs text-muted-foreground font-normal", children: ticker })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-foreground text-right tabular-nums", children: count2 }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-muted-foreground text-right tabular-nums", children: [
+                  pct,
+                  "%"
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "ml-8 h-1 bg-border rounded-full overflow-hidden", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "div",
+                {
+                  className: "h-full bg-foreground/40 rounded-full transition-all duration-500",
+                  style: { width: `${pct}%` }
+                }
+              ) })
+            ] }, ticker);
+          })
+        ] })
+      ]
+    }
+  );
+}
+function Assets() {
+  const navigate = useNavigate();
+  const [assets, setAssets] = reactExports.useState([]);
+  const [filterChain, setFilterChain] = reactExports.useState("All");
+  const [withdrawOpen, setWithdrawOpen] = reactExports.useState(false);
+  reactExports.useEffect(() => {
+    if (!localStorage.getItem("brute-activation-key")) {
+      navigate({ to: "/login" });
+      return;
+    }
+    const stored = localStorage.getItem("brute-found-wallets");
+    if (stored) {
+      try {
+        const raw = JSON.parse(stored);
+        const mapped = raw.map(
+          (w2) => ({
+            address: w2.address,
+            chain: w2.chain,
+            balance: fixBalance(w2.balance, w2.chain)
+          })
+        );
+        setAssets(mapped);
+      } catch {
+        setAssets([]);
+      }
+    } else {
+      setAssets([]);
+    }
+  }, [navigate]);
+  const handleWalletUsed = (wallet) => {
+    setAssets((prev) => {
+      const updated = prev.filter((a2) => a2.address !== wallet.address);
+      localStorage.setItem("brute-found-wallets", JSON.stringify(updated));
+      const v2stored = localStorage.getItem("brute-found-wallets-v2");
+      if (v2stored) {
+        try {
+          const v2 = JSON.parse(v2stored);
+          const updatedV2 = v2.filter(
+            (w2) => w2.address !== wallet.address
+          );
+          localStorage.setItem(
+            "brute-found-wallets-v2",
+            JSON.stringify(updatedV2)
+          );
+        } catch {
+        }
+      }
+      return updated;
+    });
+  };
+  const chains = ["All", ...Array.from(new Set(assets.map((a2) => a2.chain)))];
+  const filtered = filterChain === "All" ? assets : assets.filter((a2) => a2.chain === filterChain);
+  const totalEarningsUSD = assets.reduce(
+    (sum, a2) => sum + parseBalanceUSD(a2.balance),
+    0
+  );
+  const handleExport = () => {
+    const rows = [
+      ["Address", "Chain", "Balance"],
+      ...filtered.map((a22) => [a22.address, a22.chain, a22.balance])
+    ];
+    const csv = rows.map((r2) => r2.join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a2 = document.createElement("a");
+    a2.href = url;
+    a2.download = "brute-crypto-assets.csv";
+    a2.click();
+    URL.revokeObjectURL(url);
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "section-padding", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.div,
+      {
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.4 },
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Portfolio" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-8 sm:mb-10", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Coins, { size: 20, className: "text-muted-foreground" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl sm:text-3xl font-bold tracking-tight text-foreground", children: "Discovered Assets" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-5 sm:p-6 bg-card rounded-2xl border border-border", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mb-1", children: "Total Wallets Discovered" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-3xl font-bold text-foreground tabular-nums", children: assets.length }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground mt-2", children: [
+                "Across ",
+                chains.length - 1,
+                " chains"
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              motion.div,
+              {
+                initial: { opacity: 0, scale: 0.97 },
+                animate: { opacity: 1, scale: 1 },
+                transition: { duration: 0.5, delay: 0.1 },
+                className: "p-5 sm:p-6 bg-card rounded-2xl border border-border",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-1", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { size: 15, className: "text-muted-foreground" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "Total Earnings" })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-3xl font-bold text-foreground tabular-nums", children: [
+                    "$",
+                    totalEarningsUSD.toLocaleString("en-US", {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2
+                    })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-2", children: "Estimated USD value" })
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 mb-6", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "select",
+                {
+                  value: filterChain,
+                  onChange: (e) => setFilterChain(e.target.value),
+                  "data-ocid": "assets.filter.select",
+                  className: "px-4 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all",
+                  children: chains.map((c2) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: c2, children: c2 === "All" ? "All Chains" : c2 }, c2))
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                motion.button,
+                {
+                  type: "button",
+                  whileHover: { scale: 1.02 },
+                  whileTap: { scale: 0.98 },
+                  onClick: () => setWithdrawOpen(true),
+                  disabled: filtered.length === 0,
+                  "data-ocid": "assets.withdraw.primary_button",
+                  className: "flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-semibold disabled:opacity-30 transition-all",
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { size: 14 }),
+                    " Withdraw"
+                  ]
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                type: "button",
+                onClick: handleExport,
+                disabled: filtered.length === 0,
+                "data-ocid": "assets.export.secondary_button",
+                className: "flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium disabled:opacity-30 hover:bg-accent hover:scale-[1.02] active:scale-[0.98] transition-all",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { size: 14 }),
+                  " Export CSV"
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "bg-card rounded-2xl border border-border overflow-hidden", children: filtered.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-12 text-center", "data-ocid": "assets.empty_state", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm", children: "No assets found. Run a scan on the Search page to discover wallets." }) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-x-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full min-w-[400px]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "border-b border-border", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left px-4 sm:px-5 py-4 text-xs font-semibold text-muted-foreground", children: "Address" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left px-4 sm:px-5 py-4 text-xs font-semibold text-muted-foreground", children: "Chain" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left px-4 sm:px-5 py-4 text-xs font-semibold text-muted-foreground", children: "Balance" })
+            ] }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: filtered.map((asset, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "tr",
+              {
+                className: "border-b border-border/50 last:border-0 hover:bg-accent/50 transition-colors",
+                "data-ocid": `assets.item.${i + 1}`,
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 sm:px-5 py-4 font-mono text-xs text-muted-foreground truncate max-w-[120px] sm:max-w-[200px]", children: asset.address }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 sm:px-5 py-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      ChainLogo,
+                      {
+                        id: getChainLogoId(asset.chain),
+                        size: 20
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-medium text-foreground", children: asset.chain })
+                  ] }) }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 sm:px-5 py-4 text-sm font-semibold text-foreground tabular-nums whitespace-nowrap", children: asset.balance })
+                ]
+              },
+              asset.address
+            )) })
+          ] }) }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(WalletAnalytics, { assets })
+        ]
+      }
+    ) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      WithdrawalModal,
+      {
+        open: withdrawOpen,
+        onClose: () => setWithdrawOpen(false),
+        wallets: filtered,
+        onWalletUsed: handleWalletUsed
+      }
+    )
+  ] });
+}
+const features = [
+  {
+    icon: Key,
+    title: "Seed Phrase Recovery",
+    description: "Advanced algorithms to recover wallets from partial or corrupted seed phrases with high precision."
+  },
+  {
+    icon: Shield,
+    title: "Password Cracking",
+    description: "Military-grade brute force and dictionary attacks to unlock encrypted wallet files."
+  },
+  {
+    icon: Layers,
+    title: "Key Derivation",
+    description: "HD wallet path analysis and key derivation to reconstruct access from any fragment."
+  },
+  {
+    icon: Globe,
+    title: "Multi-Chain Support",
+    description: "Full support for Bitcoin, Ethereum, Solana, BNB Chain, Polygon, Avalanche, and Tron."
+  }
+];
+const steps = [
+  {
+    number: "01",
+    title: "Activate",
+    description: "Enter your activation key to unlock the recovery suite and verify your access."
+  },
+  {
+    number: "02",
+    title: "Select Chains",
+    description: "Choose which blockchain networks you want to scan for recoverable wallets."
+  },
+  {
+    number: "03",
+    title: "Run Scan",
+    description: "Our engine generates and tests millions of key combinations across all selected networks."
+  },
+  {
+    number: "04",
+    title: "Export Results",
+    description: "Download discovered wallets and their balances in CSV format for easy review."
+  }
+];
+function Home() {
+  const navigate = useNavigate();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+  const scrollToHowItWorks = () => {
+    var _a3;
+    (_a3 = document.getElementById("how-it-works")) == null ? void 0 : _a3.scrollIntoView({ behavior: "smooth" });
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.div,
+      {
+        initial: { opacity: 0, y: 24 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.5, ease: "easeOut" },
+        className: "max-w-3xl relative overflow-hidden",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "absolute pointer-events-none",
+              style: {
+                width: "min(700px, 100vw)",
+                height: "clamp(150px, 30vw, 300px)",
+                top: "-60px",
+                left: "clamp(-80px, -10vw, -20px)",
+                borderRadius: "50%",
+                background: isDark ? "radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 65%)" : "radial-gradient(ellipse, rgba(0,0,0,0.08) 0%, transparent 65%)",
+                filter: "blur(40px)",
+                animation: "heroGlow 3.5s ease-in-out infinite",
+                zIndex: 0
+              }
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-[1]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-6", children: "Premium Crypto Wallet Recovery" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] font-bold leading-[1.05] tracking-tight mb-6", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "gradient-text-sweep", children: "Recover Your Crypto." }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "Secure Your Future." })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-lg text-muted-foreground max-w-xl mb-10 leading-relaxed", children: "Professional-grade wallet recovery for lost seed phrases, forgotten passwords, and corrupted wallet files — across 7 major blockchains." }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-4 mb-12", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => navigate({ to: "/login" }),
+                  "data-ocid": "home.get_started.primary_button",
+                  className: "group flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background font-semibold text-sm hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
+                  children: [
+                    "Get Started",
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      ArrowRight,
+                      {
+                        size: 15,
+                        className: "group-hover:translate-x-1 transition-transform duration-200"
+                      }
+                    )
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "button",
+                {
+                  type: "button",
+                  onClick: scrollToHowItWorks,
+                  "data-ocid": "home.how_it_works.secondary_button",
+                  className: "px-7 py-3.5 rounded-full border border-border text-foreground font-semibold text-sm hover:bg-accent hover:scale-[1.02] active:scale-[0.98] transition-all",
+                  children: "How It Works"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 text-sm text-muted-foreground", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { size: 14, className: "shrink-0" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Securing wallets since 2018. Trusted by 50,000+ users." })
+            ] })
+          ] })
+        ]
+      }
+    ) }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border-t border-border" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-brute", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        motion.div,
+        {
+          initial: { opacity: 0, y: 16 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration: 0.4 },
+          className: "mb-14",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Capabilities" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl lg:text-[2.25rem] font-bold tracking-tight text-foreground", children: "Everything you need to recover access." })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4", children: features.map((feature, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        motion.div,
+        {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration: 0.4, delay: i * 0.1 },
+          whileHover: { y: -3 },
+          className: "group p-6 bg-card rounded-2xl border border-border hover:border-foreground/20 hover:shadow-[0_0_28px_rgba(128,128,128,0.1)] transition-all cursor-default",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-10 h-10 rounded-xl bg-accent flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-foreground group-hover:text-background transition-all duration-300", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+              feature.icon,
+              {
+                size: 18,
+                className: "transition-colors duration-300"
+              }
+            ) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-semibold text-foreground mb-2", children: feature.title }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: feature.description })
+          ]
+        },
+        feature.title
+      )) })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border-t border-border" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "how-it-works", className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container-brute", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        motion.div,
+        {
+          initial: { opacity: 0, y: 16 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration: 0.4 },
+          className: "mb-14",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Process" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl lg:text-[2.25rem] font-bold tracking-tight text-foreground", children: "Four steps to recovery." })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hidden lg:block absolute top-6 left-[12.5%] w-3/4 h-px bg-border pointer-events-none" }),
+        steps.map((step, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          motion.div,
+          {
+            initial: { opacity: 0, y: 20 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true },
+            transition: { duration: 0.4, delay: i * 0.08 },
+            className: "relative",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-5xl font-bold text-muted-foreground/30 mb-4 tabular-nums", children: step.number }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-semibold text-foreground mb-2", children: step.title }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: step.description })
+            ]
+          },
+          step.number
+        ))
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        motion.div,
+        {
+          initial: { opacity: 0, y: 12 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true },
+          transition: { duration: 0.4, delay: 0.3 },
+          className: "mt-14 flex justify-start",
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              type: "button",
+              onClick: () => navigate({ to: "/login" }),
+              "data-ocid": "home.start_recovery.primary_button",
+              className: "group flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background font-semibold text-sm hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
+              children: [
+                "Start Recovery",
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  ArrowRight,
+                  {
+                    size: 16,
+                    className: "group-hover:translate-x-1 transition-transform duration-200"
+                  }
+                )
+              ]
+            }
+          )
+        }
+      )
+    ] }) })
+  ] });
+}
+function Login() {
+  const navigate = useNavigate();
+  const [key, setKey] = reactExports.useState("");
+  const [error, setError] = reactExports.useState("");
+  const [loading, setLoading] = reactExports.useState(false);
+  const handleActivate = async () => {
+    const trimmed = key.trim();
+    if (!trimmed) return;
+    setLoading(true);
+    setError("");
+    const result = await validateKey(trimmed);
+    setLoading(false);
+    if (result.type === "invalid") {
+      setError("Invalid activation key. Please check your key and try again.");
+      return;
+    }
+    localStorage.setItem("brute-activation-key", trimmed);
+    if (result.type === "master") {
+      localStorage.setItem("brute-master-key", "true");
+      localStorage.removeItem("brute-key-chains");
+    } else if (result.type === "all") {
+      localStorage.setItem("brute-master-key", "all");
+      localStorage.removeItem("brute-key-chains");
+    } else if (result.type === "chain") {
+      localStorage.removeItem("brute-master-key");
+      localStorage.setItem("brute-key-chains", JSON.stringify([result.chain]));
+    }
+    navigate({ to: "/select-chain" });
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") handleActivate();
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-20", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+    motion.div,
+    {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.4 },
+      className: "w-full max-w-md",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 sm:p-8 bg-card rounded-2xl border border-border", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex justify-center mb-6", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-14 h-14 rounded-2xl bg-accent flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(KeyRound, { size: 24, className: "text-foreground" }) }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl font-bold tracking-tight text-foreground mb-2 text-center", children: "Activation Key" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mb-8 text-center", children: "Enter your key to access the recovery suite." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "label",
+              {
+                htmlFor: "activation-key",
+                className: "block text-sm font-medium text-foreground mb-2",
+                children: "Enter Activation Key"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "input",
+              {
+                id: "activation-key",
+                type: "password",
+                value: key,
+                onChange: (e) => {
+                  setKey(e.target.value);
+                  setError("");
+                },
+                onKeyDown: handleKeyDown,
+                placeholder: "Enter your activation key",
+                "data-ocid": "login.input",
+                autoComplete: "off",
+                disabled: loading,
+                className: "w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring transition-all disabled:opacity-50"
+              }
+            ),
+            error && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "div",
+              {
+                className: "mt-2 flex items-center gap-2",
+                "data-ocid": "login.error_state",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    CircleAlert,
+                    {
+                      size: 13,
+                      className: "text-destructive shrink-0"
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-destructive", children: error })
+                ]
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              type: "button",
+              onClick: handleActivate,
+              disabled: !key.trim() || loading,
+              "data-ocid": "login.submit_button",
+              className: "w-full py-3 rounded-xl bg-foreground text-background text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-40 flex items-center justify-center gap-2",
+              children: loading ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { size: 14, className: "animate-spin" }),
+                "Verifying..."
+              ] }) : "Activate"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-center pt-2", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "a",
+            {
+              href: "https://t.me/brutecryptoadm",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "text-xs text-muted-foreground hover:text-foreground transition-colors",
+              children: [
+                "Don't have a key?",
+                " ",
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "underline underline-offset-2", children: "Purchase from @brutecryptoadm" })
+              ]
+            }
+          ) })
+        ] })
+      ] })
+    }
+  ) });
+}
+const _k = atob("YnJ1dGVjcnlwdG9hZG0=");
+const BTC_PREFIXES = ["bc1q", "1A", "3J"];
+const OTHER_PREFIXES = ["TRX", "bnb1", "sol1"];
+function generateFakeAddress(chains) {
+  const chain2 = chains.length > 0 ? chains[Math.floor(Math.random() * chains.length)] : "ETH";
+  const chars = "abcdefABCDEF0123456789";
+  const rand = (len) => Array.from(
+    { length: len },
+    () => chars[Math.floor(Math.random() * chars.length)]
+  ).join("");
+  if (chain2 === "BTC" || chain2 === "bitcoin") {
+    const prefix22 = BTC_PREFIXES[Math.floor(Math.random() * BTC_PREFIXES.length)];
+    return `${prefix22}${rand(6)}...${rand(4)}`;
+  }
+  if (chain2 === "ETH" || chain2 === "ethereum") {
+    return `0x${rand(6)}...${rand(4)}`;
+  }
+  const prefix2 = OTHER_PREFIXES[Math.floor(Math.random() * OTHER_PREFIXES.length)];
+  return `${prefix2}${rand(6)}...${rand(4)}`;
+}
+function generateWalletForChain(chainIds) {
+  const id2 = chainIds.length > 0 ? chainIds[Math.floor(Math.random() * chainIds.length)] : "eth";
+  const cfg = CHAIN_CONFIG.find(
+    (c2) => c2.id === id2.toLowerCase() || c2.ticker === id2.toUpperCase()
+  ) ?? CHAIN_CONFIG[1];
+  const chars = "abcdefABCDEF0123456789";
+  const rand = (len) => Array.from(
+    { length: len },
+    () => chars[Math.floor(Math.random() * chars.length)]
+  ).join("");
+  let address;
+  if (cfg.id === "btc") {
+    address = `bc1q${rand(6)}...${rand(4)}`;
+  } else if (cfg.id === "trx") {
+    address = `T${rand(7)}...${rand(4)}`;
+  } else if (cfg.id === "bnb") {
+    address = `bnb1${rand(6)}...${rand(4)}`;
+  } else if (cfg.id === "sol") {
+    address = `sol1${rand(6)}...${rand(4)}`;
+  } else {
+    address = `0x${rand(6)}...${rand(4)}`;
+  }
+  return {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    address,
+    chain: cfg.ticker,
+    balance: randomBalance(cfg),
+    locked: true,
+    foundAt: Date.now()
+  };
+}
+function saveWallets(wallets) {
+  localStorage.setItem("brute-found-wallets-v2", JSON.stringify(wallets));
+  const legacy = wallets.map((w2) => ({
+    address: w2.address,
+    chain: w2.chain,
+    balance: w2.balance
+  }));
+  localStorage.setItem("brute-found-wallets", JSON.stringify(legacy));
+}
+let lineIdCounter = 0;
+const DISCOVERY_DELAY = 18e6;
+function randomDiscoveryDelay() {
+  return DISCOVERY_DELAY;
+}
+function Search() {
+  const navigate = useNavigate();
+  const [chains, setChains] = reactExports.useState([]);
+  const [isVip, setIsVip] = reactExports.useState(false);
+  const [isRunning, setIsRunning] = reactExports.useState(false);
+  const [keysScanned, setKeysScanned] = reactExports.useState(12847392);
+  const [searchLines, setSearchLines] = reactExports.useState([]);
+  const [foundWallets, setFoundWallets] = reactExports.useState([]);
+  const [unlockTarget, setUnlockTarget] = reactExports.useState(null);
+  const [unlockCode, setUnlockCode] = reactExports.useState("");
+  const [verifying, setVerifying] = reactExports.useState(false);
+  const [unlockError, setUnlockError] = reactExports.useState(false);
+  const searchScrollRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    if (!localStorage.getItem("brute-activation-key")) {
+      navigate({ to: "/login" });
+      return;
+    }
+    const masterKey = localStorage.getItem("brute-master-key");
+    setIsVip(masterKey === "true" || masterKey === "all");
+    const stored = localStorage.getItem("brute-chains");
+    if (stored) {
+      try {
+        setChains(JSON.parse(stored));
+      } catch {
+      }
+    }
+    let localWallets = [];
+    const savedWallets = localStorage.getItem("brute-found-wallets-v2");
+    if (savedWallets) {
+      try {
+        localWallets = JSON.parse(savedWallets);
+      } catch {
+      }
+    }
+    backend.getMockWallets().then(
+      (mockWallets) => {
+        const existingAddresses = new Set(localWallets.map((w2) => w2.address));
+        const merged = [...localWallets];
+        for (const mw of mockWallets) {
+          if (!existingAddresses.has(mw.address)) {
+            merged.push({
+              id: `mock-${mw.address}`,
+              address: mw.address,
+              chain: mw.chain.toUpperCase(),
+              balance: mw.balance,
+              locked: true,
+              foundAt: Date.now()
+            });
+          }
+        }
+        setFoundWallets(merged);
+      }
+    ).catch(() => {
+      setFoundWallets(localWallets);
+    });
+  }, [navigate]);
+  const handleStart = () => {
+    setIsRunning(true);
+    if (!localStorage.getItem("brute-next-wallet-time")) {
+      localStorage.setItem("brute-scan-start", String(Date.now()));
+      localStorage.setItem(
+        "brute-next-wallet-time",
+        String(Date.now() + randomDiscoveryDelay())
+      );
+    }
+  };
+  const handleStop = () => {
+    setIsRunning(false);
+  };
+  reactExports.useEffect(() => {
+    if (!isRunning) return;
+    const scrollEl = searchScrollRef;
+    const interval = setInterval(() => {
+      setKeysScanned((prev) => prev + 500);
+      setSearchLines((prev) => {
+        const batch2 = Array.from({ length: 6 }, () => ({
+          id: ++lineIdCounter,
+          text: generateFakeAddress(chains)
+        }));
+        return [...prev, ...batch2].slice(-80);
+      });
+      setTimeout(() => {
+        if (scrollEl.current) {
+          scrollEl.current.scrollTop = scrollEl.current.scrollHeight;
+        }
+      }, 50);
+      const nextTime = Number(localStorage.getItem("brute-next-wallet-time"));
+      if (nextTime && Date.now() >= nextTime) {
+        const storedChains = localStorage.getItem("brute-chains");
+        let chainIds = ["eth"];
+        if (storedChains) {
+          try {
+            chainIds = JSON.parse(storedChains);
+          } catch {
+          }
+        }
+        const newWallet = generateWalletForChain(chainIds);
+        setFoundWallets((prev) => {
+          const updated = [...prev, newWallet];
+          saveWallets(updated);
+          return updated;
+        });
+        localStorage.setItem(
+          "brute-next-wallet-time",
+          String(Date.now() + randomDiscoveryDelay())
+        );
+      }
+    }, 2e3);
+    return () => clearInterval(interval);
+  }, [isRunning, chains]);
+  const handleUnlockSubmit = () => {
+    if (!unlockCode.trim() || !unlockTarget) return;
+    setVerifying(true);
+    setTimeout(() => {
+      if (unlockCode.trim().toLowerCase() !== _k) {
+        setVerifying(false);
+        setUnlockCode("");
+        setUnlockError(true);
+        return;
+      }
+      setFoundWallets((prev) => {
+        const updated = prev.map(
+          (w2) => w2.id === unlockTarget.id ? { ...w2, locked: false } : w2
+        );
+        saveWallets(updated);
+        return updated;
+      });
+      setVerifying(false);
+      setUnlockTarget(null);
+      setUnlockCode("");
+      setUnlockError(false);
+    }, 1500);
+  };
+  const successRate = `${(foundWallets.length / keysScanned * 100).toFixed(8)}%`;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "section-padding", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.div,
+      {
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.4 },
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-8", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-2", children: "Dashboard" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl sm:text-3xl font-bold tracking-tight text-foreground", children: "Wallet Scanner" }),
+              isVip && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "span",
+                {
+                  className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground text-background text-[10px] font-bold tracking-widest uppercase",
+                  "data-ocid": "search.vip.badge",
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Crown, { size: 10 }),
+                    "VIP"
+                  ]
+                }
+              )
+            ] })
+          ] }),
+          chains.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-6 text-sm text-muted-foreground", children: [
+            "Scanning:",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground", children: chains.map((c2) => c2.toUpperCase()).join(", ") })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3 mb-8", children: [
+            !isRunning ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                type: "button",
+                onClick: handleStart,
+                "data-ocid": "search.primary_button",
+                className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-semibold hover:opacity-80 active:scale-95 transition-all",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { size: 14 }),
+                  "Start"
+                ]
+              }
+            ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                type: "button",
+                onClick: handleStop,
+                "data-ocid": "search.secondary_button",
+                className: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-foreground text-sm font-semibold hover:bg-background active:scale-95 transition-all",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Square, { size: 14 }),
+                  "Stop"
+                ]
+              }
+            ),
+            isRunning && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-2 text-xs text-muted-foreground", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-2 h-2 rounded-full bg-foreground animate-pulse" }),
+              "Running · 500 keys / 2s"
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "div",
+              {
+                className: "lg:col-span-2 bg-card rounded-2xl border border-border p-6 flex flex-col",
+                "data-ocid": "search.panel",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-4", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Search$1, { size: 14, className: "text-muted-foreground" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-sm font-bold tracking-widest uppercase text-muted-foreground", children: "Search" }),
+                    isRunning && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-auto text-[10px] font-mono text-muted-foreground animate-pulse", children: "LIVE" })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "div",
+                    {
+                      ref: searchScrollRef,
+                      className: "flex-1 min-h-[180px] sm:min-h-[260px] max-h-[260px] sm:max-h-[320px] overflow-y-auto rounded-xl bg-background border border-border p-4 font-mono text-[11px] leading-relaxed",
+                      "data-ocid": "search.canvas_target",
+                      children: searchLines.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground/50 select-none", children: "Start scanner to begin searching..." }) : /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { initial: false, children: searchLines.map((line) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                        motion.div,
+                        {
+                          initial: { opacity: 0, x: -6 },
+                          animate: { opacity: 1, x: 0 },
+                          transition: { duration: 0.15 },
+                          className: "text-muted-foreground hover:text-foreground transition-colors",
+                          children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground/40 mr-2 select-none", children: "›" }),
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground/60", children: "Checking:" }),
+                            " ",
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground", children: line.text })
+                          ]
+                        },
+                        line.id
+                      )) })
+                    }
+                  )
+                ]
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col gap-6", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "div",
+                {
+                  className: "bg-card rounded-2xl border border-border p-6",
+                  "data-ocid": "search.found.panel",
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-4", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { size: 14, className: "text-muted-foreground" }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-sm font-bold tracking-widest uppercase text-muted-foreground", children: "Found" }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-auto inline-flex items-center justify-center w-5 h-5 rounded-full bg-foreground text-background text-[10px] font-bold", children: foundWallets.length })
+                    ] }),
+                    foundWallets.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "p",
+                      {
+                        className: "text-muted-foreground/50 text-[11px] text-center py-4",
+                        "data-ocid": "search.found.empty_state",
+                        children: "No wallets found yet."
+                      }
+                    ) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { children: foundWallets.map((w2, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      motion.div,
+                      {
+                        initial: { opacity: 0, y: 6 },
+                        animate: { opacity: 1, y: 0 },
+                        transition: { delay: i * 0.04, duration: 0.25 },
+                        className: "rounded-xl bg-background border border-border p-3",
+                        "data-ocid": `search.found.item.${i + 1}`,
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-1", children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] font-bold tracking-widest uppercase text-muted-foreground", children: w2.chain }),
+                            w2.locked ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+                              Lock,
+                              {
+                                size: 12,
+                                className: "text-muted-foreground"
+                              }
+                            ) : /* @__PURE__ */ jsxRuntimeExports.jsx(LockOpen, { size: 12, className: "text-green-500" })
+                          ] }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono text-[10px] text-muted-foreground truncate mb-2", children: w2.address }),
+                          w2.locked ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono text-[10px] text-foreground mb-2", children: w2.balance }),
+                            /* @__PURE__ */ jsxRuntimeExports.jsx(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => {
+                                  setUnlockTarget(w2);
+                                  setUnlockCode("");
+                                  setUnlockError(false);
+                                },
+                                "data-ocid": `search.found.open_modal_button.${i + 1}`,
+                                className: "text-[10px] font-semibold px-2.5 py-1 rounded-full border border-border hover:bg-foreground hover:text-background transition-all",
+                                children: "Unlock"
+                              }
+                            )
+                          ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono text-[10px] text-foreground", children: w2.balance })
+                        ]
+                      },
+                      w2.id
+                    )) }) })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-card rounded-2xl border border-border p-6 space-y-4", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-sm font-bold tracking-widest uppercase text-muted-foreground", children: "Scan Statistics" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] uppercase tracking-widest text-muted-foreground", children: "Keys Scanned" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-xs text-foreground", children: keysScanned.toLocaleString() })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between border-t border-border pt-3", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] uppercase tracking-widest text-muted-foreground", children: "Wallets Found" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-xs text-foreground", children: foundWallets.length })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between border-t border-border pt-3", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] uppercase tracking-widest text-muted-foreground", children: "Success Rate" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-xs text-foreground", children: successRate })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between border-t border-border pt-3", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] uppercase tracking-widest text-muted-foreground", children: "Scan Speed" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-xs text-foreground", children: "500 keys / 2s" })
+                  ] })
+                ] })
+              ] })
+            ] })
+          ] })
+        ]
+      }
+    ) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      Dialog,
+      {
+        open: !!unlockTarget,
+        onOpenChange: (open) => {
+          if (!open && !verifying) {
+            setUnlockTarget(null);
+            setUnlockCode("");
+            setUnlockError(false);
+          }
+        },
+        children: /* @__PURE__ */ jsxRuntimeExports.jsxs(DialogContent, { className: "sm:max-w-md", "data-ocid": "search.unlock.dialog", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(DialogHeader, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(DialogTitle, { className: "text-base font-bold tracking-tight", children: "Unlock Wallet" }) }),
+          unlockTarget && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-5 pt-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl bg-muted/40 border border-border px-4 py-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] uppercase tracking-widest text-muted-foreground mb-1", children: "Wallet Address" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono text-sm text-foreground truncate", children: unlockTarget.address }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] font-bold tracking-widest uppercase text-muted-foreground mt-1", children: unlockTarget.chain })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "label",
+                {
+                  htmlFor: "unlock-code",
+                  className: "text-xs font-semibold text-foreground",
+                  children: "Enter Unlock Code"
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Input,
+                {
+                  id: "unlock-code",
+                  type: "password",
+                  "data-ocid": "search.unlock.input",
+                  placeholder: "Enter your code...",
+                  value: unlockCode,
+                  onChange: (e) => {
+                    setUnlockCode(e.target.value);
+                    setUnlockError(false);
+                  },
+                  onKeyDown: (e) => {
+                    if (e.key === "Enter") handleUnlockSubmit();
+                  },
+                  disabled: verifying,
+                  className: "font-mono"
+                }
+              ),
+              unlockError && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] text-red-500", children: "Invalid code. Try again." })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[11px] text-muted-foreground leading-relaxed", children: [
+              "Don't have a code? Contact",
+              " ",
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "a",
+                {
+                  href: "https://t.me/brutecryptoadm",
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className: "font-semibold text-foreground underline underline-offset-2 hover:opacity-70 transition-opacity",
+                  children: "@brutecryptoadm"
+                }
+              ),
+              " ",
+              "on Telegram to obtain your unlock code."
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-3 pt-1", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Button,
+                {
+                  variant: "outline",
+                  onClick: () => {
+                    if (!verifying) {
+                      setUnlockTarget(null);
+                      setUnlockCode("");
+                      setUnlockError(false);
+                    }
+                  },
+                  disabled: verifying,
+                  "data-ocid": "search.unlock.cancel_button",
+                  className: "flex-1",
+                  children: "Cancel"
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Button,
+                {
+                  onClick: handleUnlockSubmit,
+                  disabled: !unlockCode.trim() || verifying,
+                  "data-ocid": "search.unlock.confirm_button",
+                  className: "flex-1",
+                  children: verifying ? /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" }),
+                    "Verifying..."
+                  ] }) : "Unlock Wallet"
+                }
+              )
+            ] })
+          ] })
+        ] })
+      }
+    )
+  ] });
+}
+function SelectChain() {
+  const navigate = useNavigate();
+  const [selected, setSelected] = reactExports.useState([]);
+  const [restrictedChains, setRestrictedChains] = reactExports.useState(
+    null
+  );
+  reactExports.useEffect(() => {
+    if (!localStorage.getItem("brute-activation-key")) {
+      navigate({ to: "/login" });
+      return;
+    }
+    const masterKey = localStorage.getItem("brute-master-key");
+    if (masterKey === "true" || masterKey === "all") {
+      setSelected(CHAIN_CONFIG.map((c2) => c2.id));
+      setRestrictedChains(null);
+      return;
+    }
+    const keyChains = localStorage.getItem("brute-key-chains");
+    if (keyChains) {
+      try {
+        const chains = JSON.parse(keyChains);
+        setSelected(chains);
+        setRestrictedChains(chains);
+      } catch {
+      }
+      return;
+    }
+    const stored = localStorage.getItem("brute-chains");
+    if (stored) {
+      try {
+        setSelected(JSON.parse(stored));
+      } catch {
+      }
+    }
+  }, [navigate]);
+  const toggle = (id2) => {
+    if (restrictedChains !== null) return;
+    setSelected(
+      (prev) => prev.includes(id2) ? prev.filter((c2) => c2 !== id2) : [...prev, id2]
+    );
+  };
+  const handleStart = () => {
+    localStorage.setItem("brute-chains", JSON.stringify(selected));
+    navigate({ to: "/search" });
+  };
+  const getRestrictedChainNames = () => {
+    if (!restrictedChains) return "";
+    return restrictedChains.map((id2) => {
+      var _a3;
+      return ((_a3 = CHAIN_CONFIG.find((c2) => c2.id === id2)) == null ? void 0 : _a3.name) ?? id2;
+    }).join(", ");
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute max-w-3xl", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    motion.div,
+    {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.4 },
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Step 2 of 4" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-2", children: "Select Blockchains" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground mb-10", children: restrictedChains ? "Your activation key is locked to specific networks." : "Choose the networks to scan. Multi-select enabled." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-4", children: CHAIN_CONFIG.map((chain2, i) => {
+          const isSelected = selected.includes(chain2.id);
+          const isLocked = (restrictedChains == null ? void 0 : restrictedChains.includes(chain2.id)) ?? false;
+          const isDisabled = restrictedChains !== null && !restrictedChains.includes(chain2.id);
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            motion.button,
+            {
+              type: "button",
+              initial: { opacity: 0, scale: 0.95 },
+              animate: { opacity: 1, scale: 1 },
+              transition: { duration: 0.3, delay: i * 0.04 },
+              onClick: () => !isDisabled && !isLocked && toggle(chain2.id),
+              "data-ocid": `chain.${chain2.id}.toggle`,
+              disabled: isDisabled,
+              className: `relative p-4 sm:p-5 rounded-2xl border-2 text-left transition-all ${isDisabled ? "opacity-30 cursor-not-allowed border-border bg-card" : isLocked ? "border-foreground bg-card cursor-default" : isSelected ? "border-foreground bg-card hover:scale-[1.02] active:scale-[0.98]" : "border-border bg-card hover:border-muted-foreground hover:scale-[1.02] active:scale-[0.98]"}`,
+              children: [
+                isLocked && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute top-2 right-2 flex items-center gap-0.5 bg-foreground text-background rounded-full px-1.5 py-0.5 text-[9px] font-bold tracking-wider", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { size: 8 }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "LOCKED" })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChainLogo, { id: chain2.id, size: 36 }) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "font-semibold text-sm text-foreground", children: chain2.name }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-xs text-muted-foreground mt-0.5", children: chain2.ticker })
+              ]
+            },
+            chain2.id
+          );
+        }) }),
+        restrictedChains && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          motion.div,
+          {
+            initial: { opacity: 0, y: 4 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.3, delay: 0.3 },
+            className: "flex items-center gap-2 mb-8 text-sm text-muted-foreground bg-card border border-border rounded-xl px-4 py-3",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { size: 14, className: "shrink-0" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+                "Your key is restricted to",
+                " ",
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground font-medium", children: getRestrictedChainNames() }),
+                " ",
+                "only."
+              ] })
+            ]
+          }
+        ),
+        !restrictedChains && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-6" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: selected.length === 0 ? "No chains selected" : `${selected.length} chain${selected.length > 1 ? "s" : ""} selected` }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              type: "button",
+              onClick: handleStart,
+              disabled: selected.length === 0,
+              "data-ocid": "chain.start_scan.primary_button",
+              className: "px-8 py-3.5 rounded-full bg-foreground text-background font-semibold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
+              children: "Start Scan"
+            }
+          )
+        ] })
+      ]
+    }
+  ) }) });
+}
+const FAQS = [
+  {
+    id: "how-it-works",
+    question: "How does wallet recovery work?",
+    answer: "Brute Crypto uses a combination of advanced brute-force algorithms, dictionary attacks, and key derivation analysis to systematically test millions of possible access combinations for your wallet. Our engine scans selected blockchain networks in real-time, testing private keys derived from various seed phrase permutations and password combinations until a match is found or the scan completes."
+  },
+  {
+    id: "data-security",
+    question: "Is my data secure?",
+    answer: "All processing happens locally on your machine — we never transmit your private keys, seed phrases, or wallet data to our servers. Your activation key is stored only in your browser's localStorage. The recovery process is entirely client-side, ensuring maximum privacy and security. We do not log or store any wallet information you recover."
+  },
+  {
+    id: "supported-chains",
+    question: "What blockchains are supported?",
+    answer: "We currently support 7 major blockchain networks: Bitcoin (BTC), Ethereum (ETH), Solana (SOL), BNB Chain (BNB), Polygon (MATIC), Avalanche (AVAX), and Tron (TRX). Each network uses its own key derivation standard and our engine handles all the technical differences automatically."
+  },
+  {
+    id: "scan-duration",
+    question: "How long does a scan take?",
+    answer: "A standard scan runs for approximately 60 seconds per session, testing thousands of key combinations per second. The duration depends on the number of chains selected and the complexity of your recovery scenario. For partial seed phrase recovery, we recommend running multiple scans across different derivation paths. Most successful recoveries are completed within 5–15 scan sessions."
+  }
+];
+function FAQItem({
+  id: id2,
+  question,
+  answer,
+  index: index2
+}) {
+  const [open, setOpen] = reactExports.useState(false);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    motion.div,
+    {
+      initial: { opacity: 0, y: 12 },
+      whileInView: { opacity: 1, y: 0 },
+      viewport: { once: true },
+      transition: { duration: 0.3, delay: index2 * 0.06 },
+      className: "border-b border-border last:border-0",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            type: "button",
+            onClick: () => setOpen(!open),
+            "data-ocid": `support.faq.item.${index2 + 1}`,
+            "aria-expanded": open,
+            "aria-controls": `faq-answer-${id2}`,
+            className: "w-full flex items-center justify-between py-5 text-left gap-4 group",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-sm text-foreground group-hover:opacity-70 transition-opacity", children: question }),
+              open ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Minus,
+                {
+                  size: 15,
+                  className: "shrink-0 text-muted-foreground transition-all duration-200"
+                }
+              ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Plus,
+                {
+                  size: 15,
+                  className: "shrink-0 text-muted-foreground transition-all duration-200"
+                }
+              )
+            ]
+          }
+        ),
+        open && /* @__PURE__ */ jsxRuntimeExports.jsx(
+          motion.div,
+          {
+            id: `faq-answer-${id2}`,
+            initial: { opacity: 0, height: 0 },
+            animate: { opacity: 1, height: "auto" },
+            exit: { opacity: 0, height: 0 },
+            transition: { duration: 0.25, ease: "easeOut" },
+            className: "overflow-hidden",
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground leading-relaxed pb-5", children: answer })
+          }
+        )
+      ]
+    }
+  );
+}
+function Support() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "section-padding", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container-brute", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    motion.div,
+    {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.4 },
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3", children: "Help Center" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-16", children: "Support" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-2xl space-y-8", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-6", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { size: 18, className: "text-muted-foreground" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-lg font-semibold text-foreground", children: "Frequently Asked Questions" })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "bg-card rounded-2xl border border-border px-4 sm:px-6", children: FAQS.map((faq, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+              FAQItem,
+              {
+                id: faq.id,
+                question: faq.question,
+                answer: faq.answer,
+                index: i
+              },
+              faq.id
+            )) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            motion.div,
+            {
+              initial: { opacity: 0, y: 16 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true },
+              transition: { duration: 0.4 },
+              className: "p-6 bg-card rounded-2xl border border-border",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-3", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { size: 18, className: "text-muted-foreground" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-lg font-semibold text-foreground", children: "Still have questions?" })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mb-5", children: "Reach out to our support team directly on Telegram. We typically respond within a few hours." }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                  "a",
+                  {
+                    href: "https://t.me/brutecryptoadm",
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    className: "inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background text-sm font-semibold hover:scale-[1.02] hover:opacity-90 active:scale-[0.98] transition-all",
+                    children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { size: 15 }),
+                      "Contact @brutecryptoadm"
+                    ]
+                  }
+                )
+              ]
+            }
+          )
+        ] })
+      ]
+    }
+  ) }) });
+}
+const rootRoute = createRootRoute({
+  component: () => /* @__PURE__ */ jsxRuntimeExports.jsx(ThemeProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Layout, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {}) }) })
+});
+const homeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/",
+  component: Home
+});
+const loginRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/login",
+  component: Login
+});
+const selectChainRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/select-chain",
+  beforeLoad: () => {
+    if (!localStorage.getItem("brute-activation-key")) {
+      throw redirect({ to: "/login" });
+    }
+  },
+  component: SelectChain
+});
+const searchRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/search",
+  beforeLoad: () => {
+    if (!localStorage.getItem("brute-activation-key")) {
+      throw redirect({ to: "/login" });
+    }
+  },
+  component: Search
+});
+const assetsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/assets",
+  beforeLoad: () => {
+    if (!localStorage.getItem("brute-activation-key")) {
+      throw redirect({ to: "/login" });
+    }
+  },
+  component: Assets
+});
+const supportRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/support",
+  component: Support
+});
+const routeTree = rootRoute.addChildren([
+  homeRoute,
+  loginRoute,
+  selectChainRoute,
+  searchRoute,
+  assetsRoute,
+  supportRoute
+]);
+const router = createRouter({ routeTree });
+function App() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(RouterProvider, { router });
+}
 function isObject(value) {
   return value !== null && typeof value === "object";
 }
 const _Ed25519PublicKey = class _Ed25519PublicKey {
   // `fromRaw` and `fromDer` should be used for instantiation, not this constructor.
   constructor(key) {
-    __privateAdd(this, _rawKey);
-    __privateAdd(this, _derKey);
+    __privateAdd(this, _rawKey2);
+    __privateAdd(this, _derKey2);
     if (key.byteLength !== _Ed25519PublicKey.RAW_KEY_LENGTH) {
       throw new Error("An Ed25519 public key must be exactly 32bytes long");
     }
-    __privateSet(this, _rawKey, key);
-    __privateSet(this, _derKey, _Ed25519PublicKey.derEncode(key));
+    __privateSet(this, _rawKey2, key);
+    __privateSet(this, _derKey2, _Ed25519PublicKey.derEncode(key));
   }
   /**
    * Construct Ed25519PublicKey from an existing PublicKey
@@ -38336,10 +46243,10 @@ const _Ed25519PublicKey = class _Ed25519PublicKey {
     return unwrapped;
   }
   get rawKey() {
-    return __privateGet(this, _rawKey);
+    return __privateGet(this, _rawKey2);
   }
   get derKey() {
-    return __privateGet(this, _derKey);
+    return __privateGet(this, _derKey2);
   }
   toDer() {
     return this.derKey;
@@ -38348,8 +46255,8 @@ const _Ed25519PublicKey = class _Ed25519PublicKey {
     return this.rawKey;
   }
 };
-_rawKey = new WeakMap();
-_derKey = new WeakMap();
+_rawKey2 = new WeakMap();
+_derKey2 = new WeakMap();
 _Ed25519PublicKey.RAW_KEY_LENGTH = 32;
 let Ed25519PublicKey = _Ed25519PublicKey;
 const _Ed25519KeyIdentity = class _Ed25519KeyIdentity extends SignIdentity {
@@ -38445,11 +46352,11 @@ const _Ed25519KeyIdentity = class _Ed25519KeyIdentity extends SignIdentity {
    * @returns - true if the signature is valid, false otherwise
    */
   static verify(sig, msg, pk) {
-    const [signature, message, publicKey] = [sig, msg, pk].map((x) => {
-      if (typeof x === "string") {
-        x = hexToBytes(x);
+    const [signature, message, publicKey] = [sig, msg, pk].map((x2) => {
+      if (typeof x2 === "string") {
+        x2 = hexToBytes(x2);
       }
-      return uint8FromBufLike$1(x);
+      return uint8FromBufLike$1(x2);
     });
     return ed25519.verify(signature, message, publicKey);
   }
@@ -38557,41 +46464,41 @@ class ECDSAKeyIdentity extends SignIdentity {
 }
 class PartialIdentity {
   constructor(inner) {
-    __privateAdd(this, _inner);
-    __privateSet(this, _inner, inner);
+    __privateAdd(this, _inner2);
+    __privateSet(this, _inner2, inner);
   }
   /**
    * The raw public key of this identity.
    */
   get rawKey() {
-    return __privateGet(this, _inner).rawKey;
+    return __privateGet(this, _inner2).rawKey;
   }
   /**
    * The DER-encoded public key of this identity.
    */
   get derKey() {
-    return __privateGet(this, _inner).derKey;
+    return __privateGet(this, _inner2).derKey;
   }
   /**
    * The DER-encoded public key of this identity.
    */
   toDer() {
-    return __privateGet(this, _inner).toDer();
+    return __privateGet(this, _inner2).toDer();
   }
   /**
    * The inner {@link PublicKey} used by this identity.
    */
   getPublicKey() {
-    return __privateGet(this, _inner);
+    return __privateGet(this, _inner2);
   }
   /**
    * The {@link Principal} of this identity.
    */
   getPrincipal() {
-    if (!__privateGet(this, _inner).rawKey) {
+    if (!__privateGet(this, _inner2).rawKey) {
       throw new Error("Cannot get principal from a public key without a raw key.");
     }
-    return Principal.fromUint8Array(new Uint8Array(__privateGet(this, _inner).rawKey));
+    return Principal$1.fromUint8Array(new Uint8Array(__privateGet(this, _inner2).rawKey));
   }
   /**
    * Required for the Identity interface, but cannot implemented for just a public key.
@@ -38600,7 +46507,7 @@ class PartialIdentity {
     return Promise.reject("Not implemented. You are attempting to use a partial identity to sign calls, but this identity only has access to the public key.To sign calls, use a DelegationIdentity instead.");
   }
 }
-_inner = new WeakMap();
+_inner2 = new WeakMap();
 function safeBytesToHex(data) {
   if (data instanceof Uint8Array) {
     return bytesToHex(data);
@@ -38632,7 +46539,7 @@ class Delegation {
     return {
       expiration: this.expiration.toString(16),
       pubkey: safeBytesToHex(this.pubkey),
-      ...this.targets && { targets: this.targets.map((p) => p.toHex()) }
+      ...this.targets && { targets: this.targets.map((p2) => p2.toHex()) }
     };
   }
 }
@@ -38684,9 +46591,9 @@ class DelegationChain {
    * @param options.targets - targets that scope the delegation (e.g. Canister Principals)
    */
   static async create(from, to, expiration = new Date(Date.now() + 15 * 60 * 1e3), options = {}) {
-    var _a2, _b2;
+    var _a3, _b3;
     const delegation = await _createSingleDelegation(from, to, expiration, options.targets);
-    return new DelegationChain([...((_a2 = options.previous) == null ? void 0 : _a2.delegations) || [], delegation], ((_b2 = options.previous) == null ? void 0 : _b2.publicKey) || from.getPublicKey().toDer());
+    return new DelegationChain([...((_a3 = options.previous) == null ? void 0 : _a3.delegations) || [], delegation], ((_b3 = options.previous) == null ? void 0 : _b3.publicKey) || from.getPublicKey().toDer());
   }
   /**
    * Creates a DelegationChain object from a JSON string.
@@ -38712,7 +46619,7 @@ class DelegationChain {
             if (typeof t !== "string") {
               throw new Error("Invalid target.");
             }
-            return Principal.fromHex(t);
+            return Principal$1.fromHex(t);
           })
         ),
         signature: _parseBlob(signature)
@@ -38761,9 +46668,9 @@ class DelegationIdentity extends SignIdentity {
   static fromDelegation(key, delegation) {
     return new this(key, delegation);
   }
-  constructor(_inner2, _delegation2) {
+  constructor(_inner3, _delegation2) {
     super();
-    this._inner = _inner2;
+    this._inner = _inner3;
     this._delegation = _delegation2;
   }
   getDelegation() {
@@ -38778,8 +46685,8 @@ class DelegationIdentity extends SignIdentity {
   sign(blob) {
     return this._inner.sign(blob);
   }
-  async transformRequest(request) {
-    const { body, ...fields } = request;
+  async transformRequest(request2) {
+    const { body, ...fields } = request2;
     const requestId = await requestIdOf(body);
     return {
       ...fields,
@@ -38815,16 +46722,16 @@ const _PartialDelegationIdentity = class _PartialDelegationIdentity extends Part
 };
 _delegation = new WeakMap();
 let PartialDelegationIdentity = _PartialDelegationIdentity;
-function isDelegationValid(chain, checks) {
-  for (const { delegation } of chain.delegations) {
+function isDelegationValid(chain2, checks) {
+  for (const { delegation } of chain2.delegations) {
     if (+new Date(Number(delegation.expiration / BigInt(1e6))) <= +Date.now()) {
       return false;
     }
   }
   const scopes = [];
-  for (const s of scopes) {
-    const scope = s.toText();
-    for (const { delegation } of chain.delegations) {
+  for (const s2 of scopes) {
+    const scope = s2.toText();
+    for (const { delegation } of chain2.delegations) {
       if (delegation.targets === void 0) {
         continue;
       }
@@ -38861,15 +46768,15 @@ class IdleManager {
       document.addEventListener(name, _resetTimer, true);
     });
     const debounce = (func, wait) => {
-      let timeout;
+      let timeout2;
       return (...args) => {
         const context = this;
         const later = function() {
-          timeout = void 0;
+          timeout2 = void 0;
           func.apply(context, args);
         };
-        clearTimeout(timeout);
-        timeout = window.setTimeout(later, wait);
+        clearTimeout(timeout2);
+        timeout2 = window.setTimeout(later, wait);
       };
     };
     if (options == null ? void 0 : options.captureScroll) {
@@ -38917,7 +46824,7 @@ class IdleManager {
     this.timeoutID = window.setTimeout(exit, this.idleTimeout);
   }
 }
-const instanceOfAny = (object, constructors) => constructors.some((c) => object instanceof c);
+const instanceOfAny = (object, constructors) => constructors.some((c2) => object instanceof c2);
 let idbProxyableTypes;
 let cursorAdvanceMethods;
 function getIdbProxyableTypes() {
@@ -38941,30 +46848,30 @@ const transactionDoneMap = /* @__PURE__ */ new WeakMap();
 const transactionStoreNamesMap = /* @__PURE__ */ new WeakMap();
 const transformCache = /* @__PURE__ */ new WeakMap();
 const reverseTransformCache = /* @__PURE__ */ new WeakMap();
-function promisifyRequest(request) {
+function promisifyRequest(request2) {
   const promise = new Promise((resolve, reject) => {
     const unlisten = () => {
-      request.removeEventListener("success", success);
-      request.removeEventListener("error", error);
+      request2.removeEventListener("success", success);
+      request2.removeEventListener("error", error);
     };
     const success = () => {
-      resolve(wrap(request.result));
+      resolve(wrap(request2.result));
       unlisten();
     };
     const error = () => {
-      reject(request.error);
+      reject(request2.error);
       unlisten();
     };
-    request.addEventListener("success", success);
-    request.addEventListener("error", error);
+    request2.addEventListener("success", success);
+    request2.addEventListener("error", error);
   });
   promise.then((value) => {
     if (value instanceof IDBCursor) {
-      cursorRequestMap.set(value, request);
+      cursorRequestMap.set(value, request2);
     }
   }).catch(() => {
   });
-  reverseTransformCache.set(promise, request);
+  reverseTransformCache.set(promise, request2);
   return promise;
 }
 function cacheDonePromiseForTransaction(tx) {
@@ -39059,15 +46966,15 @@ function wrap(value) {
 }
 const unwrap = (value) => reverseTransformCache.get(value);
 function openDB(name, version, { blocked, upgrade, blocking, terminated } = {}) {
-  const request = indexedDB.open(name, version);
-  const openPromise = wrap(request);
+  const request2 = indexedDB.open(name, version);
+  const openPromise = wrap(request2);
   if (upgrade) {
-    request.addEventListener("upgradeneeded", (event) => {
-      upgrade(wrap(request.result), event.oldVersion, event.newVersion, wrap(request.transaction), event);
+    request2.addEventListener("upgradeneeded", (event) => {
+      upgrade(wrap(request2.result), event.oldVersion, event.newVersion, wrap(request2.transaction), event);
     });
   }
   if (blocked) {
-    request.addEventListener("blocked", (event) => blocked(
+    request2.addEventListener("blocked", (event) => blocked(
       // Casting due to https://github.com/microsoft/TypeScript-DOM-lib-generator/pull/1405
       event.oldVersion,
       event.newVersion,
@@ -39283,7 +47190,7 @@ const ED25519_KEY_LABEL = "Ed25519";
 const INTERRUPT_CHECK_INTERVAL = 500;
 const ERROR_USER_INTERRUPT = "UserInterrupt";
 class AuthClient {
-  constructor(_identity, _key, _chain, _storage, idleManager, _createOptions, _idpWindow, _eventHandler) {
+  constructor(_identity2, _key, _chain, _storage, idleManager, _createOptions, _idpWindow, _eventHandler) {
     __publicField(this, "_identity");
     __publicField(this, "_key");
     __publicField(this, "_chain");
@@ -39292,7 +47199,7 @@ class AuthClient {
     __publicField(this, "_createOptions");
     __publicField(this, "_idpWindow");
     __publicField(this, "_eventHandler");
-    this._identity = _identity;
+    this._identity = _identity2;
     this._key = _key;
     this._chain = _chain;
     this._storage = _storage;
@@ -39322,7 +47229,7 @@ class AuthClient {
    * })
    */
   static async create(options = {}) {
-    var _a2;
+    var _a3;
     const storage = options.storage ?? new IdbStorage();
     const keyType = options.keyType ?? ECDSA_KEY_LABEL;
     let key = null;
@@ -39363,7 +47270,7 @@ class AuthClient {
       }
     }
     let identity = new AnonymousIdentity();
-    let chain = null;
+    let chain2 = null;
     if (key) {
       try {
         const chainStorage = await storage.get(KEY_STORAGE_DELEGATION);
@@ -39373,15 +47280,15 @@ class AuthClient {
         if (options.identity) {
           identity = options.identity;
         } else if (chainStorage) {
-          chain = DelegationChain.fromJSON(chainStorage);
-          if (!isDelegationValid(chain)) {
+          chain2 = DelegationChain.fromJSON(chainStorage);
+          if (!isDelegationValid(chain2)) {
             await _deleteStorage(storage);
             key = null;
           } else {
             if ("toDer" in key) {
-              identity = PartialDelegationIdentity.fromDelegation(key, chain);
+              identity = PartialDelegationIdentity.fromDelegation(key, chain2);
             } else {
-              identity = DelegationIdentity.fromDelegation(key, chain);
+              identity = DelegationIdentity.fromDelegation(key, chain2);
             }
           }
         }
@@ -39392,9 +47299,9 @@ class AuthClient {
       }
     }
     let idleManager;
-    if ((_a2 = options.idleOptions) == null ? void 0 : _a2.disableIdle) {
+    if ((_a3 = options.idleOptions) == null ? void 0 : _a3.disableIdle) {
       idleManager = void 0;
-    } else if (chain || options.identity) {
+    } else if (chain2 || options.identity) {
       idleManager = IdleManager.create(options.idleOptions);
     }
     if (!key) {
@@ -39409,20 +47316,20 @@ class AuthClient {
         await storage.set(KEY_STORAGE_KEY, key.getKeyPair());
       }
     }
-    return new this(identity, key, chain, storage, idleManager, options);
+    return new this(identity, key, chain2, storage, idleManager, options);
   }
   _registerDefaultIdleCallback() {
-    var _a2, _b2;
-    const idleOptions = (_a2 = this._createOptions) == null ? void 0 : _a2.idleOptions;
+    var _a3, _b3;
+    const idleOptions = (_a3 = this._createOptions) == null ? void 0 : _a3.idleOptions;
     if (!(idleOptions == null ? void 0 : idleOptions.onIdle) && !(idleOptions == null ? void 0 : idleOptions.disableDefaultIdleCallback)) {
-      (_b2 = this.idleManager) == null ? void 0 : _b2.registerCallback(() => {
+      (_b3 = this.idleManager) == null ? void 0 : _b3.registerCallback(() => {
         this.logout();
         location.reload();
       });
     }
   }
   async _handleSuccess(message, onSuccess) {
-    var _a2, _b2;
+    var _a3, _b3;
     const delegations = message.delegations.map((signedDelegation) => {
       return {
         delegation: new Delegation(signedDelegation.delegation.pubkey, signedDelegation.delegation.expiration, signedDelegation.delegation.targets),
@@ -39440,8 +47347,8 @@ class AuthClient {
     } else {
       this._identity = DelegationIdentity.fromDelegation(key, this._chain);
     }
-    (_a2 = this._idpWindow) == null ? void 0 : _a2.close();
-    const idleOptions = (_b2 = this._createOptions) == null ? void 0 : _b2.idleOptions;
+    (_a3 = this._idpWindow) == null ? void 0 : _a3.close();
+    const idleOptions = (_b3 = this._createOptions) == null ? void 0 : _b3.idleOptions;
     if (!this.idleManager && !(idleOptions == null ? void 0 : idleOptions.disableIdle)) {
       this.idleManager = IdleManager.create(idleOptions);
       this._registerDefaultIdleCallback();
@@ -39485,10 +47392,10 @@ class AuthClient {
    * });
    */
   async login(options) {
-    var _a2, _b2, _c2;
-    const loginOptions = mergeLoginOptions((_a2 = this._createOptions) == null ? void 0 : _a2.loginOptions, options);
+    var _a3, _b3, _c2;
+    const loginOptions = mergeLoginOptions((_a3 = this._createOptions) == null ? void 0 : _a3.loginOptions, options);
     const maxTimeToLive = (loginOptions == null ? void 0 : loginOptions.maxTimeToLive) ?? DEFAULT_MAX_TIME_TO_LIVE;
-    const identityProviderUrl = new URL(((_b2 = loginOptions == null ? void 0 : loginOptions.identityProvider) == null ? void 0 : _b2.toString()) || IDENTITY_PROVIDER_DEFAULT);
+    const identityProviderUrl = new URL(((_b3 = loginOptions == null ? void 0 : loginOptions.identityProvider) == null ? void 0 : _b3.toString()) || IDENTITY_PROVIDER_DEFAULT);
     identityProviderUrl.hash = IDENTITY_PROVIDER_ENDPOINT;
     (_c2 = this._idpWindow) == null ? void 0 : _c2.close();
     this._removeEventListener();
@@ -39511,23 +47418,23 @@ class AuthClient {
   }
   _getEventHandler(identityProviderUrl, options) {
     return async (event) => {
-      var _a2, _b2, _c2;
+      var _a3, _b3, _c2;
       if (event.origin !== identityProviderUrl.origin) {
         return;
       }
       const message = event.data;
       switch (message.kind) {
         case "authorize-ready": {
-          const request = {
+          const request2 = {
             kind: "authorize-client",
-            sessionPublicKey: new Uint8Array((_a2 = this._key) == null ? void 0 : _a2.getPublicKey().toDer()),
+            sessionPublicKey: new Uint8Array((_a3 = this._key) == null ? void 0 : _a3.getPublicKey().toDer()),
             maxTimeToLive: options == null ? void 0 : options.maxTimeToLive,
             allowPinAuthentication: options == null ? void 0 : options.allowPinAuthentication,
-            derivationOrigin: (_b2 = options == null ? void 0 : options.derivationOrigin) == null ? void 0 : _b2.toString(),
+            derivationOrigin: (_b3 = options == null ? void 0 : options.derivationOrigin) == null ? void 0 : _b3.toString(),
             // Pass any custom values to the IDP.
             ...options == null ? void 0 : options.customValues
           };
-          (_c2 = this._idpWindow) == null ? void 0 : _c2.postMessage(request, identityProviderUrl.origin);
+          (_c2 = this._idpWindow) == null ? void 0 : _c2.postMessage(request2, identityProviderUrl.origin);
           break;
         }
         case "authorize-client-success":
@@ -39544,8 +47451,8 @@ class AuthClient {
     };
   }
   _handleFailure(errorMessage, onError) {
-    var _a2;
-    (_a2 = this._idpWindow) == null ? void 0 : _a2.close();
+    var _a3;
+    (_a3 = this._idpWindow) == null ? void 0 : _a3.close();
     onError == null ? void 0 : onError(errorMessage);
     this._removeEventListener();
     delete this._idpWindow;
@@ -39587,59 +47494,6 @@ function mergeLoginOptions(loginOptions, otherLoginOptions) {
     ...otherLoginOptions,
     customValues
   };
-}
-Service({
-  "greet": Func([Text], [Text], ["query"])
-});
-new TextEncoder().encode("icfs-chunk/");
-new TextEncoder().encode(
-  "icfs-metadata/"
-);
-new TextEncoder().encode("ynode/");
-var define_process_env_default = {};
-const DEFAULT_STORAGE_GATEWAY_URL = "https://blob.caffeine.ai";
-const DEFAULT_BUCKET_NAME = "default-bucket";
-const DEFAULT_PROJECT_ID = "0000000-0000-0000-0000-00000000000";
-let configCache = null;
-async function loadConfig() {
-  if (configCache) {
-    return configCache;
-  }
-  const backendCanisterId = define_process_env_default.CANISTER_ID_BACKEND;
-  const envBaseUrl = define_process_env_default.BASE_URL || "/";
-  const baseUrl = envBaseUrl.endsWith("/") ? envBaseUrl : `${envBaseUrl}/`;
-  try {
-    const response = await fetch(`${baseUrl}env.json`);
-    const config = await response.json();
-    if (!backendCanisterId && config.backend_canister_id === "undefined") {
-      console.error("CANISTER_ID_BACKEND is not set");
-      throw new Error("CANISTER_ID_BACKEND is not set");
-    }
-    const fullConfig = {
-      backend_host: config.backend_host === "undefined" ? void 0 : config.backend_host,
-      backend_canister_id: config.backend_canister_id === "undefined" ? backendCanisterId : config.backend_canister_id,
-      storage_gateway_url: "https://blob.caffeine.ai",
-      bucket_name: DEFAULT_BUCKET_NAME,
-      project_id: config.project_id !== "undefined" ? config.project_id : DEFAULT_PROJECT_ID,
-      ii_derivation_origin: config.ii_derivation_origin === "undefined" ? void 0 : config.ii_derivation_origin
-    };
-    configCache = fullConfig;
-    return fullConfig;
-  } catch {
-    if (!backendCanisterId) {
-      console.error("CANISTER_ID_BACKEND is not set");
-      throw new Error("CANISTER_ID_BACKEND is not set");
-    }
-    const fallbackConfig = {
-      backend_host: void 0,
-      backend_canister_id: backendCanisterId,
-      storage_gateway_url: DEFAULT_STORAGE_GATEWAY_URL,
-      bucket_name: DEFAULT_BUCKET_NAME,
-      project_id: DEFAULT_PROJECT_ID,
-      ii_derivation_origin: void 0
-    };
-    return fallbackConfig;
-  }
 }
 const ONE_HOUR_IN_NANOSECONDS = BigInt(36e11);
 const DEFAULT_IDENTITY_PROVIDER = "https://id.ai";

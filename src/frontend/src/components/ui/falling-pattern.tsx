@@ -3,15 +3,10 @@ import { motion } from "motion/react";
 import type React from "react";
 
 type FallingPatternProps = React.ComponentProps<"div"> & {
-  /** Primary color of the falling elements (default: 'var(--primary)') */
   color?: string;
-  /** Background color (default: 'var(--background)') */
   backgroundColor?: string;
-  /** Animation duration in seconds (default: 150) */
   duration?: number;
-  /** Blur intensity for the overlay effect (default: '1em') */
   blurIntensity?: string;
-  /** Pattern density - affects spacing (default: 1) */
   density?: number;
 };
 
@@ -122,6 +117,8 @@ export function FallingPattern({
             backgroundColor,
             backgroundImage: generateBackgroundImage(),
             backgroundSize: backgroundSizes,
+            willChange: "background-position",
+            transform: "translateZ(0)",
           }}
           variants={{
             initial: {
@@ -141,7 +138,7 @@ export function FallingPattern({
         />
       </motion.div>
       <div
-        className="absolute inset-0 z-[1]"
+        className="absolute inset-0 z-10"
         style={{
           backdropFilter: `blur(${blurIntensity})`,
           backgroundImage: `radial-gradient(circle at 50% 50%, transparent 0, transparent 2px, ${backgroundColor} 2px)`,
